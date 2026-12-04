@@ -13,10 +13,9 @@ public class AuthServiceClient {
     private final RestClient restClient;
 
     public AuthServiceClient(
-            RestClient.Builder restClientBuilder,
             @Value("${app.auth-service.base-url}") String authServiceUrl
     ) {
-        this.restClient = restClientBuilder
+        this.restClient = RestClient.builder()
                 .baseUrl(authServiceUrl)
                 .build();
     }
