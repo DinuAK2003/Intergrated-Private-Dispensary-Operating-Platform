@@ -60,12 +60,45 @@ public class SecurityConfig {
 
             .authorizeHttpRequests(auth -> auth
 
+                    // Allow preflight requests
                     .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
+                    // Allow error endpoint
                     .requestMatchers("/error").permitAll()
 
-                    .requestMatchers("/api/**").authenticated()
+                    // View patient information
+                    .requestMatchers(
+                            HttpMethod.GET,
+                            "/api/patients",
+                            "/api/patients/**"
+                    ).hasAnyRole(
+                            "DOCTOR",
+                            "ASSISTANT",
+                            "ADMIN"
+                    )
 
+                    // Register new patients
+                    .requestMatchers(
+                            HttpMethod.POST,
+                            "/api/patients"
+                    ).hasAnyRole(
+                            "DOCTOR",
+                            "ASSISTANT"
+                    )
+
+                    // Update patient information
+                    .requestMatchers(
+                            HttpMethod.PUT,
+                            "/api/patients/**"
+                    ).hasAnyRole(
+                            "DOCTOR",
+                            "ASSISTANT"
+                    )
+
+                    // Deny all other API requests by default
+                    .requestMatchers("/api/**").denyAll()
+
+                    // Allow non-API resources
                     .anyRequest().permitAll()
             )
 
