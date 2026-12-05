@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!--
+  =========================================================
+  CareFlow – Public web portal – 404 (page not found)
+  Owner: Member 2
+  Figma: "11 States" → System state / 404.
+  The Figma version says "Back to workspace" (for staff).
+  For the PUBLIC portal we say "Back to home" instead.
+  Most web servers can be set to show this page for any
+  wrong address.
+  =========================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found – CareFlow</title>
+  <script src="../assets/js/theme-init.js"></script>
+  <!-- Fonts from Figma (saved locally): Plus Jakarta Sans, Inter, Noto Sans Sinhala -->
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/portal.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" data-i18n="brand">CareFlow</a>
+      <div class="nav-actions push-right">
+        <button class="lang-switch" type="button" data-i18n-aria="nav.lang">
+          <span class="lang-en">EN</span> | <span class="lang-si">සිං</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="state-page" aria-labelledby="nf-title">
+      <p class="eyebrow" data-i18n="nf.eyebrow">System state / 404</p>
+      <p class="state-big" aria-hidden="true">404</p>
+      <h1 id="nf-title" class="h-1" data-i18n="nf.title">This page isn’t here</h1>
+      <p data-i18n="nf.text">The link may be outdated, or the page may have moved.</p>
+      <a class="btn btn-primary" href="index.html" data-i18n="nf.button">Back to home</a>
+    </section>
+  </main>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/mock-api.js"></script>
+  <script src="../assets/js/common.js"></script>
+</body>
+</html>

@@ -1,0 +1,592 @@
+/* =========================================================
+   CareFlow – Registration kiosk styles
+   ---------------------------------------------------------
+   Figma "Responsive contract": Kiosk 768 x 1024,
+   64px primary actions, no clinical records shown.
+   The kiosk uses the warm "Patient" colours (coral/red)
+   so it feels different from the blue staff apps.
+   ========================================================= */
+
+/* The kiosk fills the whole screen. */
+body.kiosk {
+  background: var(--bg);
+  /* Stop text being selected when people tap quickly. */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Inputs must still allow selecting text. */
+body.kiosk input,
+body.kiosk select {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* One column, max 768px wide (the kiosk tablet), full height. */
+.kiosk-frame {
+  max-width: 768px;
+  min-height: 100vh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+/* On a big computer screen, show the kiosk like a tablet in the middle. */
+@media (min-width: 900px) {
+  body.kiosk {
+    background: #E6EBF2;
+  }
+
+  [data-theme="dark"] body.kiosk {
+    background: #080B12;
+  }
+
+  .kiosk-frame {
+    min-height: 1024px;
+    margin: var(--space-6) auto;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+}
+
+/* ---------- Header ---------- */
+.k-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-5) 40px;
+  background: var(--surface);
+}
+
+.k-logo {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--care-blue);
+}
+
+[data-theme="dark"] .k-logo {
+  color: var(--link);
+}
+
+.k-lang {
+  min-height: 56px;
+  min-width: 160px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--surface-muted);
+  color: var(--muted);
+  font: 16px var(--font-body);
+  cursor: pointer;
+}
+
+.k-lang .is-active {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ---------- Main area ---------- */
+.k-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-6) 40px var(--space-4);
+}
+
+/* A step fills the free height, so the buttons sit at the bottom. */
+.k-step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Step label + progress (6 parts) ---------- */
+.k-step-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.k-progress {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-4) 0 var(--space-7);
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+
+.k-progress li {
+  height: 6px;
+  border-radius: 99px;
+  background: #D6E0EC;
+}
+
+[data-theme="dark"] .k-progress li {
+  background: #2C3748;
+}
+
+/* kiosk.js adds "is-done" to the parts that are finished. */
+.k-progress li.is-done {
+  background: var(--patient);
+}
+
+/* ---------- Titles and text ---------- */
+.k-title {
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.k-title--big {
+  font-size: 48px;
+  max-width: 420px;
+}
+
+html[lang="si"] .k-title {
+  font-size: 30px;
+  line-height: 1.4;
+}
+
+html[lang="si"] .k-title--big {
+  font-size: 40px;
+}
+
+.k-greeting {
+  margin-top: var(--space-5);
+  font-size: 24px;
+  color: var(--ink);
+}
+
+.k-lead {
+  margin-top: var(--space-6);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.k-sub {
+  margin-top: var(--space-4);
+  color: var(--muted);
+}
+
+/* Coral box on the welcome screen */
+.k-box {
+  margin-top: var(--space-7);
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--soft-coral);
+}
+
+.k-box h2 {
+  font-size: 22px;
+}
+
+.k-box ol {
+  margin-top: var(--space-5);
+  padding-left: 20px;
+  color: var(--ink);
+}
+
+.k-box li + li {
+  margin-top: var(--space-1);
+}
+
+/* ---------- Buttons at the bottom ---------- */
+.k-actions {
+  margin-top: auto;               /* pushes the buttons to the bottom */
+  padding-top: var(--space-6);
+  display: grid;
+  grid-template-columns: 1fr 3fr; /* small Back, big Continue (Figma) */
+  gap: var(--space-4);
+}
+
+/* Kiosk buttons are 64px tall (Figma rule). */
+.k-btn {
+  min-height: 64px;
+  font-size: 18px;
+}
+
+.k-btn--full {
+  grid-column: 1 / -1;            /* use the whole row */
+}
+
+.k-btn--main {
+  background: var(--kiosk-action);
+  color: #FFFFFF;
+}
+
+.k-btn--main:hover {
+  background: var(--kiosk-action-hover);
+}
+
+/* Grey "not ready yet" look must win, even when the mouse is over it. */
+.k-btn--main:disabled,
+.k-btn--main:disabled:hover {
+  background: #D6E0EC;
+  color: #5B6B7E;
+}
+
+.k-btn--back {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border);
+}
+
+/* ---------- Step 2: visit type cards ---------- */
+.k-choices {
+  border: 0;
+  padding: 0;
+  margin: var(--space-6) 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.k-choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  min-height: 96px;
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  cursor: pointer;
+}
+
+.k-choice strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  color: var(--ink);
+}
+
+.k-choice small {
+  display: block;
+  margin-top: var(--space-2);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Our own round radio button (bigger than the normal one). */
+.k-choice input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 2px solid var(--muted);
+  border-radius: 50%;
+}
+
+.k-choice input:checked {
+  border-color: #B72F35;
+  background: #B72F35;
+  box-shadow: inset 0 0 0 4px var(--soft-coral);
+}
+
+/* Selected card = coral background + coral border.
+   :has() lets the label react when its radio is checked. */
+.k-choice:has(input:checked) {
+  background: var(--soft-coral);
+  border-color: var(--patient);
+}
+
+/* A card that cannot be chosen (doctor unavailable). */
+.k-choice:has(input:disabled) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ---------- Step 3: mobile number + keypad ---------- */
+.k-input {
+  min-height: 56px;
+  font-size: 18px;
+}
+
+#mobile {
+  font-size: 22px;
+  letter-spacing: 0.04em;
+}
+
+.k-msg {
+  margin-top: var(--space-4);
+  font-weight: 700;
+}
+
+.keypad {
+  margin: var(--space-5) auto 0;
+  width: 100%;
+  max-width: 400px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.keypad button {
+  min-height: 56px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  font: 700 22px var(--font-heading);
+  cursor: pointer;
+}
+
+.keypad button:active {
+  background: var(--soft-coral);
+}
+
+.keypad .keypad-word {
+  font: 500 15px var(--font-body);
+}
+
+/* ---------- Step 4: details form ---------- */
+.k-form {
+  margin-top: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.k-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+/* Big green SMS consent box */
+.k-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--soft-green);
+  cursor: pointer;
+}
+
+.k-consent input {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  accent-color: var(--ok);
+}
+
+.k-consent strong {
+  display: block;
+  color: var(--ok);
+}
+
+.k-consent small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ---------- Step 5: summary ---------- */
+.k-summary {
+  margin-top: var(--space-5);
+  padding: var(--space-5);
+  background: var(--surface);
+  border-radius: var(--radius-card);
+}
+
+.k-summary dl > div {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  padding: var(--space-3) 0;
+}
+
+.k-summary dt {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.k-summary dd {
+  margin: 0;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.k-fee {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  align-items: center;
+  margin-top: var(--space-4);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.k-fee strong {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  color: var(--ink);
+}
+
+.k-note {
+  margin-top: var(--space-4);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ---------- Step 6: success + ticket ---------- */
+.k-success {
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--soft-green);
+  color: var(--ok);
+}
+
+.k-success-title {
+  font-size: 30px;
+  color: var(--ok);
+}
+
+.ticket {
+  width: 100%;
+  max-width: 400px;
+  margin: var(--space-6) auto 0;
+  padding: var(--space-5) var(--space-5);
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+}
+
+.ticket-top {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ticket-label {
+  margin-top: var(--space-5);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ticket-number {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 64px;
+  line-height: 1.2;
+  color: var(--kiosk-action);
+  margin: var(--space-3) 0 var(--space-4);
+}
+
+[data-theme="dark"] .ticket-number {
+  color: var(--patient);
+}
+
+.ticket hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 0 0 var(--space-5);
+}
+
+.ticket h2 {
+  font-size: 20px;
+}
+
+.ticket-ahead {
+  margin-top: var(--space-5);
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.ticket-sms {
+  margin-top: var(--space-2);
+  font-size: 12px;
+  color: var(--ok);
+}
+
+.k-countdown {
+  margin-top: var(--space-5);
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.k-timeout {
+  margin-bottom: var(--space-4);
+}
+
+/* ---------- Footer ---------- */
+.k-footer {
+  padding: var(--space-3) 40px var(--space-6);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- Small screens (if opened on a phone for testing) ---------- */
+@media (max-width: 600px) {
+  .k-header,
+  .k-main,
+  .k-footer {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+
+  .k-title--big {
+    font-size: 36px;
+  }
+
+  .k-title {
+    font-size: 26px;
+  }
+
+  .k-row {
+    grid-template-columns: 1fr;
+  }
+
+  .k-progress {
+    margin-bottom: var(--space-5);
+  }
+}
+
+/* =========================================================
+   PRINT: only the ticket is printed (on a small receipt printer).
+   Everything else is hidden.
+   ========================================================= */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .ticket,
+  .ticket * {
+    visibility: visible;
+  }
+
+  .ticket {
+    position: absolute;
+    left: 0;
+    top: 0;
+    margin: 0;
+    box-shadow: none;
+    color: #000000;
+  }
+
+  .ticket-number {
+    color: #000000;
+  }
+}
+
+/* Step titles get focus by JavaScript (for screen readers).
+   We do not need a blue ring around them. */
+.k-step h1:focus {
+  outline: none;
+}
+
+/* Space between the sub-title and the mobile number box. */
+.k-step > .field {
+  margin-top: var(--space-5);
+}

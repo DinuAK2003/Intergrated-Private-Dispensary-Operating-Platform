@@ -1,0 +1,181 @@
+/* =========================================================
+   CareFlow – CareBot panel
+   ---------------------------------------------------------
+   Figma size: 400 x 640. It opens in the bottom-right corner
+   of the portal. On phones it fills the whole screen.
+   Parts (from Figma, top to bottom):
+     1. violet → blue header
+     2. red emergency banner ("Call 1990")
+     3. EN | සිං switch
+     4. chat bubbles
+     5. "General information only. Not a diagnosis."
+     6. text box + violet Send button
+   ========================================================= */
+
+.carebot {
+  position: fixed;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  z-index: 50;
+  width: 400px;
+  height: 640px;
+  max-height: calc(100vh - 2 * var(--space-5));
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: 0 12px 40px rgba(20, 45, 72, 0.25);
+  overflow: hidden;
+}
+
+/* 1. Header */
+.carebot-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: var(--space-4) var(--space-4) var(--space-3);
+  background: var(--carebot-gradient);
+  color: #FFFFFF;
+}
+
+.carebot-head h2 {
+  color: #FFFFFF;
+  font-size: 20px;
+}
+
+.carebot-head p {
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+.carebot-close {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  color: #FFFFFF;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Middle part scrolls when there are many messages. */
+.carebot-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-3) var(--space-3) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* 2. Emergency banner – always visible, cannot be closed. */
+.carebot-emergency {
+  padding: var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--soft-red);
+  color: var(--danger);
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  /* Stays at the top while the chat scrolls, so 1990 is always visible. */
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.carebot-emergency strong {
+  font-size: 14px;
+}
+
+/* 3. Language switch inside CareBot */
+.carebot-lang {
+  align-self: flex-start;
+  min-height: 32px;
+  padding: 0 var(--space-2);
+  background: transparent;
+  font-size: 13px;
+}
+
+/* 4. Chat bubbles */
+.carebot-messages {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.bubble {
+  max-width: 85%;
+  padding: var(--space-3) var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--soft-violet);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-line;      /* keep line breaks in bot answers */
+}
+
+/* The patient's own message is on the right side. */
+.bubble--user {
+  align-self: flex-end;
+}
+
+/* Emergency answers are red so they stand out. */
+.bubble--urgent {
+  background: var(--soft-red);
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.bubble--typing {
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* 5. Disclaimer */
+.carebot-disclaimer {
+  font-size: 11px;
+  color: var(--muted);
+  padding-bottom: var(--space-2);
+}
+
+/* 6. Input + Send */
+.carebot-form {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-3);
+}
+
+.carebot-form .input {
+  flex: 1;
+  background: var(--bg);
+  border-color: transparent;
+  font-size: 14px;
+}
+
+.carebot-send {
+  background: var(--carebot);
+  color: #FFFFFF;
+  min-width: 64px;
+  padding: 0 var(--space-4);
+}
+
+.carebot-send:hover {
+  background: #6347E8;
+}
+
+/* Phones: CareBot covers the full screen. */
+@media (max-width: 600px) {
+  .carebot {
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    border-radius: 0;
+  }
+}

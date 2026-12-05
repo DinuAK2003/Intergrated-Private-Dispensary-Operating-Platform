@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Understanding the Code ��� Simple English (Member 2)</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="fonts-notes.css" />
+  <link rel="stylesheet" href="notes.css" />
+</head>
+<body>
+<h1 id="understanding-the-code--simple-english-member-2">Understanding
+the Code – Simple English (Member 2)</h1>
+<p><strong>CareFlow · Group 19 · COSC 32133 · Patient-facing
+module</strong></p>
+<p>This note explains <strong>how the code is written, what each file
+does, and how the important parts work</strong>, step by step. The code
+also has simple English comments inside it. Read this note together with
+the code.</p>
+<hr />
+<h2 id="1-folder-structure">1. Folder structure</h2>
+<pre><code>careflow-member2/
+├── index.html                 ← Start page (links to portal, kiosk, tools)
+├── portal/                    ← Public web portal (Figma 02 + 03)
+│   ├── index.html             ← Home (+ &quot;Doctor unavailable&quot; view)
+│   ├── find-queue.html        ← Find your queue
+│   ├── services.html          ← Services &amp; prices
+│   └── 404.html               ← Page not found
+├── kiosk/
+│   └── index.html             ← Registration kiosk, all 6 steps (Figma 04)
+├── tools/
+│   └── demo-tools.html        ← For testing only (not in Figma)
+├── assets/
+│   ├── css/
+│   │   ├── fonts.css          ← Loads the font files
+│   │   ├── tokens.css         ← Colours, fonts, spacing (Design System)
+│   │   ├── base.css           ← Buttons, inputs, status badges, cards
+│   │   ├── portal.css         ← Layout of the portal pages
+│   │   ├── carebot.css        ← The CareBot panel
+│   │   ├── kiosk.css          ← Layout of the kiosk
+│   │   └── tools.css          ← Demo tools page
+│   ├── js/
+│   │   ├── theme-init.js      ← Sets theme/language before the page is drawn
+│   │   ├── i18n.js            ← All words in English + Sinhala
+│   │   ├── mock-api.js        ← Queue + Notification service (fake back-end)
+│   │   ├── common.js          ← Helpers used by every page
+│   │   ├── portal-home.js     ← Live data on the Home page
+│   │   ├── find-queue.js      ← Find your queue page
+│   │   ├── services.js        ← Doctor status on the Services page
+│   │   ├── carebot.js         ← CareBot chat
+│   │   ├── kiosk.js           ← Kiosk wizard (6 steps)
+│   │   └── demo-tools.js      ← Demo tools page
+│   └── fonts/                 ← Inter, Plus Jakarta Sans, Noto Sans Sinhala
+└── docs/                      ← These notes</code></pre>
+<p><strong>Main idea:</strong> HTML = the <strong>structure</strong> of
+the page. CSS = how it <strong>looks</strong>. JavaScript = how it
+<strong>behaves</strong>. They are in separate files, so changes are
+easy.</p>
+<hr />
+<h2 id="2-css-files--the-load-order-matters">2. CSS files – the load
+order matters</h2>
+<p>Every HTML page loads CSS in this order inside
+<code>&lt;head&gt;</code>:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">link</span> <span class="er">rel</span><span class="ot">=</span><span class="st">&quot;stylesheet&quot;</span> <span class="er">href</span><span class="ot">=</span><span class="st">&quot;../assets/css/fonts.css&quot;</span><span class="dt">&gt;</span>   <span class="co">&lt;!-- 1. fonts --&gt;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">link</span> <span class="er">rel</span><span class="ot">=</span><span class="st">&quot;stylesheet&quot;</span> <span class="er">href</span><span class="ot">=</span><span class="st">&quot;../assets/css/tokens.css&quot;</span><span class="dt">&gt;</span>  <span class="co">&lt;!-- 2. colours/sizes --&gt;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">link</span> <span class="er">rel</span><span class="ot">=</span><span class="st">&quot;stylesheet&quot;</span> <span class="er">href</span><span class="ot">=</span><span class="st">&quot;../assets/css/base.css&quot;</span><span class="dt">&gt;</span>    <span class="co">&lt;!-- 3. shared parts --&gt;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">link</span> <span class="er">rel</span><span class="ot">=</span><span class="st">&quot;stylesheet&quot;</span> <span class="er">href</span><span class="ot">=</span><span class="st">&quot;../assets/css/portal.css&quot;</span><span class="dt">&gt;</span>  <span class="co">&lt;!-- 4. page-specific --&gt;</span></span></code></pre></div>
+<p>A rule in a later file wins over a rule in an earlier file (when they
+are equally specific). So: <strong>shared things first, special things
+last.</strong></p>
+<h3 id="21-tokenscss--design-tokens-css-variables">2.1
+<code>tokens.css</code> – design tokens (CSS variables)</h3>
+<p>The colours from the Figma Design System are saved as <strong>CSS
+variables</strong>:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="in">:root</span> {</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="va">--care-blue</span>: <span class="cn">#1769C4</span><span class="op">;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="va">--patient</span>: <span class="cn">#FF6B57</span><span class="op">;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="va">--bg</span>: <span class="cn">#F6F8FB</span><span class="op">;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="va">--ink</span>: <span class="cn">#142D48</span><span class="op">;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<ul>
+<li><code>:root</code> means the <code>&lt;html&gt;</code> element. A
+variable here can be used anywhere on the page.</li>
+<li>We use it like this: <code>var(--care-blue)</code>.</li>
+<li><strong>Benefit:</strong> to change a colour, change it in
+<strong>one place</strong> and the whole site changes.</li>
+</ul>
+<p><strong>How does dark theme work?</strong></p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">[data-theme</span><span class="op">=</span><span class="st">&quot;dark&quot;</span><span class="ex">]</span> {</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="va">--bg</span>: <span class="cn">#0F1420</span><span class="op">;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="va">--ink</span>: <span class="cn">#F2F5F9</span><span class="op">;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>When <code>&lt;html data-theme="dark"&gt;</code> is set, these values
+replace the light ones. <strong>No other CSS needs to change</strong> –
+it all uses <code>var(--bg)</code> etc., so it picks up the dark colours
+automatically.</p>
+<h3 id="22-basecss--parts-we-use-again-and-again">2.2
+<code>base.css</code> – parts we use again and again</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Class</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>.btn</code>, <code>.btn-primary</code>,
+<code>.btn-secondary</code></td>
+<td>Buttons (Figma "Primary button feedback": normal, hover, pressed,
+disabled)</td>
+</tr>
+<tr class="even">
+<td><code>.input</code>, <code>.field</code>,
+<code>.field-error</code></td>
+<td>Input boxes (normal, focus = blue border, error = red border)</td>
+</tr>
+<tr class="odd">
+<td><code>.status</code>, <code>.status--waiting</code> …</td>
+<td>A coloured dot + a word (Waiting, Called, Completed, Cancelled,
+Available…)</td>
+</tr>
+<tr class="even">
+<td><code>.card</code>, <code>.card--blue</code> …</td>
+<td>White or tinted boxes</td>
+</tr>
+<tr class="odd">
+<td><code>.notice--ok</code>, <code>.notice--error</code></td>
+<td>Green / red message boxes</td>
+</tr>
+<tr class="even">
+<td><code>.visually-hidden</code></td>
+<td>Not visible on screen, but screen readers can still read it</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How is the status dot made?</strong></p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.status</span><span class="in">::before</span> {</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">content</span>: <span class="st">&quot;&quot;</span><span class="op">;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">width</span>: <span class="dv">9</span><span class="dt">px</span><span class="op">;</span> <span class="kw">height</span>: <span class="dv">9</span><span class="dt">px</span><span class="op">;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">border-radius</span>: <span class="dv">50</span><span class="dt">%</span><span class="op">;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">background</span>: currentColor<span class="op">;</span>  <span class="co">/* same colour as the text */</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu">.status--waiting</span> { <span class="kw">color</span>: <span class="fu">var(</span><span class="va">--warn</span><span class="fu">)</span><span class="op">;</span> }</span></code></pre></div>
+<p><code>::before</code> makes a small "fake" element at the start.
+<code>currentColor</code> means "use the text colour". So when we change
+the class, the dot and the word change colour together.</p>
+<p><strong>Error border:</strong> when JavaScript sets
+<code>aria-invalid="true"</code> on an input, this CSS rule works:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.input</span><span class="ex">[aria-invalid</span><span class="op">=</span><span class="st">&quot;true&quot;</span><span class="ex">]</span> { <span class="kw">border-color</span>: <span class="fu">var(</span><span class="va">--danger</span><span class="fu">)</span><span class="op">;</span> }</span></code></pre></div>
+<p><code>aria-invalid</code> also tells screen readers "this is wrong" –
+one attribute, two jobs.</p>
+<h3 id="23-portalcss--responsive-design-media-queries">2.3
+<code>portal.css</code> – responsive design (media queries)</h3>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">@media</span> (<span class="kw">max-width</span>: <span class="dv">900</span><span class="dt">px</span>) {</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">.grid-2-1</span> { <span class="kw">grid-template-columns</span>: <span class="dv">1</span><span class="dt">fr</span><span class="op">;</span> }   <span class="co">/* 2 columns → 1 */</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">.menu-toggle</span> { <span class="kw">display</span>: <span class="dv">inline-flex</span><span class="op">;</span> }      <span class="co">/* show the Menu button */</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">.site-nav</span> { <span class="kw">display</span>: <span class="dv">none</span><span class="op">;</span> }                <span class="co">/* hide the menu */</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">.site-header.is-open</span> <span class="fu">.site-nav</span> { <span class="kw">display</span>: <span class="dv">flex</span><span class="op">;</span> }</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<ul>
+<li>Screens <strong>narrower than 900px</strong> (tablet portrait 834)
+put columns under each other.</li>
+<li><strong>Below 600px</strong> (phones): stats stack, buttons become
+full width.</li>
+<li>When the Menu button is clicked, JavaScript adds the
+<code>is-open</code> class to the header, so the menu shows.</li>
+</ul>
+<p><strong>Grid layout:</strong>
+<code>display: grid; grid-template-columns: 2fr 1fr;</code> = two
+columns, the first is twice as wide as the second. (<code>fr</code> =
+"fraction" of the free space.)</p>
+<h3 id="24-kioskcss--important-parts">2.4 <code>kiosk.css</code> –
+important parts</h3>
+<ul>
+<li><strong>64px buttons:</strong>
+<code>.k-btn { min-height: 64px; }</code> – Figma rule for kiosk main
+buttons.</li>
+<li><strong>Buttons at the bottom:</strong> each step is
+<code>display: flex; flex-direction: column;</code> and the button row
+has <code>margin-top: auto;</code>. The free space goes above the
+buttons, so they sit at the bottom.</li>
+<li><strong>Selected card turns coral:</strong>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.k-choice</span><span class="in">:has(</span>input<span class="in">:checked)</span> { <span class="kw">background</span>: <span class="fu">var(</span><span class="va">--soft-coral</span><span class="fu">)</span><span class="op">;</span> <span class="kw">border-color</span>: <span class="fu">var(</span><span class="va">--patient</span><span class="fu">)</span><span class="op">;</span> }</span></code></pre></div>
+<code>:has()</code> = "the label that <strong>has</strong> a checked
+radio inside". No JavaScript is needed.</li>
+<li><strong>Only the ticket is printed:</strong>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">@media</span> <span class="dv">print</span> {</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  body <span class="op">*</span> { <span class="kw">visibility</span>: <span class="dv">hidden</span><span class="op">;</span> }</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">.ticket</span><span class="op">,</span> <span class="fu">.ticket</span> <span class="op">*</span> { <span class="kw">visibility</span>: <span class="dv">visible</span><span class="op">;</span> }</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div></li>
+</ul>
+<hr />
+<h2 id="3-javascript-files">3. JavaScript files</h2>
+<h3 id="31-script-load-order">3.1 Script load order</h3>
+<p>At the end of a page (before <code>&lt;/body&gt;</code>):</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">script</span> <span class="er">src</span><span class="ot">=</span><span class="st">&quot;../assets/js/i18n.js&quot;</span><span class="dt">&gt;&lt;/</span><span class="kw">script</span><span class="dt">&gt;</span>        <span class="co">&lt;!-- 1. words (CF_WORDS) --&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">script</span> <span class="er">src</span><span class="ot">=</span><span class="st">&quot;../assets/js/mock-api.js&quot;</span><span class="dt">&gt;&lt;/</span><span class="kw">script</span><span class="dt">&gt;</span>    <span class="co">&lt;!-- 2. CareFlowAPI --&gt;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">script</span> <span class="er">src</span><span class="ot">=</span><span class="st">&quot;../assets/js/common.js&quot;</span><span class="dt">&gt;&lt;/</span><span class="kw">script</span><span class="dt">&gt;</span>      <span class="co">&lt;!-- 3. CF helpers --&gt;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">script</span> <span class="er">src</span><span class="ot">=</span><span class="st">&quot;../assets/js/portal-home.js&quot;</span><span class="dt">&gt;&lt;/</span><span class="kw">script</span><span class="dt">&gt;</span> <span class="co">&lt;!-- 4. this page&#39;s script --&gt;</span></span></code></pre></div>
+<p>The order matters: <code>common.js</code> uses <code>CF_WORDS</code>;
+page scripts use <code>CF</code> and <code>CareFlowAPI</code>. So those
+must load first.</p>
+<p>Only <code>theme-init.js</code> loads in <code>&lt;head&gt;</code>,
+so the theme is set <strong>before</strong> the page is drawn. Otherwise
+a dark-mode user would see a white "flash" first.</p>
+<h3 id="32-what-is-function-----iife">3.2 What is
+<code>(function () { ... })();</code>? (IIFE)</h3>
+<p>Every script starts like this:</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>(<span class="kw">function</span> () {</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> form <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">getElementById</span>(<span class="st">&quot;find-form&quot;</span>)<span class="op">;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="op">...</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>})()<span class="op">;</span></span></code></pre></div>
+<p>This is an <strong>IIFE</strong> (Immediately Invoked Function
+Expression): we make a function and <strong>run it at once</strong>.
+Benefit: variables inside (like <code>form</code>) do not clash with
+variables in other scripts.</p>
+<h3 id="33-i18njs--two-languages">3.3 <code>i18n.js</code> – two
+languages</h3>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> CF_WORDS <span class="op">=</span> {</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">en</span><span class="op">:</span> { <span class="st">&quot;home.title1&quot;</span><span class="op">:</span> <span class="st">&quot;Good care.&quot;</span><span class="op">,</span> <span class="op">...</span> }<span class="op">,</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">si</span><span class="op">:</span> { <span class="st">&quot;home.title1&quot;</span><span class="op">:</span> <span class="st">&quot;හොඳ සත්කාරයක්.&quot;</span><span class="op">,</span> <span class="op">...</span> }</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>}<span class="op">;</span></span></code></pre></div>
+<p>In the HTML:</p>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">span</span> <span class="er">data-i18n</span><span class="ot">=</span><span class="st">&quot;home.title1&quot;</span><span class="dt">&gt;</span>Good care.<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;</span></span></code></pre></div>
+<p><code>applyWords()</code> in <code>common.js</code> finds every
+element with <code>data-i18n</code> and puts in the text for the chosen
+language. <strong>To add a new word:</strong> add the same key to both
+<code>en</code> and <code>si</code>, then put
+<code>data-i18n="key"</code> in the HTML.</p>
+<p>Gaps like <code>{n}</code> are filled by JavaScript:</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>CF<span class="op">.</span><span class="fu">t</span>(<span class="st">&quot;find.ahead&quot;</span><span class="op">,</span> { <span class="dt">n</span><span class="op">:</span> <span class="dv">6</span> })   <span class="co">// → &quot;6 patients ahead of you&quot;</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>                               <span class="co">// → &quot;ඔබට පෙර රෝගීන් 6 දෙනෙක්&quot;</span></span></code></pre></div>
+<h3 id="34-commonjs--the-cf-object">3.4 <code>common.js</code> – the
+<code>CF</code> object</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>CF.t(key, vars)</code></td>
+<td>Get a word in the current language</td>
+</tr>
+<tr class="even">
+<td><code>CF.applyWords()</code></td>
+<td>Translate every <code>data-i18n</code> on the page</td>
+</tr>
+<tr class="odd">
+<td><code>CF.lang()</code></td>
+<td>Current language: <code>"en"</code> or <code>"si"</code></td>
+</tr>
+<tr class="even">
+<td><code>CF.money(1250)</code></td>
+<td><code>"LKR 1,250.00"</code></td>
+</tr>
+<tr class="odd">
+<td><code>CF.dateText(date, true)</code></td>
+<td><code>"22 NOV 2026"</code></td>
+</tr>
+<tr class="even">
+<td><code>CF.statusClass("Waiting")</code></td>
+<td><code>"status--waiting"</code></td>
+</tr>
+<tr class="odd">
+<td><code>CF.onDataChange(fn, 15)</code></td>
+<td>Run <code>fn</code> when the data changes (live updates)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>When the language button is pressed:</strong>
+<code>&lt;html lang="si"&gt;</code> is set → saved in localStorage →
+<code>applyWords()</code> → a <strong>custom event</strong> called
+<code>cf:language</code> is sent. Page scripts "listen" for it and
+redraw text that JavaScript made (e.g. "6 patients ahead"):</p>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="bu">document</span><span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">&quot;cf:language&quot;</span><span class="op">,</span> draw)<span class="op">;</span></span></code></pre></div>
+<p><strong>How do live updates work?</strong></p>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="bu">window</span><span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">&quot;storage&quot;</span><span class="op">,</span> <span class="kw">function</span> (<span class="bu">event</span>) { <span class="op">...</span> <span class="fu">callback</span>()<span class="op">;</span> })<span class="op">;</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="pp">setInterval</span>(callback<span class="op">,</span> <span class="dv">15</span> <span class="op">*</span> <span class="dv">1000</span>)<span class="op">;</span></span></code></pre></div>
+<ul>
+<li><code>storage</code> event: when <strong>another tab</strong> (e.g.
+the kiosk) changes localStorage, this tab is told at once → instant
+update.</li>
+<li><code>setInterval</code>: fetch the data again every 15 seconds
+(like polling a real server).</li>
+</ul>
+<h3 id="35-mock-apijs--member-2s-back-end-the-fake-one">3.5
+<code>mock-api.js</code> – Member 2's back-end (the fake one)</h3>
+<p>This holds the logic of Member 2's <strong>Queue Management
+service</strong> and <strong>Notification service</strong>. The real
+back-end (Node.js + Express + PostgreSQL) is not ready yet, so the data
+is saved in the browser's <strong>localStorage</strong>.</p>
+<p><strong>Tables (from the proposal):</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Proposal table</th>
+<th>In <code>mock-api.js</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>queue_entries</code></td>
+<td><code>db.queueEntries</code> (array)</td>
+</tr>
+<tr class="even">
+<td><code>queue_settings</code></td>
+<td><code>SETTINGS</code> object</td>
+</tr>
+<tr class="odd">
+<td><code>notification_templates</code></td>
+<td><code>TEMPLATES</code> object</td>
+</tr>
+<tr class="even">
+<td><code>notifications</code></td>
+<td><code>db.notifications</code></td>
+</tr>
+<tr class="odd">
+<td><code>notification_logs</code></td>
+<td><code>db.notificationLogs</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Every function returns a Promise:</strong></p>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">respond</span>(value) {</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="kw">new</span> <span class="bu">Promise</span>(<span class="kw">function</span> (resolve) {</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    <span class="pp">setTimeout</span>(<span class="kw">function</span> () { <span class="fu">resolve</span>(value)<span class="op">;</span> }<span class="op">,</span> <span class="dv">250</span>)<span class="op">;</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>So pages use <code>await</code>:</p>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> summary <span class="op">=</span> <span class="cf">await</span> CareFlowAPI<span class="op">.</span><span class="fu">getQueueSummary</span>()<span class="op">;</span></span></code></pre></div>
+<p><code>fetch()</code> also returns a Promise. So when the real API is
+ready, <strong>the page code does not change</strong> – only the inside
+of <code>mock-api.js</code>:</p>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Now (mock):</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>getQueueSummary<span class="op">:</span> <span class="kw">function</span> () { <span class="kw">const</span> db <span class="op">=</span> <span class="fu">load</span>()<span class="op">;</span> <span class="op">...</span> <span class="cf">return</span> <span class="fu">respond</span>({<span class="op">...</span>})<span class="op">;</span> }</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="co">// Later (real API):</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>getQueueSummary<span class="op">:</span> <span class="kw">async</span> <span class="kw">function</span> () {</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> res <span class="op">=</span> <span class="cf">await</span> <span class="fu">fetch</span>(<span class="st">&quot;/api/queue/summary&quot;</span>)<span class="op">;</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> res<span class="op">.</span><span class="fu">json</span>()<span class="op">;</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p><strong>Important functions:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>Real endpoint</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>getDoctorAvailability()</code></td>
+<td><code>GET /api/doctor-availability</code></td>
+<td>Only status + updatedAt (public)</td>
+</tr>
+<tr class="even">
+<td><code>getQueueSummary()</code></td>
+<td><code>GET /api/queue/summary</code></td>
+<td>Now seeing, waiting count, estimate (no names)</td>
+</tr>
+<tr class="odd">
+<td><code>findMyQueue(mobile, number)</code></td>
+<td><code>GET /api/queue/lookup</code></td>
+<td>A result only if BOTH numbers match</td>
+</tr>
+<tr class="even">
+<td><code>findPatientByMobile(mobile)</code></td>
+<td>Member 1's Patient service</td>
+<td>First name, sex, area (no date of birth)</td>
+</tr>
+<tr class="odd">
+<td><code>verifyPatientDob(id, dob)</code></td>
+<td>Member 1's Patient service</td>
+<td>Only <code>true</code> / <code>false</code></td>
+</tr>
+<tr class="even">
+<td><code>createQueueEntry(form)</code></td>
+<td><code>POST /api/queue/entries</code></td>
+<td>New number + SMS</td>
+</tr>
+<tr class="odd">
+<td><code>callNext(type)</code></td>
+<td><code>PATCH /api/queue/entries/:id/call</code></td>
+<td>Calls the next patient + SMS</td>
+</tr>
+<tr class="even">
+<td><code>cancelEntry(id)</code></td>
+<td><code>PATCH /api/queue/entries/:id</code></td>
+<td>Marks as Cancelled</td>
+</tr>
+<tr class="odd">
+<td><code>sendNotification(...)</code></td>
+<td><code>POST /api/notifications</code></td>
+<td>Called by the Lab service (Member 4)</td>
+</tr>
+<tr class="even">
+<td><code>listNotifications()</code></td>
+<td><code>GET /api/notifications</code></td>
+<td>SMS history</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How do we count people ahead?
+(<code>countAhead</code>)</strong></p>
+<pre><code>ahead = Waiting people with a smaller number + (1 if someone is with the doctor)
+estimated time = ahead × 4 minutes, rounded UP to the next 5
+example: 6 × 4 = 24 → 25 minutes</code></pre>
+<p><strong>Next number (<code>nextQueueNumber</code>):</strong> the
+biggest number used today for that visit type + 1, padded to 3 digits
+(<code>"A-" + "027"</code>). When the day changes
+(<code>db.date !== todayText()</code>), numbers start from 001
+again.</p>
+<p><strong>How is an SMS sent? (<code>queueSms</code> →
+<code>finishSms</code>)</strong></p>
+<ol type="1">
+<li>Pick the template and fill gaps like <code>{number}</code>
+(<code>fillTemplate</code>)</li>
+<li>Add it to <code>notifications</code> with
+<code>status: "Pending"</code> + a log line</li>
+<li>After 1.5 seconds, <code>finishSms</code> → <code>"Sent"</code> if
+the number is valid, otherwise <code>"Failed"</code> + a log line</li>
+</ol>
+<p>The SMS has <strong>no patient name and no medical details</strong> –
+only the number and where to go.</p>
+<p><strong>"Turn soon" reminder
+(<code>sendTurnSoonReminders</code>):</strong> every time the queue
+moves, the person with <strong>exactly 2 people ahead</strong> gets an
+SMS. <code>reminderSent = true</code> makes sure it is sent only
+once.</p>
+<h3 id="36-portal-homejs">3.6 <code>portal-home.js</code></h3>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> [doctor<span class="op">,</span> queue] <span class="op">=</span> <span class="cf">await</span> <span class="bu">Promise</span><span class="op">.</span><span class="fu">all</span>([</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  CareFlowAPI<span class="op">.</span><span class="fu">getDoctorAvailability</span>()<span class="op">,</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  CareFlowAPI<span class="op">.</span><span class="fu">getQueueSummary</span>()</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>])<span class="op">;</span></span></code></pre></div>
+<p><code>Promise.all</code> sends both requests <strong>at the same
+time</strong> (not one after the other) → faster.</p>
+<div class="sourceCode" id="cb22"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> away <span class="op">=</span> doctor<span class="op">.</span><span class="at">status</span> <span class="op">===</span> <span class="st">&quot;Unavailable&quot;</span><span class="op">;</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>viewOpen<span class="op">.</span><span class="at">hidden</span> <span class="op">=</span> away<span class="op">;</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>viewAway<span class="op">.</span><span class="at">hidden</span> <span class="op">=</span> <span class="op">!</span>away<span class="op">;</span></span></code></pre></div>
+<p>If the doctor is away, hide the normal view and show "Your care can
+still move forward". Because of <code>try { } catch { }</code>, the page
+does not break if data fails to load – it shows a red error message.</p>
+<h3 id="37-find-queuejs">3.7 <code>find-queue.js</code></h3>
+<ol type="1">
+<li><code>form.addEventListener("submit", ...)</code> – runs when the
+form is sent</li>
+<li><code>event.preventDefault()</code> – stops the page from
+reloading</li>
+<li><code>normaliseMobile()</code> – turns <code>"0771234567"</code>,
+<code>"+94 77 123 4567"</code> etc. into <code>"+94771234567"</code>;
+returns <code>null</code> if wrong</li>
+<li><code>normaliseQueueNumber()</code> – <code>"a24"</code> →
+<code>"A-024"</code></li>
+<li>If wrong → <code>setError()</code> – red border + message</li>
+<li>Button shows "Searching…" and is disabled (stops double clicks)</li>
+<li><code>drawResult()</code> – different text for each status (Waiting
+/ Called / Completed / Cancelled)</li>
+<li>The search is saved in <code>sessionStorage</code> – it survives a
+page refresh, but <strong>is deleted when the tab closes</strong>
+(privacy)</li>
+</ol>
+<h3 id="38-kioskjs--the-wizard">3.8 <code>kiosk.js</code> – the
+wizard</h3>
+<p><strong>The state object:</strong> everything the patient enters is
+in <strong>one object</strong>:</p>
+<div class="sourceCode" id="cb23"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> visit <span class="op">=</span> {</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">step</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">visitType</span><span class="op">:</span> <span class="kw">null</span><span class="op">,</span> <span class="dt">mobileDigits</span><span class="op">:</span> <span class="st">&quot;&quot;</span><span class="op">,</span> <span class="dt">patient</span><span class="op">:</span> <span class="kw">null</span><span class="op">,</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">fullName</span><span class="op">:</span> <span class="st">&quot;&quot;</span><span class="op">,</span> <span class="dt">dob</span><span class="op">:</span> <span class="st">&quot;&quot;</span><span class="op">,</span> <span class="dt">sex</span><span class="op">:</span> <span class="st">&quot;&quot;</span><span class="op">,</span> <span class="dt">area</span><span class="op">:</span> <span class="st">&quot;&quot;</span><span class="op">,</span> <span class="dt">smsOptIn</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">ticket</span><span class="op">:</span> <span class="kw">null</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>}<span class="op">;</span></span></code></pre></div>
+<p><strong>Changing steps (<code>goTo</code>):</strong></p>
+<div class="sourceCode" id="cb24"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>steps<span class="op">.</span><span class="fu">forEach</span>(<span class="kw">function</span> (section) {</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  section<span class="op">.</span><span class="at">hidden</span> <span class="op">=</span> <span class="bu">Number</span>(section<span class="op">.</span><span class="at">dataset</span><span class="op">.</span><span class="at">step</span>) <span class="op">!==</span> stepNumber<span class="op">;</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div>
+<p>The HTML has all 6 steps as
+<code>&lt;section class="k-step" data-step="3"&gt;</code>.
+<code>goTo(3)</code> shows only step 3. <code>dataset.step</code> = the
+value of the <code>data-step</code> attribute.</p>
+<p><strong>Number pad:</strong> each button has
+<code>data-key="7"</code> etc. A click adds the digit to
+<code>visit.mobileDigits</code>. At 10 digits we call
+<code>findPatientByMobile()</code>.</p>
+<p><strong>Why <code>lookupCounter</code>?</strong> If the patient
+changes the number quickly, an old answer could arrive late and show the
+wrong name. So each lookup gets a number, and we only use the answer of
+the <strong>newest</strong> one.</p>
+<p><strong>Step 4 – date of birth check:</strong></p>
+<div class="sourceCode" id="cb25"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> ok <span class="op">=</span> <span class="cf">await</span> CareFlowAPI<span class="op">.</span><span class="fu">verifyPatientDob</span>(visit<span class="op">.</span><span class="at">patient</span><span class="op">.</span><span class="at">id</span><span class="op">,</span> dobInput<span class="op">.</span><span class="at">value</span>)<span class="op">;</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="op">!</span>ok) { <span class="fu">setFieldError</span>(dobInput<span class="op">,</span> <span class="st">&quot;k.s4.dobWrong&quot;</span>)<span class="op">;</span> <span class="cf">return</span><span class="op">;</span> }</span></code></pre></div>
+<p><strong>Step 5 – confirm:</strong>
+<code>confirmBtn.disabled = true</code> stops a double tap making two
+tickets. <code>try / catch / finally</code> – the button is turned back
+on even if there is an error.</p>
+<p><strong>Two timers:</strong></p>
+<ul>
+<li>Ticket countdown: <code>setInterval</code> counts down each second;
+at 0 → <code>resetKiosk()</code></li>
+<li>Idle timer: <code>pointerdown</code>, <code>keydown</code>,
+<code>input</code> events set <code>idleSeconds = 0</code>. On steps
+2–5: 60 s → warning, 75 s → reset</li>
+</ul>
+<h3 id="39-carebotjs">3.9 <code>carebot.js</code></h3>
+<ol type="1">
+<li><code>TOPICS</code> – key words (English + Sinhala) for each
+topic</li>
+<li><code>findTopic()</code> – the <strong>first</strong> topic that
+matches. <strong>Emergency topics are checked first</strong></li>
+<li><code>makeAnswer()</code> – a <code>switch</code> gives the answer.
+The <code>queue</code> and <code>doctor</code> topics get <strong>live
+data</strong> with <code>await CareFlowAPI…</code></li>
+<li><code>addBubble()</code> uses <code>textContent</code>, so if a
+patient types HTML or a script, it does not run (<strong>protects
+against XSS</strong>)</li>
+</ol>
+<hr />
+<h2 id="4-accessibility-usable-by-everyone">4. Accessibility (usable by
+everyone)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>What</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>aria-live="polite"</code></td>
+<td>Screen readers read the live queue numbers when they change</td>
+</tr>
+<tr class="even">
+<td><code>aria-current="page"</code></td>
+<td>The current page in the menu</td>
+</tr>
+<tr class="odd">
+<td><code>aria-invalid="true"</code></td>
+<td>A wrong input (red border + screen reader)</td>
+</tr>
+<tr class="even">
+<td><code>role="progressbar"</code> + <code>aria-valuenow</code></td>
+<td>The progress bar on Find your queue</td>
+</tr>
+<tr class="odd">
+<td><code>:focus-visible</code> outline</td>
+<td>Blue box when using the keyboard</td>
+</tr>
+<tr class="even">
+<td>Status = colour + <strong>word</strong></td>
+<td>Works for colour-blind people</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;label for="…"&gt;</code></td>
+<td>The input's name for screen readers</td>
+</tr>
+<tr class="even">
+<td><code>prefers-reduced-motion</code></td>
+<td>Turns off animation for people who don't want it</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-how-to-make-changes-quick-guide">5. How to make changes (quick
+guide)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>You want to change</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A colour</td>
+<td><code>assets/css/tokens.css</code></td>
+</tr>
+<tr class="even">
+<td>Consultation fee</td>
+<td><code>mock-api.js</code> → <code>SETTINGS.consultationFee</code> (+
+the text in the HTML)</td>
+</tr>
+<tr class="odd">
+<td>Lab test prices</td>
+<td><code>portal/services.html</code> and <code>carebot.js</code> →
+<code>LAB_PRICES</code></td>
+</tr>
+<tr class="even">
+<td>Minutes per patient</td>
+<td><code>mock-api.js</code> →
+<code>SETTINGS.minutesPerPatient</code></td>
+</tr>
+<tr class="odd">
+<td>"2 ahead" reminder → 3</td>
+<td><code>mock-api.js</code> →
+<code>SETTINGS.remindWhenAhead</code></td>
+</tr>
+<tr class="even">
+<td>SMS text</td>
+<td><code>mock-api.js</code> → <code>TEMPLATES</code></td>
+</tr>
+<tr class="odd">
+<td>A Sinhala word</td>
+<td><code>assets/js/i18n.js</code> → the <code>si</code> part</td>
+</tr>
+<tr class="even">
+<td>Kiosk timeout</td>
+<td><code>kiosk.js</code> → <code>IDLE_WARNING_SECONDS</code>,
+<code>IDLE_RESET_SECONDS</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-possible-viva-questions">6. Possible viva questions</h2>
+<p><strong>Q: Why not React? The proposal says React.</strong> A: This
+part was built with HTML, CSS and JavaScript. The design tokens, i18n
+words and API functions are kept separate, so they can be moved into
+React later. (Agree this with the team.)</p>
+<p><strong>Q: Where is the data saved?</strong> A: For now, in the
+browser's <code>localStorage</code>
+(<code>careflow.member2.db.v1</code>). In the real system it will be in
+the <code>queue_db</code> and <code>notification_db</code> PostgreSQL
+databases.</p>
+<p><strong>Q: How does the portal update when the kiosk gives a
+number?</strong> A: The kiosk saves to localStorage → the browser sends
+a <code>storage</code> event to other tabs → the portal's
+<code>CF.onDataChange</code> runs <code>refresh()</code>.</p>
+<p><strong>Q: Is a real SMS sent?</strong> A: No. <code>finishSms</code>
+acts like a gateway. In the real system only the Notification service
+talks to the Notify.lk API.</p>
+<p><strong>Q: Can someone look up another person's queue?</strong> A: No
+– you need the mobile number <strong>and</strong> the queue number, and
+only the first name is shown.</p>
+</body>
+</html>

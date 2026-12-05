@@ -1,0 +1,798 @@
+/* =========================================================
+   CareFlow – Public web portal styles
+   ---------------------------------------------------------
+   Pages: Home, Doctor-unavailable view, Find your queue,
+          Services & prices, 404.
+   Screen sizes from Figma "Responsive contract":
+     Desktop 1440 · Tablet landscape 1194 · Tablet portrait 834
+   We also added phone size (below 600px), because most
+   patients will open the public page on a phone.
+   ========================================================= */
+
+/* ---------- 1. Page width ---------- */
+.container {
+  width: 100%;
+  max-width: 1200px;         /* content width inside a 1440 desktop frame */
+  margin: 0 auto;
+  padding: 0 var(--space-5);
+}
+
+.page {
+  padding-top: var(--space-5);
+  padding-bottom: var(--space-7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* A simple vertical stack with the same gap as .page */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* ---------- 2. Header and navigation ---------- */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;           /* header stays on top when scrolling */
+  top: 0;
+  z-index: 20;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  min-height: 76px;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--care-blue);
+}
+
+[data-theme="dark"] .logo {
+  color: var(--link);
+}
+
+.logo:hover {
+  text-decoration: none;
+}
+
+/* The nav takes all free space: links in the middle, buttons on the right. */
+.site-nav {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.nav-links {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: var(--space-7);
+  margin: 0 auto;              /* centre the links */
+}
+
+.nav-links a {
+  font-size: 14px;
+  color: var(--muted);
+  padding: var(--space-2) 0;
+}
+
+/* The page you are on is blue and bold (Figma). */
+.nav-links a[aria-current="page"] {
+  color: var(--link);
+  font-weight: 700;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* "EN | සිං" button with a light grey background. */
+.lang-switch,
+.theme-switch {
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--surface-muted);
+  color: var(--muted);
+  font: 14px var(--font-body);
+  cursor: pointer;
+}
+
+.lang-switch .is-active {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.btn-staff {
+  min-height: 44px;
+  font-size: 15px;
+  color: var(--link);
+}
+
+/* Menu button: hidden on big screens, shown on small screens. */
+.menu-toggle {
+  display: none;
+  margin-left: auto;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 14px var(--font-body);
+  cursor: pointer;
+}
+
+/* ---------- 3. Home: hero (big gradient box) ---------- */
+.hero {
+  background: var(--hero-gradient);
+  border-radius: var(--radius-hero);
+  padding: var(--space-6);
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: var(--space-6);
+  align-items: center;
+  /* CHANGE FROM FIGMA: text on the hero is WHITE in both themes.
+     In the Figma light frame the text was dark navy on a dark blue
+     background, which is very hard to read. */
+  color: #FFFFFF;
+}
+
+.hero h1,
+.hero .eyebrow {
+  color: #FFFFFF;
+}
+
+.hero .eyebrow {
+  font-size: 11px;
+}
+
+.hero h1 {
+  margin: var(--space-4) 0;
+}
+
+.hero h1 span {
+  display: block;              /* "Good care." and "Less waiting." on two lines */
+}
+
+.hero-lead {
+  max-width: 420px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.hero-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-5);
+}
+
+/* White doctor card inside the hero. */
+.doctor-card {
+  width: 100%;
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius-card);
+  padding: var(--space-5);
+}
+
+.doctor-card .date {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.doctor-card h2 {
+  font-size: 22px;
+  margin: var(--space-2) 0 var(--space-3);
+}
+
+.doctor-card .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.doctor-card .next {
+  margin-top: var(--space-3);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.hero-cta {
+  min-width: 220px;
+}
+
+/* ---------- 4. Home: queue card + consultation card ---------- */
+.grid-2-1 {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-5);
+}
+
+.card-meta {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: var(--space-1);
+}
+
+/* Little green dot that "breathes" to show the queue is live. */
+.live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--fresh-teal);
+  margin-right: 6px;
+  vertical-align: middle;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+}
+
+.stat-value {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.stat-value.is-number {
+  color: var(--care-blue);
+}
+
+[data-theme="dark"] .stat-value.is-number {
+  color: var(--link);
+}
+
+.stat-label {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: var(--space-2);
+}
+
+.price {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 28px;
+  color: var(--ink);
+  margin: var(--space-4) 0 var(--space-2);
+}
+
+.text-link {
+  display: inline-block;
+  margin-top: var(--space-4);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Error box shown when data cannot load (Figma "Error" state). */
+.load-error {
+  margin-top: var(--space-4);
+}
+
+/* ---------- 5. Home: "Care that fits your day" cards ---------- */
+.section-title {
+  margin-bottom: var(--space-4);
+}
+
+.service-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+}
+
+/* The whole card is a link. */
+.service-card {
+  display: block;
+  color: inherit;
+  min-height: 140px;
+  transition: transform 0.15s;
+}
+
+.service-card:hover {
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.service-card h3 {
+  font-size: 18px;
+}
+
+.service-card p {
+  margin-top: var(--space-3);
+  color: var(--muted);
+}
+
+.service-card .text-link {
+  color: var(--link);
+}
+
+/* ---------- 6. Footer ---------- */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  padding-bottom: var(--space-6);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* "CareBot / Ask a question →" looks like a link but is a button. */
+.link-button {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: 700 13px var(--font-body);
+  color: var(--link);
+  cursor: pointer;
+}
+
+.link-button:hover {
+  text-decoration: underline;
+}
+
+/* ---------- 7. Doctor unavailable view ---------- */
+.away {
+  padding: var(--space-6) 0;
+}
+
+.away h1 span {
+  display: block;
+}
+
+.away-lead {
+  margin-top: var(--space-5);
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.away-box {
+  margin-top: var(--space-6);
+  max-width: 1100px;
+  padding: var(--space-6) var(--space-5);
+}
+
+.away-box h2 {
+  color: var(--danger);
+  font-size: 24px;
+}
+
+.away-box p {
+  margin-top: var(--space-4);
+  max-width: 520px;
+  color: var(--muted);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+/* Pink "Ask CareBot" button from Figma. */
+.btn-soft {
+  background: #FCE7EE;
+  color: var(--ink);
+}
+
+[data-theme="dark"] .btn-soft {
+  background: var(--soft-violet);
+  color: var(--ink);
+}
+
+/* ---------- 8. Find your queue ---------- */
+.page-intro h1 {
+  margin: var(--space-3) 0 var(--space-3);
+}
+
+.find-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.7fr;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.find-left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.find-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.find-form h2 {
+  font-size: 22px;
+}
+
+.now-card .queue-number {
+  font-size: 44px;
+  margin: var(--space-4) 0;
+}
+
+.result-card {
+  min-height: 100%;
+}
+
+.result-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.result-head h2 {
+  font-size: 22px;
+}
+
+.result-label {
+  margin-top: var(--space-5);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.result-card .queue-number {
+  margin: var(--space-3) 0 var(--space-4);
+  font-size: clamp(48px, 7vw, 72px);
+}
+
+/* Progress bar: grey track + teal fill. Width is set by JavaScript. */
+.progress {
+  height: 32px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: #D6E0EC;
+}
+
+[data-theme="dark"] .progress {
+  background: #2C3748;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  background: var(--fresh-teal);
+  transition: width 0.6s ease;
+}
+
+.result-ahead {
+  margin-top: var(--space-5);
+  font-size: 22px;
+}
+
+.result-lines {
+  margin-top: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: 15px;
+}
+
+.result-card .notice {
+  margin-top: var(--space-4);
+}
+
+/* Empty state (before searching). */
+.result-empty {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-height: 300px;
+}
+
+.result-empty .queue-number {
+  color: var(--border);
+}
+
+.below-note {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- 9. Services & prices ---------- */
+.price-band {
+  background: var(--hero-gradient);
+  border-radius: var(--radius-hero);
+  padding: var(--space-5) var(--space-6);
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: var(--space-5);
+  /* CHANGE FROM FIGMA: white text (same reason as the home hero). */
+  color: #FFFFFF;
+}
+
+.price-band h2,
+.price-band .band-price {
+  color: #FFFFFF;
+}
+
+.band-price {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 28px;
+}
+
+.price-band .status {
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+.band-meta {
+  margin-top: var(--space-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.services-layout {
+  display: grid;
+  grid-template-columns: 1.85fr 1fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: var(--space-4);
+}
+
+.price-table th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: var(--space-2) var(--space-3);
+}
+
+.price-table td {
+  padding: var(--space-3);
+  color: var(--ink);
+}
+
+.price-table td:last-child,
+.price-table th:last-child {
+  width: 30%;
+}
+
+.price-table td:last-child {
+  font-weight: 700;
+}
+
+/* Every second row has a grey background (zebra rows, like Figma). */
+.price-table tbody tr:nth-child(odd) td {
+  background: var(--bg);
+}
+
+.price-table tbody tr td:first-child { border-radius: 6px 0 0 6px; }
+.price-table tbody tr td:last-child  { border-radius: 0 6px 6px 0; }
+
+.table-note {
+  margin-top: var(--space-2);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.subhead {
+  margin-top: var(--space-6);
+  font-size: 18px;
+}
+
+.prep-card h2 {
+  font-size: 22px;
+}
+
+.prep-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-6) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  color: var(--ink);
+}
+
+.prep-list .prep-num {
+  display: inline-block;
+  width: 28px;
+}
+
+.prep-contact {
+  color: var(--ok);
+}
+
+/* ---------- 10. 404 page ---------- */
+.state-page {
+  max-width: 560px;
+  margin: var(--space-8) auto;
+  text-align: left;
+}
+
+.state-big {
+  font-family: var(--font-heading);
+  font-size: 88px;
+  font-weight: 700;
+  color: var(--care-blue);
+  line-height: 1;
+  margin: var(--space-5) 0;
+}
+
+.state-page p {
+  margin-top: var(--space-3);
+  color: var(--muted);
+}
+
+.state-page .btn {
+  margin-top: var(--space-6);
+}
+
+/* =========================================================
+   RESPONSIVE RULES
+   ========================================================= */
+
+/* Tablet landscape (about 1194px): smaller gaps in the menu. */
+@media (max-width: 1200px) {
+  .nav-links {
+    gap: var(--space-5);
+  }
+}
+
+/* Tablet portrait (834px) and phones: stacked layout + menu button. */
+@media (max-width: 900px) {
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+  }
+
+  /* The menu is hidden until the "Menu" button is pressed. */
+  .site-nav {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: var(--space-4);
+  }
+
+  .site-header.is-open .site-nav {
+    display: flex;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: var(--space-3) 0;
+  }
+
+  .nav-actions {
+    flex-wrap: wrap;
+  }
+
+  .nav-actions .btn-staff {
+    flex-basis: 100%;
+  }
+
+  /* Hero: one column, doctor card under the heading. */
+  .hero {
+    grid-template-columns: 1fr;
+    padding: var(--space-5);
+  }
+
+  .hero-side {
+    align-items: stretch;
+  }
+
+  .grid-2-1,
+  .find-layout,
+  .services-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .service-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .price-band {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  .container {
+    padding: 0 var(--space-4);
+  }
+
+  /* Stats go one under the other, like the Figma tablet-portrait frame. */
+  .stats {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .hero-cta,
+  .button-row .btn {
+    width: 100%;
+  }
+
+  .price-table th,
+  .price-table td {
+    padding: var(--space-2);
+    font-size: 14px;
+  }
+}
+
+/* Small space above the note under the result card. */
+.note-gap {
+  margin-top: var(--space-3);
+}
+
+/* Push an item to the right side of a flex row (used on the 404 header). */
+.push-right {
+  margin-left: auto;
+}
+
+/* Sinhala letters are wider and taller, so the biggest headings
+   are made a little smaller when the page is in Sinhala. */
+html[lang="si"] .h-display {
+  font-size: clamp(30px, 3.6vw, 42px);
+  line-height: 1.35;
+}
+
+html[lang="si"] .h-1 {
+  font-size: clamp(24px, 2.6vw, 28px);
+  line-height: 1.4;
+}

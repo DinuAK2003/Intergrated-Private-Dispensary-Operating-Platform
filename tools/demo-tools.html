@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!--
+  =========================================================
+  CareFlow – DEMO TOOLS (for testing and the viva only)
+  ---------------------------------------------------------
+  This is NOT a Figma screen and NOT part of the final product.
+  The other members' apps (Doctor app, Assistant app, Lab app)
+  are not connected yet, so this page lets us PRETEND to be them:
+    - change the doctor's status   (Doctor / Assistant app)
+    - "Call next patient"           (Doctor app)
+    - send "report ready" SMS       (Lab app → Notification)
+  It also shows Member 2's back-end data:
+    - today's queue (queue_entries)
+    - every SMS and its delivery status (notifications + logs)
+  =========================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CareFlow – Member 2 demo tools</title>
+  <script src="../assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+  <main class="tools">
+    <header class="tools-head">
+      <div>
+        <p class="eyebrow">Member 2 · testing only</p>
+        <h1 class="h-1">Demo tools</h1>
+        <p class="muted">Use this page in a second browser tab next to the kiosk or the portal. Changes show there within a few seconds.</p>
+      </div>
+      <nav class="tools-links" aria-label="Open the apps">
+        <a class="btn btn-secondary" href="../portal/index.html" target="_blank">Open portal</a>
+        <a class="btn btn-secondary" href="../kiosk/index.html" target="_blank">Open kiosk</a>
+      </nav>
+    </header>
+
+    <div class="tools-grid">
+      <!-- 1. Doctor availability -->
+      <section class="card">
+        <h2 class="h-3">1. Doctor availability</h2>
+        <p class="muted small">Real system: the Doctor (Member 1) or Assistant (Member 3) changes this.</p>
+        <div class="segmented" role="group" aria-label="Doctor status">
+          <button type="button" data-status="Available">Available</button>
+          <button type="button" data-status="Busy">Busy</button>
+          <button type="button" data-status="Unavailable">Unavailable</button>
+        </div>
+        <p class="small" id="status-now">Now: –</p>
+      </section>
+
+      <!-- 2. Call next -->
+      <section class="card">
+        <h2 class="h-3">2. Move the queue</h2>
+        <p class="muted small">Real system: the doctor presses “Call next” (PATCH /queue/entries/:id/call).</p>
+        <div class="button-stack">
+          <button class="btn btn-primary" type="button" data-call="doctor">Call next – Doctor (A)</button>
+          <button class="btn btn-secondary" type="button" data-call="medicine">Call next – Medicine (M)</button>
+          <button class="btn btn-secondary" type="button" data-call="lab">Call next – Lab (L)</button>
+        </div>
+      </section>
+
+      <!-- 3. Report ready SMS -->
+      <section class="card">
+        <h2 class="h-3">3. Lab report ready</h2>
+        <p class="muted small">Real system: the Laboratory service (Member 4) calls POST /notifications.</p>
+        <form id="report-form" class="button-stack" novalidate>
+          <label class="field">
+            <span class="label">Patient mobile</span>
+            <input class="input" id="report-mobile" type="tel" value="+94 77 123 4567">
+          </label>
+          <button class="btn btn-primary" type="submit">Send “report ready” SMS</button>
+        </form>
+      </section>
+
+      <!-- 4. Reset -->
+      <section class="card">
+        <h2 class="h-3">4. Start again</h2>
+        <p class="muted small">Puts back the sample queue (A-018 with the doctor, 8 waiting).</p>
+        <button class="btn btn-secondary" type="button" id="reset-btn">Reset demo data</button>
+      </section>
+    </div>
+
+    <!-- Queue table -->
+    <section class="card">
+      <h2 class="h-3">Today’s queue <span class="muted small">(queue_entries)</span></h2>
+      <div class="table-wrap">
+        <table class="tools-table">
+          <thead>
+            <tr><th>Number</th><th>Type</th><th>Patient</th><th>Mobile</th><th>SMS</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody id="queue-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SMS table -->
+    <section class="card">
+      <h2 class="h-3">SMS outbox <span class="muted small">(notifications + notification_logs)</span></h2>
+      <p class="muted small">No real SMS is sent. The fake gateway marks each message “Sent” after 1.5 seconds.</p>
+      <div class="table-wrap">
+        <table class="tools-table">
+          <thead>
+            <tr><th>Time</th><th>Template</th><th>To</th><th>Message</th><th>Status</th></tr>
+          </thead>
+          <tbody id="sms-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/mock-api.js"></script>
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/demo-tools.js"></script>
+</body>
+</html>

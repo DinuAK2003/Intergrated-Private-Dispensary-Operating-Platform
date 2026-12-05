@@ -1,0 +1,88 @@
+/* =========================================================
+   CareFlow – Fonts (saved inside the project)
+   ---------------------------------------------------------
+   The font files are in assets/fonts/, so the pages look the
+   same even WITHOUT internet. This matters for the kiosk,
+   because clinic Wi-Fi can go down.
+   All three fonts use the free SIL Open Font License (see
+   the LICENSE files in assets/fonts/).
+
+   @font-face tells the browser: "when CSS asks for this
+   font name and weight, use this file".
+   font-display: swap = show text right away with a backup
+   font, then switch when our font has loaded.
+   ========================================================= */
+
+/* ---------- Inter (body text) ---------- */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../assets/fonts/inter-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../../assets/fonts/inter-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../../assets/fonts/inter-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../assets/fonts/inter-latin-700-normal.woff2") format("woff2");
+}
+
+/* ---------- Plus Jakarta Sans (headings) ---------- */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../../assets/fonts/plus-jakarta-sans-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../assets/fonts/plus-jakarta-sans-latin-700-normal.woff2") format("woff2");
+}
+
+/* ---------- Noto Sans Sinhala (Sinhala letters) ----------
+   unicode-range = only use this font for Sinhala letters.
+   English letters still use Inter / Plus Jakarta Sans. */
+@font-face {
+  font-family: "Noto Sans Sinhala";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../assets/fonts/noto-sans-sinhala-sinhala-400-normal.woff2") format("woff2");
+  unicode-range: U+0D81-0DF4, U+200C-200D, U+25CC;
+}
+@font-face {
+  font-family: "Noto Sans Sinhala";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../../assets/fonts/noto-sans-sinhala-sinhala-600-normal.woff2") format("woff2");
+  unicode-range: U+0D81-0DF4, U+200C-200D, U+25CC;
+}
+@font-face {
+  font-family: "Noto Sans Sinhala";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../assets/fonts/noto-sans-sinhala-sinhala-700-normal.woff2") format("woff2");
+  unicode-range: U+0D81-0DF4, U+200C-200D, U+25CC;
+}

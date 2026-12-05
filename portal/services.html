@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<!--
+  =========================================================
+  CareFlow – Public web portal – SERVICES & PRICES
+  Owner: Member 2 (Patient-facing module)
+  Figma: "02 Public Portal" → Services & prices (light/dark, 3 sizes)
+
+  Mostly plain HTML. The only live part is the doctor status
+  inside the gradient band (services.js).
+  =========================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CareFlow consultation and lab test prices.">
+  <title>Services &amp; prices – CareFlow</title>
+  <script src="../assets/js/theme-init.js"></script>
+  <!-- Fonts from Figma (saved locally): Plus Jakarta Sans, Inter, Noto Sans Sinhala -->
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/portal.css">
+  <link rel="stylesheet" href="../assets/css/carebot.css">
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" data-i18n="brand">CareFlow</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        ☰&nbsp;<span data-i18n="nav.menu">Menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="find-queue.html" data-i18n="nav.queue">Find your queue</a></li>
+          <li><a href="services.html" aria-current="page" data-i18n="nav.services">Services &amp; prices</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="lang-switch" type="button" data-i18n-aria="nav.lang">
+            <span class="lang-en">EN</span> | <span class="lang-si">සිං</span>
+          </button>
+          <button class="theme-switch" type="button" data-i18n-aria="theme.label" aria-pressed="false">
+            <span data-theme-label>Dark</span>
+          </button>
+          <a class="btn btn-secondary btn-staff" href="#staff-login" data-i18n="nav.staff">Staff login</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page">
+    <div class="page-intro">
+      <p class="eyebrow" data-i18n="svc.eyebrow">Clear prices. Confident choices.</p>
+      <h1 class="h-1" data-i18n="svc.title">Everyday care, without surprises.</h1>
+      <p class="muted" data-i18n="svc.lead">Consultations, essential tests and support from your local care team.</p>
+    </div>
+
+    <!-- Gradient band: consultation price + live doctor status -->
+    <section class="price-band" aria-labelledby="band-title">
+      <div>
+        <h2 id="band-title" class="h-3" data-i18n="svc.consultTitle">General consultation</h2>
+        <p class="band-meta">
+          <span id="band-doctor">Dr. Nimal Perera</span>
+          <span class="status" id="band-status">Available today</span>
+        </p>
+      </div>
+      <p class="band-price">LKR 1,250.00</p>
+      <a class="btn btn-primary" href="find-queue.html" data-i18n="home.plan">Plan your visit</a>
+    </section>
+
+    <div class="services-layout">
+      <!-- ========== Price tables ========== -->
+      <section class="card" id="lab" aria-labelledby="lab-title">
+        <h2 id="lab-title" class="h-3" data-i18n="svc.labTitle">Lab tests &amp; diagnostics</h2>
+        <p class="table-note" data-i18n="svc.labNote">Samples are collected here and tested at our partner lab. Lab hours: 8:00 AM–5:00 PM.</p>
+
+        <!-- A real <table> is best for prices: screen readers read the column names. -->
+        <table class="price-table">
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="svc.colService">Service</th>
+              <th scope="col" data-i18n="svc.colPrice">Price (LKR)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-i18n="svc.fbc">Full blood count (FBC)</td><td>LKR 650.00</td></tr>
+            <tr><td data-i18n="svc.fbs">Fasting blood sugar</td><td>LKR 450.00</td></tr>
+            <tr><td data-i18n="svc.lipid">Lipid profile</td><td>LKR 1,800.00</td></tr>
+            <tr><td data-i18n="svc.ufr">Urine full report</td><td>LKR 550.00</td></tr>
+          </tbody>
+        </table>
+
+        <!-- CHANGE FROM FIGMA: ECG and eye checks are done by the doctor
+             in-house (proposal FR2.4), not by the external lab,
+             so they are in their own small table. -->
+        <h3 class="subhead" data-i18n="svc.inhouseTitle">Checks with the doctor</h3>
+        <p class="table-note" data-i18n="svc.inhouseNote">Done in the consultation room during your doctor visit.</p>
+        <table class="price-table">
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="svc.colService">Service</th>
+              <th scope="col" data-i18n="svc.colPrice">Price (LKR)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-i18n="svc.ecg">ECG</td><td>LKR 1,200.00</td></tr>
+            <tr><td data-i18n="svc.eye">Eye screening</td><td>LKR 800.00</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ========== Preparation tips ========== -->
+      <aside class="card card--green prep-card" id="prepare" aria-labelledby="prep-title">
+        <h2 id="prep-title" data-i18n="svc.prepTitle">A little preparation helps</h2>
+        <ol class="prep-list">
+          <li><span class="prep-num">01</span><span data-i18n="svc.prep1">Bring your prescription</span></li>
+          <li><span class="prep-num">02</span><span data-i18n="svc.prep2">Ask about fasting requirements</span></li>
+          <li><span class="prep-num">03</span><span data-i18n="svc.prep3">Keep your mobile phone handy</span></li>
+          <!-- CHANGE FROM FIGMA: results are NOT sent by SMS; the SMS only says the report is ready. -->
+          <li><span class="prep-num">04</span><span data-i18n="svc.prep4">We’ll SMS you when your report is ready</span></li>
+        </ol>
+        <p class="prep-contact"><span data-i18n="svc.questions">Questions?</span><br>+94 11 234 5678</p>
+      </aside>
+    </div>
+
+    <p class="below-note" data-i18n="svc.disclaimer">Listed prices are illustrative. Confirm current fees with reception before your visit.</p>
+  </main>
+
+  <footer class="container site-footer">
+    <p><span data-i18n="footer.open">Open today 8:00 AM–8:00 PM</span> · +94 11 234 5678</p>
+    <button class="link-button" type="button" data-open-carebot data-i18n="footer.carebot">CareBot / Ask a question →</button>
+  </footer>
+
+  <!-- ================= CAREBOT PANEL ================= -->
+  <section id="carebot" class="carebot" role="dialog" aria-labelledby="carebot-title" hidden>
+    <header class="carebot-head">
+      <div>
+        <h2 id="carebot-title" data-i18n="bot.title">CareBot</h2>
+        <p data-i18n="bot.sub">Your care information companion</p>
+      </div>
+      <button class="carebot-close" type="button" data-close-carebot data-i18n-aria="bot.close">×</button>
+    </header>
+    <div class="carebot-body">
+      <div class="carebot-emergency" role="note">
+        <strong data-i18n="bot.emergency">Emergency? Call 1990 now.</strong>
+        <span data-i18n="bot.emergencySub">CareBot cannot provide emergency care.</span>
+      </div>
+      <button class="lang-switch carebot-lang" type="button" data-i18n-aria="nav.lang">
+        <span class="lang-en">EN</span> | <span class="lang-si">සිං</span>
+      </button>
+      <ol class="carebot-messages" aria-live="polite"></ol>
+      <p class="carebot-disclaimer" data-i18n="bot.disclaimer">General information only. Not a diagnosis.</p>
+    </div>
+    <form class="carebot-form">
+      <label class="visually-hidden" for="carebot-input" data-i18n="bot.placeholder">Type your question…</label>
+      <input id="carebot-input" class="input" type="text" maxlength="300" autocomplete="off" data-i18n-placeholder="bot.placeholder" placeholder="Type your question…">
+      <button class="btn carebot-send" type="submit" data-i18n="bot.send">Send</button>
+    </form>
+  </section>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/mock-api.js"></script>
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/services.js"></script>
+  <script src="../assets/js/carebot.js"></script>
+</body>
+</html>

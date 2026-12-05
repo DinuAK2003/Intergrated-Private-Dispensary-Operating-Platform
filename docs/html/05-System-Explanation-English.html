@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Understanding the System ��� Simple English (Member 2)</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="fonts-notes.css" />
+  <link rel="stylesheet" href="notes.css" />
+</head>
+<body>
+<h1 id="understanding-the-system--simple-english-member-2">Understanding
+the System – Simple English (Member 2)</h1>
+<p><strong>CareFlow · Group 19 · COSC 32133</strong> <strong>Member 2 –
+Patient-facing module: Queue Management + Notification services,
+Registration kiosk, Public web portal</strong></p>
+<hr />
+<h2 id="1-what-is-careflow">1. What is CareFlow?</h2>
+<p>CareFlow is a system that runs the daily work of a small private
+dispensary. It covers everything <strong>from the moment a patient takes
+a queue number</strong> to <strong>the moment the payment is saved in
+one ledger</strong>.</p>
+<p>The system has <strong>7 microservices</strong>. They all connect to
+the apps through <strong>one API gateway</strong>. Each team member
+builds one "slice", from the database to the screen.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Member</th>
+<th>Part</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Member 1 (Team lead)</td>
+<td>Patient &amp; Medical Record, Authentication, API gateway, Doctor
+app</td>
+</tr>
+<tr class="even">
+<td><strong>Member 2 (this part)</strong></td>
+<td><strong>Queue Management, Notification, Registration kiosk, Public
+portal</strong></td>
+</tr>
+<tr class="odd">
+<td>Member 3</td>
+<td>Inventory, Finance, Mobile app (Assistant)</td>
+</tr>
+<tr class="even">
+<td>Member 4</td>
+<td>Laboratory &amp; Sample, Lab technician screens</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-member-2s-part-at-a-glance">2. Member 2's part at a
+glance</h2>
+<pre><code>                  Patient
+          ┌─────────┴──────────┐
+          ▼                    ▼
+ ┌─────────────────┐   ┌──────────────────────┐
+ │ Registration    │   │ Public web portal    │
+ │ Kiosk           │   │ Home · Find queue ·  │
+ │ (6-step check-in)│  │ Services · CareBot   │
+ └────────┬────────┘   └──────────┬───────────┘
+          │  POST /queue/entries   │  GET /queue/summary
+          │                        │  GET /queue/lookup
+          ▼                        ▼  GET /doctor-availability (Member 1)
+ ┌─────────────────────────────────────────────┐
+ │        Queue Management service (M2)        │
+ │   queue_db: queue_entries, queue_settings   │
+ └──────────────────────┬──────────────────────┘
+                        │ POST /notifications
+                        ▼
+ ┌─────────────────────────────────────────────┐
+ │         Notification service (M2)           │◄── Lab service (M4): &quot;report ready&quot;
+ │ notification_db: notification_templates,    │
+ │   notifications, notification_logs          │
+ └──────────────────────┬──────────────────────┘
+                        ▼
+               SMS gateway (Notify.lk)  ──►  patient&#39;s phone</code></pre>
+<p><strong>In this project:</strong> the two back-end services (Queue +
+Notification) are written <strong>inside the browser</strong> in
+<code>assets/js/mock-api.js</code>. The data is saved in the browser's
+localStorage. When the real Node.js services are built, only the inside
+of <code>mock-api.js</code> needs to change to <code>fetch()</code>
+calls.</p>
+<hr />
+<h2 id="3-the-parts-one-by-one">3. The parts, one by one</h2>
+<h3 id="31-registration-kiosk-kioskindexhtml">3.1 Registration Kiosk
+(<code>kiosk/index.html</code>)</h3>
+<p>A <strong>tablet</strong> (768 × 1024) in the waiting room. Patients
+check themselves in.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Screen</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Welcome</td>
+<td>"Start check-in" – choose EN / සිං</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>What brings you in today?</td>
+<td>See a doctor / Collect medicine / Lab test</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Mobile number</td>
+<td>Number pad, 07X XXX XXXX. Returning patient: "Welcome back,
+Kasun"</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>A few details</td>
+<td>Name, date of birth, sex, area, SMS consent. A returning patient
+<strong>must type their date of birth</strong> to confirm</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Everything look right?</td>
+<td>Summary + "Confirm check-in"</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Ticket</td>
+<td>Number like <strong>A-024</strong>, people ahead, time, "Print my
+ticket". Back to Welcome after 10 s</td>
+</tr>
+</tbody>
+</table>
+<p><strong>First letter of the number by visit type:</strong></p>
+<ul>
+<li><strong>A</strong> = See a doctor (A-024)</li>
+<li><strong>M</strong> = Collect medicine (M-003)</li>
+<li><strong>L</strong> = Lab test – walk-in (L-002) → Proposal Journey
+B</li>
+</ul>
+<h3 id="32-public-web-portal-portal">3.2 Public Web Portal
+(<code>portal/</code>)</h3>
+<p>A website anyone can open without logging in, on a phone or a
+computer.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Page</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Home</strong></td>
+<td>Is the doctor in (Available / Busy / Unavailable), the number being
+seen now, how many are waiting, wait time for a new visit, consultation
+fee</td>
+</tr>
+<tr class="even">
+<td><strong>Home – doctor unavailable</strong></td>
+<td>On days with no doctor: "Your care can still move forward" – the lab
+is open (Journey B)</td>
+</tr>
+<tr class="odd">
+<td><strong>Find your queue</strong></td>
+<td>Enter mobile number + queue number → your place, people ahead, time,
+SMS reminder on/off</td>
+</tr>
+<tr class="even">
+<td><strong>Services &amp; prices</strong></td>
+<td>Consultation fee, lab test prices, checks done by the doctor (ECG,
+eye), preparation tips</td>
+</tr>
+<tr class="odd">
+<td><strong>CareBot</strong></td>
+<td>Answers about fees, the queue, whether the doctor is in, opening
+hours. Emergency → <strong>1990</strong></td>
+</tr>
+<tr class="even">
+<td><strong>404</strong></td>
+<td>For a wrong link</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Important:</strong> the portal <strong>never shows clinical
+records</strong>. The doctor-availability API returns
+<strong>only</strong> the status and when it changed (exactly as the
+proposal says).</p>
+<h3 id="33-queue-management-service">3.3 Queue Management service</h3>
+<p><strong>Life of a queue entry (Figma "Queue lifecycle"):</strong></p>
+<pre><code>  Patient gets a number at the kiosk
+            │
+            ▼
+       ┌─────────┐   Doctor &quot;Call next&quot;   ┌────────┐   next &quot;Call next&quot;   ┌───────────┐
+       │ Waiting │ ─────────────────────► │ Called │ ───────────────────► │ Completed │
+       └────┬────┘                         └───┬────┘                      └───────────┘
+            │   cancelled by reception/patient  │
+            └──────────────┬───────────────────┘
+                           ▼
+                     ┌───────────┐
+                     │ Cancelled │
+                     └───────────┘</code></pre>
+<p><strong>What the Queue service does:</strong></p>
+<ol type="1">
+<li><strong>Gives a number</strong> – the next number for today and that
+visit type (A-001, A-002 …). Starts from 001 each new day.</li>
+<li><strong>People ahead</strong> = Waiting people before me + 1 if
+someone is with the doctor</li>
+<li><strong>Time</strong> = people ahead × 4 minutes → rounded up to the
+next 5 (6 people → 25 minutes)</li>
+<li><strong>Call next</strong> – the person inside becomes Completed,
+the next Waiting person becomes Called + gets an SMS</li>
+<li><strong>"2 ahead" reminder</strong> – the person with exactly 2
+people ahead gets one SMS</li>
+<li><strong>Stops double check-in</strong> – same day, same phone, same
+visit type → the same ticket again</li>
+</ol>
+<h3 id="34-notification-service">3.4 Notification service</h3>
+<p><strong>Only this service sends SMS</strong> (proposal: "Only one
+service sends SMS").</p>
+<table>
+<thead>
+<tr class="header">
+<th>Template</th>
+<th>When</th>
+<th>Who asks for it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>QUEUE_ISSUED</code></td>
+<td>A number is given at the kiosk</td>
+<td>Queue service (M2)</td>
+</tr>
+<tr class="even">
+<td><code>TURN_SOON</code></td>
+<td>2 people are ahead</td>
+<td>Queue service (M2)</td>
+</tr>
+<tr class="odd">
+<td><code>TURN_CALLED</code></td>
+<td>The doctor calls the patient</td>
+<td>Queue service (M2)</td>
+</tr>
+<tr class="even">
+<td><code>REPORT_READY</code></td>
+<td>The lab report is ready</td>
+<td>Laboratory service (M4)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Journey of one SMS:</strong> <code>Pending</code> → (gateway
+answers) → <code>Sent</code> or <code>Failed</code>. Every step is saved
+in <code>notification_logs</code> (delivery history – FR7.3).</p>
+<p><strong>The SMS has no patient name and nothing about the
+illness.</strong> Example:</p>
+<blockquote>
+<p>CareFlow: A-024 - it is your turn now. Please go to the doctor's
+room.</p>
+</blockquote>
+<p>If the patient used Sinhala at the kiosk, the SMS is also in
+Sinhala.</p>
+<hr />
+<h2 id="4-the-two-patient-journeys-through-member-2s-screens">4. The two
+patient journeys through Member 2's screens</h2>
+<h3 id="journey-a--normal-doctor-visit">Journey A – normal doctor
+visit</h3>
+<pre><code>1. At home: Portal Home → &quot;Dr. Nimal Perera · Available&quot;, 8 waiting, ~35 min
+2. At the dispensary: Kiosk → See a doctor → mobile → details → Confirm
+3. Ticket: A-027 + SMS &quot;Your number is A-027 …&quot;                      [Queue + Notification]
+4. Steps out for a while → Portal &quot;Find your queue&quot; → 3 patients ahead
+5. 2 people ahead → SMS &quot;only 2 patients are ahead of you&quot;           [TURN_SOON]
+6. Doctor presses &quot;Call next&quot; (Member 1 app) → SMS &quot;it is your turn&quot; [TURN_CALLED]
+7. → the rest is Member 1 (consultation) and Member 3 (medicine + payment)</code></pre>
+<h3 id="journey-b--lab-test-on-a-day-with-no-doctor">Journey B – lab
+test on a day with no doctor</h3>
+<pre><code>1. Portal Home → &quot;Your care can still move forward. Our lab is open.&quot;
+2. &quot;Continue to lab walk-in&quot; → Services page → lab prices and hours
+3. Kiosk → &quot;See a doctor&quot; is greyed out → choose Lab test → L-002 ticket
+4. Pays and gives the sample at the lab counter                    [Member 4 + 3]
+5. Report arrives → Lab service → Notification → SMS &quot;Your lab report is ready&quot;  [REPORT_READY]</code></pre>
+<hr />
+<h2
+id="5-where-member-2-connects-to-other-members-integration-points">5.
+Where Member 2 connects to other members (integration points)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>From → To</th>
+<th>What passes</th>
+<th>In this project now</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Queue (M2) → Patient &amp; Medical (M1)</td>
+<td>Patient called (queue_entry_id, patient_id)</td>
+<td><code>callNext()</code> – used from Demo tools</td>
+</tr>
+<tr class="even">
+<td>Queue (M2) → Notification (M2)</td>
+<td>Number issued / turn called SMS</td>
+<td>✅ Built</td>
+</tr>
+<tr class="odd">
+<td>Patient &amp; Medical (M1) → Portal (M2)</td>
+<td>Doctor availability (read-only)</td>
+<td><code>getDoctorAvailability()</code> – mock</td>
+</tr>
+<tr class="even">
+<td>Laboratory (M4) → Notification (M2)</td>
+<td>Report-ready SMS</td>
+<td><code>sendNotification()</code> – used from Demo tools</td>
+</tr>
+<tr class="odd">
+<td>Authentication (M1) → All</td>
+<td>Token + role</td>
+<td>Only the "Staff login" link on the portal (M1's)</td>
+</tr>
+</tbody>
+</table>
+<p>For the <strong>week 4 API contract</strong>, the names, inputs and
+outputs of these functions (see the comments in
+<code>mock-api.js</code>) can be shared with the team.</p>
+<hr />
+<h2 id="6-security-and-privacy">6. Security and privacy</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Risk</th>
+<th>What we did</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Someone uses another person's phone number to see their details</td>
+<td>Portal: needs phone <strong>+ queue number</strong>. Kiosk: must
+<strong>type the date of birth</strong> to confirm</td>
+</tr>
+<tr class="even">
+<td>Full name shown on a public screen</td>
+<td><strong>First name only</strong></td>
+</tr>
+<tr class="odd">
+<td>Patient walks away from the kiosk and leaves details on screen</td>
+<td>Auto reset after 75 s; 10 s on the ticket</td>
+</tr>
+<tr class="even">
+<td>SMS goes to the wrong person</td>
+<td>The SMS has no name and no medical details</td>
+</tr>
+<tr class="odd">
+<td>CareBot gives wrong medical advice</td>
+<td>No diagnosis; emergency → 1990</td>
+</tr>
+<tr class="even">
+<td>HTML/script typed into CareBot (XSS)</td>
+<td>We use <code>textContent</code></td>
+</tr>
+<tr class="odd">
+<td>Data leak from the doctor-availability API</td>
+<td>Returns <strong>only</strong> status + updatedAt</td>
+</tr>
+<tr class="even">
+<td>Search left in the browser</td>
+<td><code>sessionStorage</code> – deleted when the tab closes</td>
+</tr>
+<tr class="odd">
+<td>Test data</td>
+<td><strong>Dummy data only</strong> (made-up names like Kasun
+Silva)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-how-to-run-it">7. How to run it</h2>
+<ol type="1">
+<li>Extract the zip.</li>
+<li><strong>Easiest way:</strong> open the folder in VS Code and open
+<code>index.html</code> with the <strong>Live Server</strong> extension.
+(You can also just double-click <code>index.html</code> to open it in
+Chrome.)</li>
+<li>From the start page, open Portal, Kiosk and Demo tools.</li>
+<li>No internet is needed – even the fonts are inside the project.</li>
+</ol>
+<blockquote>
+<p><strong>Note:</strong> open the kiosk and the portal in the same
+browser (they share data through that browser's localStorage).</p>
+</blockquote>
+<hr />
+<h2 id="8-viva-demo-steps-5-minutes">8. Viva demo steps (5 minutes)</h2>
+<ol type="1">
+<li><strong>Demo tools</strong> → "Reset demo data" (A-018 with the
+doctor, 8 waiting).</li>
+<li><strong>Portal Home</strong> – show the live queue. Switch EN ↔︎ සිං
+and Light ↔︎ Dark. Make the browser narrow to show the phone layout.</li>
+<li><strong>Kiosk</strong> (another tab) → See a doctor →
+<code>0771234567</code> (Kasun – returning patient) → type a
+<strong>wrong</strong> date of birth (e.g. 01/01/1990) to show the error
+→ the right one <strong>14 Feb 1992</strong> → Confirm → ticket. (Kasun
+already has A-024, so the same A-024 ticket comes back – the double
+check-in rule.)</li>
+<li>New patient: <code>0719998888</code> → new details →
+<strong>A-027</strong>.</li>
+<li><strong>Portal Home</strong> – the waiting count goes up (without
+refreshing).</li>
+<li><strong>Demo tools</strong> → SMS outbox shows
+<code>QUEUE_ISSUED</code> → <code>Sent</code>.</li>
+<li>Demo tools → press "Call next – Doctor" a few times →
+<code>TURN_CALLED</code> and <code>TURN_SOON</code> SMS.</li>
+<li><strong>Find your queue</strong> → <code>0771234567</code> +
+<code>A-024</code> → fewer people ahead.</li>
+<li>Demo tools → doctor <strong>Unavailable</strong> → Portal Home
+changes to "Your care can still move forward"; on the kiosk "See a
+doctor" is greyed out.</li>
+<li><strong>CareBot</strong> → "How long is the queue?" (live), "I have
+chest pain" (1990).</li>
+</ol>
+<hr />
+<h2 id="9-next-steps">9. Next steps</h2>
+<ul>
+<li>Build the real <strong>Queue service</strong> and
+<strong>Notification service</strong> with Node.js + Express +
+TypeScript + PostgreSQL (Prisma); change the functions in
+<code>mock-api.js</code> to <code>fetch()</code> calls.</li>
+<li>Connect Notify.lk / the Twilio sandbox to the Notification
+service.</li>
+<li>Jest + Supertest tests (proposal: 70% coverage).</li>
+<li>Get the real "Staff login" link and the doctor-availability endpoint
+from Member 1.</li>
+<li>Ask someone to review the Sinhala text.</li>
+</ul>
+</body>
+</html>

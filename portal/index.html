@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<!--
+  =========================================================
+  CareFlow – Public web portal – HOME PAGE
+  Owner: Member 2 (Patient-facing module)
+  Figma: "02 Public Portal" → Home (light/dark, 1440/1194/834)
+         and the "Your care can still move forward" frame.
+
+  This one page has TWO views:
+    1. #view-open  → shown when the doctor is Available or Busy
+    2. #view-away  → shown when the doctor is Unavailable
+  portal-home.js reads the doctor status and shows the right view.
+  =========================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page fit phone and tablet screens. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CareFlow – see if the doctor is in, check the live queue and clinic prices.">
+  <title>CareFlow – Good care. Less waiting.</title>
+
+  <!-- Sets light/dark theme and language before the page is drawn. -->
+  <script src="../assets/js/theme-init.js"></script>
+
+  <!-- Fonts from Figma (saved locally): Plus Jakarta Sans, Inter, Noto Sans Sinhala -->
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+
+  <!-- Our own CSS files. Order matters: tokens first, then base, then page styles. -->
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/portal.css">
+  <link rel="stylesheet" href="../assets/css/carebot.css">
+</head>
+<body>
+
+  <!-- ================= HEADER (same on every portal page) ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" data-i18n="brand">CareFlow</a>
+
+      <!-- Only visible on small screens. Opens/closes the menu. -->
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        ☰&nbsp;<span data-i18n="nav.menu">Menu</span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul class="nav-links">
+          <!-- aria-current="page" marks the page we are on (blue + bold). -->
+          <li><a href="index.html" aria-current="page" data-i18n="nav.home">Home</a></li>
+          <li><a href="find-queue.html" data-i18n="nav.queue">Find your queue</a></li>
+          <li><a href="services.html" data-i18n="nav.services">Services &amp; prices</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="lang-switch" type="button" data-i18n-aria="nav.lang">
+            <span class="lang-en">EN</span> | <span class="lang-si">සිං</span>
+          </button>
+          <button class="theme-switch" type="button" data-i18n-aria="theme.label" aria-pressed="false">
+            <span data-theme-label>Dark</span>
+          </button>
+          <!-- TODO: Member 1 (Authentication) will give the real staff login address. -->
+          <a class="btn btn-secondary btn-staff" href="#staff-login" data-i18n="nav.staff">Staff login</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page" id="main">
+
+    <!-- ================= VIEW 1: doctor is Available / Busy ================= -->
+    <div id="view-open" class="stack">
+
+      <!-- Big gradient box (hero) -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow" data-i18n="home.eyebrow">Your neighbourhood. Your care.</p>
+          <h1 id="hero-title" class="h-display">
+            <span data-i18n="home.title1">Good care.</span>
+            <span data-i18n="home.title2">Less waiting.</span>
+          </h1>
+          <p class="hero-lead" data-i18n="home.lead">See your doctor’s availability, join the queue and keep your day moving. We’re here for you.</p>
+        </div>
+
+        <div class="hero-side">
+          <!-- Doctor card: the status comes from GET /api/doctor-availability -->
+          <article class="doctor-card" aria-live="polite">
+            <p class="date"><span data-i18n="today">Today</span> / <span id="today-date">11 NOV 2026</span></p>
+            <h2 id="doctor-name">Dr. Nimal Perera</h2>
+            <div class="row">
+              <span id="doctor-status" class="status status--pill status--available">Available</span>
+              <span data-i18n="doctor.role">General practitioner</span>
+            </div>
+            <p class="next">
+              <span data-i18n="home.nextConsult">Next consultation</span> •
+              <span id="next-consult">about 10 minutes</span>
+            </p>
+          </article>
+          <a class="btn btn-primary hero-cta" href="find-queue.html" data-i18n="home.plan">Plan your visit</a>
+        </div>
+      </section>
+
+      <!-- Live queue + consultation price -->
+      <div class="grid-2-1">
+        <!-- aria-live="polite" lets screen readers hear the new numbers when they change. -->
+        <section class="card" aria-labelledby="wait-title" aria-live="polite">
+          <h2 id="wait-title" class="h-3" data-i18n="home.waitTitle">A calmer wait starts here</h2>
+          <p class="card-meta">
+            <span class="live-dot" aria-hidden="true"></span><span data-i18n="home.live">Live queue</span> •
+            <span data-i18n="home.updated">Updated just now</span>
+          </p>
+
+          <div class="stats">
+            <div>
+              <p class="stat-value is-number" id="now-seeing">A-018</p>
+              <p class="stat-label" data-i18n="home.nowSeeing">Now seeing</p>
+            </div>
+            <div>
+              <p class="stat-value" id="waiting-count">8</p>
+              <p class="stat-label" data-i18n="home.waiting">Patients waiting</p>
+            </div>
+            <div>
+              <p class="stat-value" id="new-wait">~ 35 min</p>
+              <p class="stat-label" data-i18n="home.newWait">Estimated new-visit wait</p>
+            </div>
+          </div>
+
+          <!-- Shown only when the data cannot be loaded (Figma "Error" state). -->
+          <p class="notice notice--error load-error" id="load-error" hidden data-i18n="home.loadError">
+            We couldn’t load the live queue. Please check your connection.
+          </p>
+        </section>
+
+        <section class="card card--green" aria-labelledby="consult-title">
+          <h2 id="consult-title" class="h-3" data-i18n="home.consultTitle">General consultation</h2>
+          <p class="price" id="consult-price">LKR 1,250.00</p>
+          <p class="muted" data-i18n="home.consultLead">Clear pricing. Personal attention.</p>
+          <a class="text-link" href="services.html" data-i18n="home.allPrices">View all services and test prices →</a>
+        </section>
+      </div>
+
+      <!-- Three service cards -->
+      <section aria-labelledby="fits-title">
+        <h2 id="fits-title" class="h-2 section-title" data-i18n="home.fitsTitle">Care that fits your day</h2>
+        <div class="service-cards">
+          <a class="card card--blue service-card" href="services.html">
+            <h3 data-i18n="home.c1.title">Doctor consultations</h3>
+            <p data-i18n="home.c1.text">Everyday health, thoughtful care.</p>
+            <span class="text-link" data-i18n="home.c1.link">From LKR 1,250.00</span>
+          </a>
+          <a class="card card--coral service-card" href="services.html#lab">
+            <h3 data-i18n="home.c2.title">Lab tests</h3>
+            <p data-i18n="home.c2.text">Reliable results, in one place.</p>
+            <span class="text-link" data-i18n="home.c2.link">From LKR 450.00</span>
+          </a>
+          <a class="card card--green service-card" href="services.html#prepare">
+            <h3 data-i18n="home.c3.title">Medicine collection</h3>
+            <p data-i18n="home.c3.text">Your prescription, made simple.</p>
+            <span class="text-link" data-i18n="home.c3.link">Dispensing support</span>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= VIEW 2: doctor is Unavailable ================= -->
+    <!-- "hidden" = not shown until JavaScript decides. -->
+    <section id="view-away" class="away" hidden aria-labelledby="away-title">
+      <h1 id="away-title" class="h-display">
+        <span data-i18n="away.title1">Your care can</span>
+        <span data-i18n="away.title2">still move forward.</span>
+      </h1>
+      <p class="away-lead" data-i18n="away.lead">The doctor is unavailable today. Our lab is open.</p>
+
+      <div class="card card--blue away-box">
+        <h2 data-i18n="away.labTitle">Lab tests, without a doctor visit</h2>
+        <p data-i18n="away.labText">Register as a walk-in, provide your sample and receive an SMS when your report is ready. Lab hours: 8:00 AM–5:00 PM.</p>
+        <div class="button-row">
+          <a class="btn btn-primary" href="services.html#lab" data-i18n="away.labBtn">Continue to lab walk-in</a>
+          <button class="btn btn-soft" type="button" data-open-carebot data-i18n="away.askBot">Ask CareBot</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="container site-footer">
+    <p><span data-i18n="footer.open">Open today 8:00 AM–8:00 PM</span> · +94 11 234 5678</p>
+    <button class="link-button" type="button" data-open-carebot data-i18n="footer.carebot">CareBot / Ask a question →</button>
+  </footer>
+
+  <!-- ================= CAREBOT PANEL (hidden until opened) ================= -->
+  <section id="carebot" class="carebot" role="dialog" aria-labelledby="carebot-title" hidden>
+    <header class="carebot-head">
+      <div>
+        <h2 id="carebot-title" data-i18n="bot.title">CareBot</h2>
+        <p data-i18n="bot.sub">Your care information companion</p>
+      </div>
+      <button class="carebot-close" type="button" data-close-carebot data-i18n-aria="bot.close">×</button>
+    </header>
+    <div class="carebot-body">
+      <div class="carebot-emergency" role="note">
+        <strong data-i18n="bot.emergency">Emergency? Call 1990 now.</strong>
+        <span data-i18n="bot.emergencySub">CareBot cannot provide emergency care.</span>
+      </div>
+      <button class="lang-switch carebot-lang" type="button" data-i18n-aria="nav.lang">
+        <span class="lang-en">EN</span> | <span class="lang-si">සිං</span>
+      </button>
+      <ol class="carebot-messages" aria-live="polite"></ol>
+      <p class="carebot-disclaimer" data-i18n="bot.disclaimer">General information only. Not a diagnosis.</p>
+    </div>
+    <form class="carebot-form">
+      <label class="visually-hidden" for="carebot-input" data-i18n="bot.placeholder">Type your question…</label>
+      <input id="carebot-input" class="input" type="text" maxlength="300" autocomplete="off" data-i18n-placeholder="bot.placeholder" placeholder="Type your question…">
+      <button class="btn carebot-send" type="submit" data-i18n="bot.send">Send</button>
+    </form>
+  </section>
+
+  <!-- ================= SCRIPTS ================= -->
+  <!-- Order matters: words → fake API → common helpers → page script → CareBot -->
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/mock-api.js"></script>
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/portal-home.js"></script>
+  <script src="../assets/js/carebot.js"></script>
+</body>
+</html>

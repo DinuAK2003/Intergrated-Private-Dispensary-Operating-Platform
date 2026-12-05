@@ -1,0 +1,132 @@
+/* =========================================================
+   CareFlow – Demo tools page (testing only, not in Figma)
+   Very simple layout that re-uses the CareFlow tokens.
+   ========================================================= */
+
+.tools {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.tools-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-4);
+}
+
+.tools-head h1 {
+  margin: var(--space-2) 0;
+}
+
+.tools-links {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* Four small cards in a row (two on tablets, one on phones). */
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+}
+
+.tools-grid .card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.button-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* Three buttons joined together (Available / Busy / Unavailable). */
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+}
+
+.segmented button {
+  min-height: 44px;
+  border: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 13px var(--font-body);
+  cursor: pointer;
+}
+
+.segmented button + button {
+  border-left: 1px solid var(--border);
+}
+
+.segmented button[aria-pressed="true"] {
+  background: var(--care-blue);
+  color: #FFFFFF;
+}
+
+/* Tables scroll sideways on small screens instead of breaking the page. */
+.table-wrap {
+  overflow-x: auto;
+  margin-top: var(--space-3);
+}
+
+.tools-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.tools-table th,
+.tools-table td {
+  text-align: left;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.tools-table th {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.tools-table td {
+  color: var(--ink);
+}
+
+.tools-table .msg {
+  max-width: 420px;
+  color: var(--text);
+}
+
+.mini-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--danger);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+@media (max-width: 1000px) {
+  .tools-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .tools-grid {
+    grid-template-columns: 1fr;
+  }
+}

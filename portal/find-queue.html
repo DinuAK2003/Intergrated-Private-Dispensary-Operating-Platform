@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<!--
+  =========================================================
+  CareFlow – Public web portal – FIND YOUR QUEUE
+  Owner: Member 2 (Patient-facing module)
+  Figma: "02 Public Portal" → Find your queue (light/dark, 3 sizes)
+
+  The patient types their mobile number AND queue number.
+  find-queue.js asks the Queue service and shows:
+  queue number, people ahead, estimated wait and SMS status.
+  =========================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find your place in the CareFlow queue.">
+  <title>Find your queue – CareFlow</title>
+  <script src="../assets/js/theme-init.js"></script>
+  <!-- Fonts from Figma (saved locally): Plus Jakarta Sans, Inter, Noto Sans Sinhala -->
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/portal.css">
+  <link rel="stylesheet" href="../assets/css/carebot.css">
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" data-i18n="brand">CareFlow</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        ☰&nbsp;<span data-i18n="nav.menu">Menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="find-queue.html" aria-current="page" data-i18n="nav.queue">Find your queue</a></li>
+          <li><a href="services.html" data-i18n="nav.services">Services &amp; prices</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="lang-switch" type="button" data-i18n-aria="nav.lang">
+            <span class="lang-en">EN</span> | <span class="lang-si">සිං</span>
+          </button>
+          <button class="theme-switch" type="button" data-i18n-aria="theme.label" aria-pressed="false">
+            <span data-theme-label>Dark</span>
+          </button>
+          <a class="btn btn-secondary btn-staff" href="#staff-login" data-i18n="nav.staff">Staff login</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page">
+    <!-- Page heading -->
+    <div class="page-intro">
+      <p class="eyebrow" data-i18n="find.eyebrow">Your visit, at a glance</p>
+      <h1 class="h-1" data-i18n="find.title">Less guessing. More peace of mind.</h1>
+      <p class="muted" data-i18n="find.lead">Find your place with the mobile number and queue number you got at check-in.</p>
+    </div>
+
+    <div class="find-layout">
+      <!-- ========== LEFT: search form + "Now seeing" ========== -->
+      <div class="find-left">
+        <!-- "novalidate" = we check the inputs ourselves and show friendly messages. -->
+        <form class="card find-form" id="find-form" novalidate>
+          <h2 data-i18n="find.formTitle">Find your queue</h2>
+
+          <div class="field">
+            <label for="mobile" data-i18n="find.mobile">Registered mobile number</label>
+            <!-- inputmode="tel" opens the number keyboard on phones. -->
+            <input class="input" id="mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel"
+                   placeholder="+94 77 123 4567" aria-describedby="mobile-error">
+            <p class="field-error" id="mobile-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="queue-number" data-i18n="find.number">Queue number</label>
+            <input class="input" id="queue-number" name="queueNumber" type="text" autocomplete="off"
+                   placeholder="A-024" maxlength="6" aria-describedby="number-help number-error">
+            <p class="field-help" id="number-help" data-i18n="find.numberHelp">It is on your ticket and in your SMS, e.g. A-024.</p>
+            <p class="field-error" id="number-error" hidden></p>
+          </div>
+
+          <p class="field-help" data-i18n="find.private">Your details stay private and secure.</p>
+          <button class="btn btn-primary btn-block" type="submit" id="find-button" data-i18n="find.button">Find my queue</button>
+        </form>
+
+        <!-- Live "Now seeing" box -->
+        <section class="card card--blue now-card" aria-live="polite">
+          <p class="muted" data-i18n="find.nowSeeing">Now seeing</p>
+          <p class="queue-number" id="now-seeing">A-018</p>
+          <p class="status status--available" id="doctor-line">Dr. Nimal Perera is available</p>
+        </section>
+
+        <p class="below-note" data-i18n="find.help">Need help? +94 11 234 5678 · Ask at reception</p>
+      </div>
+
+      <!-- ========== RIGHT: result ========== -->
+      <div>
+        <section class="card result-card" id="result" aria-live="polite">
+          <!-- 1. Empty state: before searching -->
+          <div class="result-empty" id="result-empty">
+            <p class="queue-number" aria-hidden="true">A–000</p>
+            <h2 class="h-3" data-i18n="find.emptyTitle">Your number will appear here</h2>
+            <p class="muted" data-i18n="find.emptyText">Enter your details on the left to see how many patients are ahead of you.</p>
+          </div>
+
+          <!-- 2. Not found / error message -->
+          <p class="notice notice--error" id="result-error" hidden></p>
+
+          <!-- 3. Found: the patient's place in the queue -->
+          <div id="result-found" hidden>
+            <div class="result-head">
+              <h2 id="welcome">Welcome back, Kasun</h2>
+              <span class="status status--pill status--waiting" id="entry-status">Waiting</span>
+            </div>
+
+            <p class="result-label" data-i18n="find.yourNumber">Your queue number</p>
+            <p class="queue-number" id="my-number">A-024</p>
+
+            <!-- role="progressbar" tells screen readers this is a progress bar. -->
+            <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+
+            <h3 class="result-ahead" id="ahead">6 patients ahead of you</h3>
+            <div class="result-lines">
+              <p class="muted" id="wait-line">Estimated wait · 25 minutes</p>
+              <p id="visit-line">Dr. Nimal Perera · General consultation</p>
+            </div>
+
+            <p class="notice notice--ok" id="sms-line">SMS reminder on · We’ll text when 2 patients are ahead.</p>
+          </div>
+        </section>
+        <p class="below-note note-gap" data-i18n="find.note">Please arrive before your turn. Queue estimates may change with care needs.</p>
+      </div>
+    </div>
+
+    <!-- CHANGE: helps people who opened this page before checking in. -->
+    <p class="notice notice--info" data-i18n="find.notYet">Haven’t checked in yet? Use the kiosk at the dispensary – it takes less than a minute.</p>
+  </main>
+
+  <footer class="container site-footer">
+    <p><span data-i18n="footer.open">Open today 8:00 AM–8:00 PM</span> · +94 11 234 5678</p>
+    <button class="link-button" type="button" data-open-carebot data-i18n="footer.carebot">CareBot / Ask a question →</button>
+  </footer>
+
+  <!-- ================= CAREBOT PANEL ================= -->
+  <section id="carebot" class="carebot" role="dialog" aria-labelledby="carebot-title" hidden>
+    <header class="carebot-head">
+      <div>
+        <h2 id="carebot-title" data-i18n="bot.title">CareBot</h2>
+        <p data-i18n="bot.sub">Your care information companion</p>
+      </div>
+      <button class="carebot-close" type="button" data-close-carebot data-i18n-aria="bot.close">×</button>
+    </header>
+    <div class="carebot-body">
+      <div class="carebot-emergency" role="note">
+        <strong data-i18n="bot.emergency">Emergency? Call 1990 now.</strong>
+        <span data-i18n="bot.emergencySub">CareBot cannot provide emergency care.</span>
+      </div>
+      <button class="lang-switch carebot-lang" type="button" data-i18n-aria="nav.lang">
+        <span class="lang-en">EN</span> | <span class="lang-si">සිං</span>
+      </button>
+      <ol class="carebot-messages" aria-live="polite"></ol>
+      <p class="carebot-disclaimer" data-i18n="bot.disclaimer">General information only. Not a diagnosis.</p>
+    </div>
+    <form class="carebot-form">
+      <label class="visually-hidden" for="carebot-input" data-i18n="bot.placeholder">Type your question…</label>
+      <input id="carebot-input" class="input" type="text" maxlength="300" autocomplete="off" data-i18n-placeholder="bot.placeholder" placeholder="Type your question…">
+      <button class="btn carebot-send" type="submit" data-i18n="bot.send">Send</button>
+    </form>
+  </section>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/mock-api.js"></script>
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/find-queue.js"></script>
+  <script src="../assets/js/carebot.js"></script>
+</body>
+</html>

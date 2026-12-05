@@ -1,0 +1,121 @@
+/* =========================================================
+   CareFlow – Design tokens (Member 2: Patient-facing module)
+   ---------------------------------------------------------
+   This file keeps ALL colours, fonts and sizes in one place.
+   Every other CSS file uses these variables (var(--name)),
+   so if we change a colour here, it changes everywhere.
+
+   Colours come from the Figma "Design System" board:
+   Deep Ocean, Care Blue, Fresh Teal, Patient, Laboratory,
+   Finance and CareBot AI.
+
+   We have two themes:
+     - Light theme  -> the default values in :root
+     - Dark theme   -> the values inside [data-theme="dark"]
+   ========================================================= */
+
+:root {
+  /* ---------- 1. Brand colours (same in light and dark) ---------- */
+  --deep-ocean: #0B3C6E;
+  --care-blue: #1769C4;
+  --fresh-teal: #10A58A;
+  --patient: #FF6B57;      /* kiosk progress bar and patient accents */
+  --laboratory: #D9467A;
+  --finance: #F5A524;
+  --carebot: #7357F6;
+
+  /* Kiosk main button. It is a darker version of the Patient colour,
+     so white text on it is easy to read (good contrast). */
+  --kiosk-action: #C94335;
+  --kiosk-action-hover: #B23A2D;
+
+  /* ---------- 2. Surface colours (backgrounds) ---------- */
+  --bg: #F6F8FB;           /* page background */
+  --surface: #FFFFFF;      /* cards and header */
+  --surface-muted: #F1F4F8;/* small grey boxes, e.g. language button */
+  --border: #DCE3EC;       /* thin lines around inputs and cards */
+
+  /* Soft tinted cards (used on the home page "Care that fits your day") */
+  --soft-blue: #EAF3FD;
+  --soft-coral: #FFF0EC;
+  --soft-green: #E3F5EF;
+  --soft-violet: #F0ECFE;
+  --soft-red: #FDECEC;
+
+  /* ---------- 3. Text colours ---------- */
+  --ink: #142D48;          /* main text (headings) */
+  --text: #2A3B4F;         /* normal body text */
+  --muted: #5B6B7E;        /* small helper text */
+  --link: #1769C4;         /* links and active menu item */
+  --on-brand: #FFFFFF;     /* text on top of blue/red buttons */
+
+  /* ---------- 4. Status colours (always shown with a dot + word) ---------- */
+  --ok: #087643;           /* Available, Completed */
+  --warn: #865300;         /* Busy, Waiting */
+  --info: #1769C4;         /* Called */
+  --danger: #B72F35;       /* Unavailable, Cancelled, errors */
+
+  /* ---------- 5. Gradients from Figma ---------- */
+  --hero-gradient: linear-gradient(100deg, #0B3C6E 0%, #1769C4 50%, #10A58A 100%);
+  --carebot-gradient: linear-gradient(100deg, #7357F6 0%, #1769C4 100%);
+
+  /* ---------- 6. Fonts ---------- */
+  /* Plus Jakarta Sans for headings, Inter for body text.
+     Noto Sans Sinhala is used when the page is in Sinhala. */
+  --font-heading: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
+  --font-body: "Inter", "Noto Sans Sinhala", system-ui, sans-serif;
+
+  /* ---------- 7. Spacing (8px grid from Figma) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* ---------- 8. Corner radius (Figma: Cards 12, Controls 10, Hero 20) ---------- */
+  --radius-card: 12px;
+  --radius-control: 10px;
+  --radius-hero: 20px;
+  --radius-pill: 999px;
+
+  /* ---------- 9. Shadow ---------- */
+  --shadow: 0 1px 2px rgba(20, 45, 72, 0.06), 0 4px 16px rgba(20, 45, 72, 0.06);
+
+  /* Tell the browser which colour scheme we use (for scroll bars etc.) */
+  color-scheme: light;
+}
+
+/* =========================================================
+   Dark theme
+   When <html data-theme="dark"> is set, these values replace
+   the light ones above. Only colours change; sizes stay the same.
+   ========================================================= */
+[data-theme="dark"] {
+  --bg: #0F1420;
+  --surface: #1B2433;
+  --surface-muted: #131A27;
+  --border: #2C3748;
+
+  --soft-blue: #233B57;
+  --soft-coral: #442A2A;
+  --soft-green: #183C35;
+  --soft-violet: #2A2547;
+  --soft-red: #472326;
+
+  --ink: #F2F5F9;
+  --text: #D5DDE7;
+  --muted: #A2B0C0;
+  --link: #6FA8F0;
+
+  --ok: #4FD08F;
+  --warn: #F2B85B;
+  --info: #6FA8F0;
+  --danger: #FF7A7F;
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+
+  color-scheme: dark;
+}

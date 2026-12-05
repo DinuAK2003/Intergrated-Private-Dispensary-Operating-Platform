@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Figma Design ��������� ������ ������������������������ ���
+Member 2</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="fonts-notes.css" />
+  <link rel="stylesheet" href="notes.css" />
+</head>
+<body>
+<h1 id="figma-design-එකේ-කළ-වෙනස්කම්--member-2">Figma Design එකේ කළ වෙනස්කම්
+– Member 2</h1>
+<p><strong>CareFlow · Group 19 · COSC 32133</strong> <strong>Member 2 –
+K. Dinujaya Akalanka (PS/2022/130) – Patient-facing module</strong></p>
+<p>මේ note එකේ තියෙන්නේ Figma design එක code කරද්දී <strong>මොනවද වෙනස් කළේ,
+ඇයි වෙනස් කළේ</strong> කියන එක. Figma එකේ තියෙන හැම screen එකක්ම (Public
+Portal, CareBot AI, Kiosk) හැකි තරම් ඒ විදිහටම හැදුවා. වෙනස් කළේ පහත හේතු නිසා
+විතරයි:</p>
+<ul>
+<li><strong>Proposal එකට නොගැළපෙන තැන්</strong> (උදා: proposal එකේ නැති
+දෙයක් Figma එකේ තිබීම)</li>
+<li><strong>රෝගියාගේ පෞද්ගලිකත්වය (privacy)</strong> – Proposal එකේ Sri
+Lanka Personal Data Protection Act, No. 9 of 2022 ගැන කියනවා</li>
+<li><strong>කියවීමට අමාරු තැන් (accessibility / contrast)</strong></li>
+<li><strong>Figma එකේ නැති, නමුත් system එක වැඩ කරන්න අනිවාර්යයෙන් ඕන තත්ත්වයන්
+(states)</strong></li>
+</ul>
+<p>හැම වෙනස්කමකටම code එකේ <code>CHANGE FROM FIGMA</code> කියලා comment
+එකක් තියෙනවා (ප්‍රධාන ඒවට).</p>
+<hr />
+<h2 id="a-public-web-portal-02-public-portal">A. Public Web Portal (02
+Public Portal)</h2>
+<h3 id="1-home-page-එකේ-hero-එකේ-අකුරු-සුදු-පාටට-හැරෙව්වා">1. Home page එකේ
+hero එකේ අකුරු සුදු පාටට හැරෙව්වා</h3>
+<ul>
+<li><strong>Figma:</strong> Light theme එකේ "Good care. Less waiting."
+අකුරු තද නිල් (navy) පාටයි. Background එකත් තද නිල් gradient එකක් නිසා අකුරු පේන්නේම
+නැති තරම්.</li>
+<li><strong>දැන්:</strong> Light සහ Dark දෙකේම hero අකුරු
+<strong>සුදු</strong>. (Dark frame එකේ Figma එකෙත් සුදු.)</li>
+<li><strong>ඇයි:</strong> Design System board එකේම "AA text colors" කියලා
+තියෙනවා. තද නිල් මත තද නිල් අකුරු AA contrast rule එක pass වෙන්නේ නැහැ.</li>
+<li>Services page එකේ "General consultation" gradient band එකටත් මේ වෙනසම
+කළා.</li>
+</ul>
+<h3 id="2-find-your-queue--ජංගම-අංකයට-අමතරව-පෝලිම්-අංකයත්-ඉල්ලනවා">2. "Find
+your queue" – ජංගම අංකයට අමතරව <strong>පෝලිම් අංකයත්</strong> ඉල්ලනවා</h3>
+<ul>
+<li><strong>Figma:</strong> Mobile number එක විතරක් දාලා "Find my queue"
+එබුවම "Welcome back, Kasun Silva" කියලා සම්පූර්ණ නම පෙන්නනවා.</li>
+<li><strong>දැන්:</strong> Mobile number <strong>සහ</strong> queue number
+(උදා: A-024) දෙකම ඕන. පෙන්නන්නේ <strong>මුල් නම විතරයි</strong> ("Welcome
+back, Kasun").</li>
+<li><strong>ඇයි:</strong> මේක <strong>public</strong> page එකක්. කාගෙ හරි
+phone number එක දන්න ඕනම කෙනෙක්ට එයාගේ සම්පූර්ණ නම සහ බෙහෙත් ශාලාවට ආපු බව
+බලාගන්න පුළුවන් වෙනවා. Queue number එක තියෙන්නේ ticket එකේ සහ SMS එකේ විතරයි, ඒ
+නිසා එය අයිතිකාරයාට විතරයි දැනගන්න පුළුවන්.</li>
+</ul>
+<h3 id="3-find-your-queue-progress-bar-එක-ඇත්ත-progress-එක-පෙන්නනවා">3.
+Find your queue progress bar එක ඇත්ත progress එක පෙන්නනවා</h3>
+<ul>
+<li><strong>Figma:</strong> Progress bar එක සම්පූර්ණයෙන්ම පිරිලා (6 දෙනෙක්
+ඉස්සරහින් ඉන්නකොටත්).</li>
+<li><strong>දැන්:</strong> ඔබට ඉස්සරහින් හිටපු අයගෙන් කී දෙනෙක් ඉවරද කියන ප්‍රමාණයට
+bar එක පිරෙනවා.</li>
+</ul>
+<h3 id="4-find-your-queue-page-එකට-අලුත්-states-3ක්">4. Find your queue
+page එකට අලුත් states 3ක්</h3>
+<p>Figma එකේ තිබුණේ "හොයාගත්තා" කියන state එක විතරයි. Code එකට මේවත් ඕන
+වුණා:</p>
+<ul>
+<li><strong>Empty state</strong> – තාම search කරලා නැති විට "Your number
+will appear here"</li>
+<li><strong>Not found</strong> – අංක දෙක ගැළපෙන්නේ නැත්නම් රතු පාට
+පණිවිඩයක්</li>
+<li><strong>Called / Completed / Cancelled</strong> – වාරය ආවම "It's
+your turn – please go to the doctor's room" වගේ</li>
+<li>පිටුවේ පහළට "Haven't checked in yet? Use the kiosk…" කියන උදව් පණිවිඩයක්
+එකතු කළා.</li>
+</ul>
+<h3 id="5-plan-your-visit-button-එක-find-your-queue-page-එකට-යනවා">5.
+"Plan your visit" button එක "Find your queue" page එකට යනවා</h3>
+<ul>
+<li><strong>Figma:</strong> Button එක කොහාටද යන්නේ කියලා නැහැ.</li>
+<li><strong>ඇයි:</strong> Proposal එකේ <strong>"Online appointment
+booking" out of scope</strong>. ඒ නිසා booking page එකක් හදන්න බැහැ. ඒ
+වෙනුවට live queue එක සහ "kiosk එකෙන් check-in වෙන්න" කියන උපදෙස තියෙන Find
+your queue page එකට යවනවා.</li>
+</ul>
+<h3 id="6-services-page--04-results-sent-securely-by-sms-වෙනස්-කළා">6.
+Services page – "04 Results sent securely by SMS" වෙනස් කළා</h3>
+<ul>
+<li><strong>දැන්:</strong> "04 We'll SMS you when your report is
+ready"</li>
+<li><strong>ඇයි:</strong> Proposal එකට අනුව SMS එකෙන් යවන්නේ <strong>"report
+ready"</strong> කියන දැනුම්දීම විතරයි (FR5.6). Test results SMS එකෙන් යවන්නේ
+නැහැ. Figma එකේම Doctor screens වල "No patient details appear in SMS"
+කියලත් තියෙනවා.</li>
+</ul>
+<h3 id="7-services-page--ecg-සහ-eye-screening-වෙනම-table-එකකට-දැම්මා">7.
+Services page – ECG සහ Eye screening වෙනම table එකකට දැම්මා</h3>
+<ul>
+<li><strong>Figma:</strong> ECG සහ Eye screening "Lab tests &amp;
+diagnostics" table එක ඇතුළේ.</li>
+<li><strong>දැන්:</strong> "Checks with the doctor" කියලා වෙනම table
+එකක්.</li>
+<li><strong>ඇයි:</strong> Proposal එකට අනුව (FR2.4) ECG සහ eye checks
+කරන්නේ <strong>doctor in-house</strong>. External lab එකෙන් නොවේ. රෝගියා
+වැරදි තැනකට යන එක නවත්වන්න.</li>
+<li>Lab table එකට "Samples are collected here and tested at our partner
+lab. Lab hours: 8:00 AM–5:00 PM." කියන කෙටි note එකක් එකතු කළා.</li>
+</ul>
+<h3 id="8-doctor-unavailable-page-එක-home-page-එක-ඇතුළටම-දැම්මා">8.
+"Doctor unavailable" page එක Home page එක ඇතුළටම දැම්මා</h3>
+<ul>
+<li><strong>Figma:</strong> වෙනම frame එකක්, ඒකේ navigation එක වෙනස්
+("Your visit · Lab services · Contact" සහ අසම්පූර්ණ "EN | · Light").</li>
+<li><strong>දැන්:</strong> Home page එකම doctor status එක "Unavailable"
+වුණාම automatically "Your care can still move forward" view එක පෙන්නනවා.
+Navigation එක අනිත් pages වගේමයි (එකම menu එක).</li>
+<li>"Continue to lab walk-in" button එක Services page එකේ Lab section
+එකට යනවා (Figma එකේ lab walk-in screen එකක් නැහැ; ලියාපදිංචිය kiosk එකේ හෝ
+lab counter එකේ වෙන්නේ – Journey B).</li>
+</ul>
+<h3 id="9-light--dark-theme-button-එක-හැම-page-එකකම">9. Light / Dark
+theme button එක හැම page එකකම</h3>
+<ul>
+<li>Figma එකේ light සහ dark frames දෙකම තියෙනවා, සමහර frames වල
+"Dark"/"Light" text එකක් තිබුණා. දැන් හැම portal page එකකම header එකේ එකම
+theme button එකක් තියෙනවා. තෝරාගත්ත theme එක browser එකේ save වෙනවා.</li>
+</ul>
+<h3 id="10-phone-size-එකක්-600px-ට-අඩු-එකතු-කළා">10. Phone size එකක් (600px
+ට අඩු) එකතු කළා</h3>
+<ul>
+<li><strong>Figma:</strong> Desktop 1440, Tablet landscape 1194, Tablet
+portrait 834 විතරයි.</li>
+<li><strong>ඇයි:</strong> Public portal එක රෝගීන් වැඩිපුරම open කරන්නේ
+<strong>phone</strong> එකෙන්. ඒ නිසා phone එකටත් ගැළපෙන විදිහට (stats එක යට
+එක, buttons full width, Menu button) හැදුවා.</li>
+</ul>
+<h3 id="11-live-numbers--figma-එකේ-තිබුණ-ස්ථිර-අගයන්-නොවේ">11. Live numbers –
+Figma එකේ තිබුණ ස්ථිර අගයන් නොවේ</h3>
+<ul>
+<li>"A-018", "8", "~35 min", "about 10 minutes" වගේ අගයන් දැන් Queue
+service එකෙන් ගණනය වෙනවා. (උදා: රෝගියෙකුට විනාඩි 4 × පෝලිමේ අය, ඊළඟ 5 ට round
+up කරලා.)</li>
+</ul>
+<hr />
+<h2 id="b-carebot-ai-03-carebot-ai">B. CareBot AI (03 CareBot AI)</h2>
+<h3 id="12-carebot-ඇත්ත-ai-එකක්-නොවේ--keyword-based-helper-එකක්">12.
+CareBot ඇත්ත AI එකක් නොවේ – keyword-based helper එකක්</h3>
+<ul>
+<li><strong>ඇයි:</strong> Proposal එකේ AI service එකක් නැහැ (microservices
+7 ඇතුළේ නැහැ). AI එකකට රෝගීන්ගේ ප්‍රශ්න යැවීම privacy අවදානමක්. ඒ නිසා දැනට
+<strong>key words</strong> බලලා ලෑස්ති කරපු උත්තර දෙන helper එකක් හැදුවා
+(ගාස්තු, පෝලිම – live, doctor ඉන්නවද – live, පැය, report, fasting).</li>
+<li>රෝග ලක්ෂණ ගැන ඇහුවොත් <strong>කිසිම diagnosis එකක් දෙන්නේ නැහැ</strong>,
+doctor හමුවෙන්න කියනවා.</li>
+<li>"chest pain", "හුස්ම" වගේ වචන ආවොත් රතු පාටින් <strong>1990 අමතන්න</strong>
+කියනවා.</li>
+<li>සියදිවි නසාගැනීම ගැන වචන ආවොත් <strong>1926 (National Mental Health
+Helpline)</strong> අංකය දෙනවා.</li>
+<li>පසුව AI එකක් දාන්න ඕන නම් අලුත් service එකක් සහ lecturer ගේ අනුමැතිය ඕන – මේක
+team එකත් එක්ක කතා කරන්න.</li>
+</ul>
+<h3 id="13-sinhala-send-button-එක-හිස්ව-තිබුණා">13. Sinhala "Send" button එක
+හිස්ව තිබුණා</h3>
+<ul>
+<li><strong>Figma:</strong> Sinhala frames වල Send button එකේ අකුරක්
+නැහැ.</li>
+<li><strong>දැන්:</strong> "යවන්න".</li>
+</ul>
+<h3 id="14-close--button-එකක්-සහ-sticky-emergency-banner-එක">14. Close
+(×) button එකක් සහ sticky emergency banner එක</h3>
+<ul>
+<li>Figma panel එකේ close කරන්න විදිහක් නැහැ. Header එකට × button එකක් දැම්මා
+(Esc key එකත් වැඩ).</li>
+<li>Chat එක දිග වුණාම emergency banner එක scroll වෙලා යන්නේ නැහැ – හැමවෙලේම
+උඩින්ම පේනවා.</li>
+</ul>
+<hr />
+<h2 id="c-registration-kiosk-04-kiosk">C. Registration Kiosk (04
+Kiosk)</h2>
+<h3 id="15-step-3--සම්පූර්ණ-නම-වෙනුවට-මුල්-නම-විතරයි">15. Step 3 – සම්පූර්ණ නම
+වෙනුවට මුල් නම විතරයි</h3>
+<ul>
+<li><strong>Figma:</strong> "✓ Welcome back, Kasun Silva"</li>
+<li><strong>දැන්:</strong> "✓ Welcome back, Kasun"</li>
+<li><strong>ඇයි:</strong> Kiosk එක waiting room එකේ තියෙන්නේ. පිටිපස්සේ ඉන්න
+අයටත් screen එක පේනවා.</li>
+</ul>
+<h3 id="16-step-4--උපන්-දිනය-auto-fill-කරන්නේ-නැහැ-රෝගියා-type-කරන්න-ඕන">16.
+Step 4 – උපන් දිනය auto-fill කරන්නේ නැහැ; රෝගියා type කරන්න ඕන</h3>
+<ul>
+<li><strong>Figma:</strong> Phone number එක දැම්ම ගමන් "14 Feb 1992",
+"Male", "Nugegoda" ඔක්කොම auto-fill වෙනවා.</li>
+<li><strong>දැන්:</strong> නම, sex, area auto-fill වෙනවා, නමුත්
+<strong>Date of birth හිස්</strong>. රෝගියා තමන්ගේ උපන් දිනය type කරලා ඒක
+record එකට ගැළපුණොත් විතරයි ඉස්සරහට යන්න පුළුවන්.</li>
+<li><strong>ඇයි:</strong> කාගෙ හරි phone number එක දන්න ඕනම කෙනෙක්ට එයාගේ
+උපන් දිනය බලාගන්න පුළුවන් වීම personal data leak එකක්. මේක <strong>identity
+check</strong> එකක් විදිහටත් වැඩ කරනවා.</li>
+</ul>
+<h3
+id="17-collect-medicine-සහ-lab-test-තේරුවොත්-මොකද-වෙන්නේ-කියලා-හැදුවා">17.
+"Collect medicine" සහ "Lab test" තේරුවොත් මොකද වෙන්නේ කියලා හැදුවා</h3>
+<ul>
+<li><strong>Figma:</strong> Step 2 එකේ option 3ක් තිබුණත්, step 5–6 පෙන්නලා
+තියෙන්නේ "See a doctor" flow එක විතරයි.</li>
+<li><strong>දැන්:</strong>
+<ul>
+<li>See a doctor → <strong>A-024</strong> වගේ අංකයක්, doctor row +
+Consultation fee පෙන්නනවා</li>
+<li>Collect medicine → <strong>M-003</strong> වගේ අංකයක්, "Medicine is
+paid for at the dispensing counter"</li>
+<li>Lab test → <strong>L-002</strong> වගේ අංකයක්, "Test fees are paid at
+the lab counter…" (Proposal Journey B – doctor නැතුවත් lab test කරන්න
+පුළුවන්)</li>
+<li>මේ දෙකේදී Doctor row සහ consultation fee row එක <strong>පෙන්නන්නේ
+නැහැ</strong>.</li>
+</ul></li>
+</ul>
+<h3 id="18-doctor-unavailable-නම්-see-a-doctor-තෝරන්න-බැහැ">18. Doctor
+unavailable නම් "See a doctor" තෝරන්න බැහැ</h3>
+<ul>
+<li>Option එක අළු පාට වෙලා "The doctor is unavailable today" කියලා
+පෙන්නනවා. Lab test සහ medicine තවමත් තෝරන්න පුළුවන්.</li>
+</ul>
+<h3 id="19-privacy-timer--කවුරුත්-ස්පර්ශ-නොකළොත්-screen-එක-reset-වෙනවා">19.
+Privacy timer – කවුරුත් ස්පර්ශ නොකළොත් screen එක reset වෙනවා</h3>
+<ul>
+<li>Step 2–5 අතර <strong>තත්පර 60ක්</strong> කිසිම touch එකක් නැත්නම් "Are you
+still there?" පණිවිඩය එනවා; <strong>තත්පර 75</strong> දී Welcome screen එකට
+යනවා (දාපු තොරතුරු මැකෙනවා).</li>
+<li>Ticket screen එකේ Figma එකේ තියෙන "Returns to welcome in 10 seconds"
+එලෙසම තියෙනවා. "Print my ticket" එබුවම තත්පර 10 නැවත පටන් ගන්නවා.</li>
+</ul>
+<h3 id="20-එකම-දවසේ-දෙපාරක්-check-in-වුණොත්-එකම-ticket-එක">20. එකම දවසේ
+දෙපාරක් check-in වුණොත් එකම ticket එක</h3>
+<ul>
+<li>එකම phone number එකෙන්, එකම visit type එකට දැනටමත් Waiting/Called
+අංකයක් තියෙනවා නම් <strong>අලුත් අංකයක් දෙන්නේ නැහැ</strong>; පරණ ticket එකම
+ආයෙත් පෙන්නනවා (දෙවෙනි SMS එකකුත් යන්නේ නැහැ).</li>
+</ul>
+<h3 id="21-kiosk-එකේ-step-26-සඳහා-සිංහල-text">21. Kiosk එකේ Step 2–6 සඳහා
+සිංහල text</h3>
+<ul>
+<li><strong>Figma:</strong> සිංහලෙන් තිබුණේ Step 1 විතරයි.</li>
+<li><strong>දැන්:</strong> හැම step එකකටම සිංහල text දැම්මා
+(<code>assets/js/i18n.js</code>). <strong>මේවා මම පරිවර්තනය කළ ඒවා – final
+demo එකට කලින් team එකේ කෙනෙක් හෝ සිංහල දන්න කෙනෙක් check කරන්න.</strong>
+(Figma Design System එකේත් "Sinhala translations require local review"
+කියලා තියෙනවා.)</li>
+</ul>
+<hr />
+<h2 id="d-පොදු-වෙනස්කම්-design-system">D. පොදු වෙනස්කම් (Design System)</h2>
+<h3 id="22-sinhala-font-එක--abhaya-libre-වෙනුවට-noto-sans-sinhala">22.
+Sinhala font එක – Abhaya Libre වෙනුවට Noto Sans Sinhala</h3>
+<ul>
+<li>Figma "Handoff" board එකේ කියනවා: "Noto Sans Sinhala is unavailable
+in this environment. Add Noto Sans Sinhala before final language QA." ඒ
+නිසා Noto Sans Sinhala දැම්මා.</li>
+</ul>
+<h3 id="23-fonts-ඔක්කොම-project-එක-ඇතුළේම-offline">23. Fonts ඔක්කොම project
+එක ඇතුළේම (offline)</h3>
+<ul>
+<li>Inter, Plus Jakarta Sans, Noto Sans Sinhala files
+<code>assets/fonts/</code> folder එකේ තියෙනවා. Internet නැතත් kiosk එක හරි
+විදිහට පේනවා (clinic Wi-Fi කැඩුණත්). Fonts තුනම free (SIL Open Font
+License).</li>
+</ul>
+<h3 id="24-404-page-එක--back-to-workspace--back-to-home">24. 404 page එක
+– "Back to workspace" → "Back to home"</h3>
+<ul>
+<li>Figma "11 States" එකේ 404 එක staff අයට හදපු එකක්. Public portal එකට
+"Back to home" කළා.</li>
+</ul>
+<hr />
+<h2 id="e-figma-එකේ-තියෙන-නමුත්-member-2-ට-අයිති-නැති-දේවල්-හදලා-නැහැ">E. Figma
+එකේ තියෙන නමුත් Member 2 ට අයිති නැති දේවල් (හදලා නැහැ)</h2>
+<ul>
+<li><strong>05 Login</strong> – Authentication service = Member 1.
+Portal එකේ "Staff login" button එක <code>#staff-login</code> ට link කරලා
+තියෙන්නේ; Member 1 ගෙන් real link එක ලැබුණම මාරු කරන්න.</li>
+<li><strong>06 Doctor</strong> – Doctor app එකේ "Live queue / Call next"
+screens Member 1 ගේ. ඒ screens පාවිච්චි කරන <strong>Queue API</strong> එක
+(call next, SMS reminders) Member 2 හැදුවා – <code>mock-api.js</code> එකේ
+<code>callNext()</code>.</li>
+<li><strong>07 Assistant, 08 Lab Technician, 09 Finance</strong> –
+Member 3 සහ Member 4.</li>
+</ul>
+<p><strong>Testing වලට විතරක්:</strong> <code>tools/demo-tools.html</code>
+කියන page එක Figma එකේ නැහැ. අනිත් members ලගේ apps තාම connect කරලා නැති
+නිසා, viva එකේදී "doctor call next කරනවා", "doctor unavailable කරනවා",
+"lab report ready SMS යවනවා" වගේ දේවල් පෙන්නන්න හැදුවා. Final product එකේ
+කොටසක් නොවේ.</p>
+</body>
+</html>

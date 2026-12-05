@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<!--
+  =========================================================
+  CareFlow – REGISTRATION KIOSK
+  Owner: Member 2 (Patient-facing module)
+  Figma: "04 Kiosk" → Check in 1 of 6 … 6 of 6 (light/dark)
+  Screen: tablet 768 x 1024, touch only, 64px main buttons.
+
+  All 6 steps are on this ONE page. Each step is a <section>.
+  kiosk.js shows one step at a time (the others are "hidden").
+    Step 1  Welcome
+    Step 2  What brings you in today? (visit type)
+    Step 3  Mobile number (on-screen number pad)
+    Step 4  A few details (+ date of birth check)
+    Step 5  Everything look right? (review)
+    Step 6  Ticket with the queue number (+ print)
+  =========================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- user-scalable=no stops people pinching/zooming the kiosk screen by mistake. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>CareFlow Kiosk – Check in</title>
+  <script src="../assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/kiosk.css">
+</head>
+<body class="kiosk">
+
+  <div class="kiosk-frame">
+    <!-- ================= HEADER ================= -->
+    <header class="k-header">
+      <span class="k-logo" data-i18n="brand">CareFlow</span>
+      <button class="lang-switch k-lang" type="button" data-i18n-aria="nav.lang">
+        <span class="lang-en">EN</span> | <span class="lang-si">සිං</span>
+      </button>
+    </header>
+
+    <main class="k-main">
+      <!-- Step label + 6-part progress bar (hidden on the ticket step) -->
+      <div class="k-progress-wrap" id="progress-wrap">
+        <p class="k-step-label" id="step-label">Check in / 1 of 6</p>
+        <ol class="k-progress" aria-hidden="true">
+          <li></li><li></li><li></li><li></li><li></li><li></li>
+        </ol>
+      </div>
+
+      <!-- Warning before the screen resets (privacy). -->
+      <p class="notice notice--info k-timeout" id="timeout-warning" role="alert" hidden data-i18n="k.timeout">
+        Are you still there? This screen will reset soon to protect your details.
+      </p>
+
+      <!-- ===================== STEP 1: WELCOME ===================== -->
+      <section class="k-step" data-step="1" aria-labelledby="s1-title">
+        <h1 id="s1-title" class="k-title k-title--big" data-i18n="k.s1.title">Welcome to CareFlow</h1>
+        <!-- The Sinhala greeting is shown in both languages (Figma). -->
+        <p class="k-greeting" lang="si" data-i18n="k.s1.greeting">ආයුබෝවන්</p>
+        <p class="k-lead">
+          <span data-i18n="k.s1.lead1">Let’s get you checked in.</span><br>
+          <span data-i18n="k.s1.lead2">It usually takes less than a minute.</span>
+        </p>
+
+        <div class="k-box">
+          <h2 data-i18n="k.s1.boxTitle">A simple start to better care</h2>
+          <ol>
+            <li data-i18n="k.s1.b1">Choose your visit</li>
+            <li data-i18n="k.s1.b2">Tell us a little about yourself</li>
+            <li data-i18n="k.s1.b3">Collect your queue ticket</li>
+          </ol>
+        </div>
+
+        <div class="k-actions">
+          <button class="btn k-btn k-btn--main k-btn--full" type="button" id="start-btn" data-i18n="k.s1.start">Start check-in</button>
+        </div>
+      </section>
+
+      <!-- ===================== STEP 2: VISIT TYPE ===================== -->
+      <section class="k-step" data-step="2" aria-labelledby="s2-title" hidden>
+        <h1 id="s2-title" class="k-title" data-i18n="k.s2.title">What brings you in today?</h1>
+        <p class="k-sub" data-i18n="k.s2.lead">Choose one visit type.</p>
+
+        <!-- Radio buttons inside big cards. Only one can be chosen. -->
+        <fieldset class="k-choices">
+          <legend class="visually-hidden" data-i18n="k.s2.lead">Choose one visit type.</legend>
+
+          <label class="k-choice">
+            <input type="radio" name="visitType" value="doctor">
+            <span class="k-choice-text">
+              <strong data-i18n="k.s2.doctor">See a doctor</strong>
+              <small id="doctor-sub" data-i18n="k.s2.doctorSub">General consultation · LKR 1,250</small>
+            </span>
+          </label>
+
+          <label class="k-choice">
+            <input type="radio" name="visitType" value="medicine">
+            <span class="k-choice-text">
+              <strong data-i18n="k.s2.medicine">Collect medicine</strong>
+              <small data-i18n="k.s2.medicineSub">Pick up your prescribed medicine</small>
+            </span>
+          </label>
+
+          <label class="k-choice">
+            <input type="radio" name="visitType" value="lab">
+            <span class="k-choice-text">
+              <strong data-i18n="k.s2.lab">Lab test</strong>
+              <small data-i18n="k.s2.labSub">Bring a prescription or test request</small>
+            </span>
+          </label>
+        </fieldset>
+
+        <div class="k-actions">
+          <button class="btn k-btn k-btn--back" type="button" data-back data-i18n="k.back">Back</button>
+          <button class="btn k-btn k-btn--main" type="button" id="s2-next" disabled data-i18n="k.continue">Continue</button>
+        </div>
+      </section>
+
+      <!-- ===================== STEP 3: MOBILE NUMBER ===================== -->
+      <section class="k-step" data-step="3" aria-labelledby="s3-title" hidden>
+        <h1 id="s3-title" class="k-title" data-i18n="k.s3.title">What’s your mobile number?</h1>
+        <p class="k-sub" data-i18n="k.s3.lead">We’ll use it to find your record and send queue updates.</p>
+
+        <div class="field">
+          <label for="mobile" data-i18n="k.s3.label">Sri Lankan mobile number</label>
+          <!-- inputmode="none" = do not open the phone keyboard; we have our own number pad. -->
+          <input class="input k-input" id="mobile" type="text" inputmode="none" autocomplete="off"
+                 maxlength="12" placeholder="07X XXX XXXX" aria-describedby="mobile-msg">
+        </div>
+
+        <!-- Green "Welcome back" or blue "New here?" or red error -->
+        <p class="notice k-msg" id="mobile-msg" aria-live="polite" hidden></p>
+
+        <!-- On-screen number pad -->
+        <div class="keypad" role="group" aria-label="Number pad">
+          <button type="button" data-key="1">1</button>
+          <button type="button" data-key="2">2</button>
+          <button type="button" data-key="3">3</button>
+          <button type="button" data-key="4">4</button>
+          <button type="button" data-key="5">5</button>
+          <button type="button" data-key="6">6</button>
+          <button type="button" data-key="7">7</button>
+          <button type="button" data-key="8">8</button>
+          <button type="button" data-key="9">9</button>
+          <button type="button" data-key="clear" class="keypad-word" data-i18n="k.s3.clear">Clear</button>
+          <button type="button" data-key="0">0</button>
+          <button type="button" data-key="delete" class="keypad-word" data-i18n="k.s3.delete">Delete</button>
+        </div>
+
+        <div class="k-actions">
+          <button class="btn k-btn k-btn--back" type="button" data-back data-i18n="k.back">Back</button>
+          <button class="btn k-btn k-btn--main" type="button" id="s3-next" disabled data-i18n="k.continue">Continue</button>
+        </div>
+      </section>
+
+      <!-- ===================== STEP 4: DETAILS ===================== -->
+      <section class="k-step" data-step="4" aria-labelledby="s4-title" hidden>
+        <h1 id="s4-title" class="k-title" data-i18n="k.s4.title">A few details, then you’re set.</h1>
+        <p class="k-sub" id="s4-lead">We found your record. Enter your date of birth to confirm it’s you.</p>
+
+        <form class="k-form" id="details-form" novalidate>
+          <div class="field">
+            <label for="full-name" data-i18n="k.s4.name">Full name</label>
+            <input class="input k-input" id="full-name" type="text" autocomplete="off" maxlength="80">
+            <p class="field-error" hidden></p>
+          </div>
+
+          <div class="k-row">
+            <div class="field">
+              <label for="dob" data-i18n="k.s4.dob">Date of birth</label>
+              <input class="input k-input" id="dob" type="date">
+              <p class="field-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="sex" data-i18n="k.s4.sex">Sex</label>
+              <select class="input k-input" id="sex">
+                <option value="" data-i18n="k.s4.sexChoose">Choose</option>
+                <option value="Male" data-i18n="k.s4.male">Male</option>
+                <option value="Female" data-i18n="k.s4.female">Female</option>
+              </select>
+              <p class="field-error" hidden></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="area" data-i18n="k.s4.area">Area</label>
+            <input class="input k-input" id="area" type="text" autocomplete="off" maxlength="60">
+            <p class="field-error" hidden></p>
+          </div>
+
+          <!-- SMS consent: big green box with a checkbox -->
+          <label class="k-consent">
+            <input type="checkbox" id="sms-opt-in" checked>
+            <span>
+              <strong data-i18n="k.s4.sms">Send me queue updates by SMS</strong>
+              <small data-i18n="k.s4.smsSub">Your details are only shared with your care team.</small>
+            </span>
+          </label>
+        </form>
+
+        <div class="k-actions">
+          <button class="btn k-btn k-btn--back" type="button" data-back data-i18n="k.back">Back</button>
+          <button class="btn k-btn k-btn--main" type="button" id="s4-next" data-i18n="k.s4.review">Review my visit</button>
+        </div>
+      </section>
+
+      <!-- ===================== STEP 5: REVIEW ===================== -->
+      <section class="k-step" data-step="5" aria-labelledby="s5-title" hidden>
+        <h1 id="s5-title" class="k-title" data-i18n="k.s5.title">Everything look right?</h1>
+        <p class="k-sub" data-i18n="k.s5.lead">Confirm your visit to receive a queue number.</p>
+
+        <!-- <dl> = a list of "name : value" pairs. Good for a summary. -->
+        <div class="k-summary">
+          <dl>
+            <div><dt data-i18n="k.s5.patient">Patient</dt><dd id="sum-name"></dd></div>
+            <div><dt data-i18n="k.s5.mobile">Mobile</dt><dd id="sum-mobile"></dd></div>
+            <div><dt data-i18n="k.s5.visit">Visit</dt><dd id="sum-visit"></dd></div>
+            <div id="sum-doctor-row"><dt data-i18n="k.s5.doctor">Doctor</dt><dd id="sum-doctor"></dd></div>
+            <div><dt data-i18n="k.s5.date">Date</dt><dd id="sum-date"></dd></div>
+          </dl>
+          <div class="k-fee" id="fee-row">
+            <span data-i18n="k.s5.fee">Consultation fee</span>
+            <strong id="sum-fee">LKR 1,250.00</strong>
+          </div>
+        </div>
+        <p class="k-note" id="pay-note">Payment is collected after your consultation.</p>
+        <p class="notice notice--error" id="s5-error" hidden></p>
+
+        <div class="k-actions">
+          <button class="btn k-btn k-btn--back" type="button" data-back data-i18n="k.back">Back</button>
+          <button class="btn k-btn k-btn--main" type="button" id="confirm-btn" data-i18n="k.s5.confirm">Confirm check-in</button>
+        </div>
+      </section>
+
+      <!-- ===================== STEP 6: TICKET ===================== -->
+      <section class="k-step" data-step="6" aria-labelledby="s6-title" hidden>
+        <div class="k-success" role="status">
+          <h1 id="s6-title" class="k-success-title">✓ <span id="s6-title-text">You’re checked in, Kasun.</span></h1>
+          <p id="s6-sub">Please take a seat. We’ll call your number.</p>
+        </div>
+
+        <!-- The ticket. Only this part is printed (see kiosk.css @media print). -->
+        <article class="ticket" id="ticket">
+          <p class="ticket-top">CareFlow / <span id="t-date">11 NOV 2026</span></p>
+          <p class="ticket-label" data-i18n="k.s6.yourNumber">Your queue number</p>
+          <p class="ticket-number" id="t-number">A-024</p>
+          <hr>
+          <h2 id="t-title">Dr. Nimal Perera</h2>
+          <p class="muted" id="t-visit">General consultation</p>
+          <p class="ticket-ahead"><span id="t-ahead">6 patients ahead</span> · <span id="t-wait">about 25 minutes</span></p>
+          <p class="ticket-sms" id="t-sms">SMS updates: +94 77 123 4567</p>
+        </article>
+
+        <p class="k-countdown" id="countdown" aria-live="polite">Returns to welcome in 10 seconds</p>
+
+        <div class="k-actions">
+          <button class="btn k-btn k-btn--main k-btn--full" type="button" id="print-btn" data-i18n="k.s6.print">Print my ticket</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="k-footer" data-i18n="k.help">Need a hand? Our reception team is here to help.</footer>
+  </div>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/mock-api.js"></script>
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/kiosk.js"></script>
+</body>
+</html>

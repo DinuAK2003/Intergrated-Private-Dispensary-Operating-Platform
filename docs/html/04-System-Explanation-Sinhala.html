@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>System ������ ������������������ ��������������� ���
+������������������������ (Member 2)</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="fonts-notes.css" />
+  <link rel="stylesheet" href="notes.css" />
+</head>
+<body>
+<h1 id="system-එක-තේරුම්-ගැනීම--සිංහලෙන්-member-2">System එක තේරුම් ගැනීම –
+සිංහලෙන් (Member 2)</h1>
+<p><strong>CareFlow · Group 19 · COSC 32133</strong> <strong>Member 2 –
+Patient-facing module: Queue Management + Notification services,
+Registration kiosk, Public web portal</strong></p>
+<hr />
+<h2 id="1-careflow-කියන්නේ-මොකක්ද">1. CareFlow කියන්නේ මොකක්ද?</h2>
+<p>CareFlow කියන්නේ පුද්ගලික බෙහෙත් ශාලාවක (private dispensary) දවසේ වැඩ ඔක්කොම
+digital කරන system එකක්. රෝගියා <strong>පෝලිම් අංකයක් ගන්න මොහොතේ
+ඉඳන්</strong>, <strong>ගෙවීම ledger එකේ සටහන් වෙනකල්</strong> ඔක්කොම මේකෙන්
+කරනවා.</p>
+<p>System එකේ <strong>microservices 7ක්</strong> තියෙනවා. ඒවා ඔක්කොම
+<strong>API gateway</strong> එකක් හරහා apps වලට සම්බන්ධ වෙනවා. Team එකේ හැම
+member කෙනෙක්ම database එකේ ඉඳන් screen එක දක්වා එක "slice" එකක් හදනවා.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Member</th>
+<th>කොටස</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Member 1 (Team lead)</td>
+<td>Patient &amp; Medical Record, Authentication, API gateway, Doctor
+app</td>
+</tr>
+<tr class="even">
+<td><strong>Member 2 (මේ කොටස)</strong></td>
+<td><strong>Queue Management, Notification, Registration kiosk, Public
+portal</strong></td>
+</tr>
+<tr class="odd">
+<td>Member 3</td>
+<td>Inventory, Finance, Mobile app (Assistant)</td>
+</tr>
+<tr class="even">
+<td>Member 4</td>
+<td>Laboratory &amp; Sample, Lab technician screens</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-member-2-ගේ-කොටස--එක-බැල්මකින්">2. Member 2 ගේ කොටස – එක
+බැල්මකින්</h2>
+<pre><code>              රෝගියා (Patient)
+          ┌─────────┴──────────┐
+          ▼                    ▼
+ ┌─────────────────┐   ┌──────────────────────┐
+ │ Registration    │   │ Public web portal    │
+ │ Kiosk           │   │ Home · Find queue ·  │
+ │ (6-step check-in)│  │ Services · CareBot   │
+ └────────┬────────┘   └──────────┬───────────┘
+          │  POST /queue/entries   │  GET /queue/summary
+          │                        │  GET /queue/lookup
+          ▼                        ▼  GET /doctor-availability (Member 1)
+ ┌─────────────────────────────────────────────┐
+ │        Queue Management service (M2)        │
+ │   queue_db: queue_entries, queue_settings   │
+ └──────────────────────┬──────────────────────┘
+                        │ POST /notifications
+                        ▼
+ ┌─────────────────────────────────────────────┐
+ │         Notification service (M2)           │◄── Lab service (M4): &quot;report ready&quot;
+ │ notification_db: notification_templates,    │
+ │   notifications, notification_logs          │
+ └──────────────────────┬──────────────────────┘
+                        ▼
+               SMS gateway (Notify.lk)  ──►  රෝගියාගේ phone එක</code></pre>
+<p><strong>මේ project එකේ:</strong> Back-end services දෙක (Queue +
+Notification) <code>assets/js/mock-api.js</code> එකේ <strong>browser එක
+ඇතුළේ</strong> ලියලා තියෙන්නේ. Data save වෙන්නේ browser එකේ localStorage එකේ.
+Real Node.js services හැදුවම <code>mock-api.js</code> එකේ ඇතුළ විතරක්
+<code>fetch()</code> calls වලට මාරු කළාම ඇති.</p>
+<hr />
+<h2 id="3-කොටස්-එකින්-එක">3. කොටස් එකින් එක</h2>
+<h3 id="31-registration-kiosk-kioskindexhtml">3.1 Registration Kiosk
+(<code>kiosk/index.html</code>)</h3>
+<p>බෙහෙත් ශාලාවේ waiting room එකේ තියෙන <strong>tablet එකක්</strong> (768 ×
+1024). රෝගියා තමන්ම check-in වෙනවා.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Screen</th>
+<th>වෙන දේ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Welcome</td>
+<td>"Start check-in" – EN / සිං තෝරන්න පුළුවන්</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>What brings you in today?</td>
+<td>See a doctor / Collect medicine / Lab test</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Mobile number</td>
+<td>Number pad එකෙන් 07X XXX XXXX. පරණ රෝගියෙක් නම් "Welcome back,
+Kasun"</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>A few details</td>
+<td>නම, උපන් දිනය, sex, area, SMS කැමැත්ත. පරණ රෝගියා <strong>උපන් දිනය type
+කරලා තහවුරු කරන්න ඕන</strong></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Everything look right?</td>
+<td>සාරාංශය + "Confirm check-in"</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Ticket</td>
+<td><strong>A-024</strong> වගේ අංකය, ඉස්සරහින් කී දෙනෙක්, කාලය, "Print my
+ticket". තත්පර 10කින් Welcome එකට</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Visit type අනුව අංකයේ මුල් අකුර:</strong></p>
+<ul>
+<li><strong>A</strong> = See a doctor (A-024)</li>
+<li><strong>M</strong> = Collect medicine (M-003)</li>
+<li><strong>L</strong> = Lab test – walk-in (L-002) → Proposal Journey
+B</li>
+</ul>
+<h3 id="32-public-web-portal-portal">3.2 Public Web Portal
+(<code>portal/</code>)</h3>
+<p>ඕනම කෙනෙක්ට, login නැතුව, phone එකෙන් හෝ computer එකෙන් බලන්න පුළුවන් website
+එක.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Page</th>
+<th>පෙන්නන්නේ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Home</strong></td>
+<td>Doctor ඉන්නවද (Available / Busy / Unavailable), දැන් පරීක්ෂා කරන අංකය,
+රැඳී සිටින ගණන, අලුතින් ආවොත් කාලය, consultation fee</td>
+</tr>
+<tr class="even">
+<td><strong>Home – Doctor unavailable</strong></td>
+<td>Doctor නැති දවසට: "Your care can still move forward" – lab එක විවෘතයි
+(Journey B)</td>
+</tr>
+<tr class="odd">
+<td><strong>Find your queue</strong></td>
+<td>Mobile number + queue number දාලා තමන්ගේ ස්ථානය, ඉස්සරහින් කී දෙනෙක්, කාලය,
+SMS reminder on/off</td>
+</tr>
+<tr class="even">
+<td><strong>Services &amp; prices</strong></td>
+<td>Consultation fee, lab test මිල, doctor ළඟ කරන checks (ECG, eye),
+සූදානම් වෙන්න tips</td>
+</tr>
+<tr class="odd">
+<td><strong>CareBot</strong></td>
+<td>ගාස්තු, පෝලිම, doctor ඉන්නවද, වේලාවන් ගැන ප්‍රශ්න වලට උත්තර. Emergency නම්
+<strong>1990</strong></td>
+</tr>
+<tr class="even">
+<td><strong>404</strong></td>
+<td>වැරදි link එකක් නම්</td>
+</tr>
+</tbody>
+</table>
+<p><strong>වැදගත්:</strong> Portal එක <strong>කිසිම වෛද්‍ය තොරතුරක් (clinical
+record) පෙන්නන්නේ නැහැ.</strong> Doctor availability API එක return කරන්නේ
+status එක සහ වෙනස් වුණ වෙලාව <strong>විතරයි</strong> (proposal එකේ කියන
+විදිහටම).</p>
+<h3 id="33-queue-management-service">3.3 Queue Management service</h3>
+<p><strong>Queue entry එකක ජීවන චක්‍රය (Figma "Queue
+lifecycle"):</strong></p>
+<pre><code>  Kiosk එකෙන් අංකය ගන්නවා
+            │
+            ▼
+       ┌─────────┐   Doctor &quot;Call next&quot;   ┌────────┐   ඊළඟ &quot;Call next&quot;   ┌───────────┐
+       │ Waiting │ ─────────────────────► │ Called │ ───────────────────► │ Completed │
+       └────┬────┘                         └───┬────┘                      └───────────┘
+            │  Reception / රෝගියා අවලංගු කළොත්   │
+            └──────────────┬───────────────────┘
+                           ▼
+                     ┌───────────┐
+                     │ Cancelled │
+                     └───────────┘</code></pre>
+<p><strong>Queue service කරන වැඩ:</strong></p>
+<ol type="1">
+<li><strong>අංකය දෙනවා</strong> – අද දවසට, visit type එකට, ඊළඟ අංකය
+(A-001, A-002 …). අලුත් දවසක 001 සිට.</li>
+<li><strong>ඉස්සරහින් ගණන</strong> = මට කලින් Waiting අය + doctor ළඟ කෙනෙක්
+ඉන්නවා නම් 1</li>
+<li><strong>කාලය</strong> = ඉස්සරහින් × විනාඩි 4 → ඊළඟ 5 ට round up (6 දෙනෙක්
+→ විනාඩි 25)</li>
+<li><strong>Call next</strong> – දැන් ඇතුළේ ඉන්න කෙනා Completed, ඊළඟ
+Waiting කෙනා Called + SMS</li>
+<li><strong>"2 ahead" reminder</strong> – හරියටම 2 දෙනෙක් ඉස්සරහින් ඉන්න කෙනාට
+එක පාරක් SMS</li>
+<li><strong>Duplicate check-in නවත්වනවා</strong> – එකම දවසේ, එකම phone,
+එකම visit type → පරණ ticket එකම</li>
+</ol>
+<h3 id="34-notification-service">3.4 Notification service</h3>
+<p><strong>SMS යවන්නේ මේ service එක විතරයි</strong> (proposal: "Only one
+service sends SMS").</p>
+<table>
+<thead>
+<tr class="header">
+<th>Template</th>
+<th>කවදාද</th>
+<th>කවුද ඉල්ලන්නේ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>QUEUE_ISSUED</code></td>
+<td>Kiosk එකෙන් අංකය ගත්තාම</td>
+<td>Queue service (M2)</td>
+</tr>
+<tr class="even">
+<td><code>TURN_SOON</code></td>
+<td>2 දෙනෙක් ඉස්සරහින් ඉන්නකොට</td>
+<td>Queue service (M2)</td>
+</tr>
+<tr class="odd">
+<td><code>TURN_CALLED</code></td>
+<td>Doctor call කළාම</td>
+<td>Queue service (M2)</td>
+</tr>
+<tr class="even">
+<td><code>REPORT_READY</code></td>
+<td>Lab report එක සූදානම් වුණාම</td>
+<td>Laboratory service (M4)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>SMS එකක ගමන:</strong> <code>Pending</code> → (gateway එක උත්තර
+දුන්නම) → <code>Sent</code> හෝ <code>Failed</code>. හැම පියවරක්ම
+<code>notification_logs</code> එකේ සටහන් වෙනවා (delivery history –
+FR7.3).</p>
+<p><strong>SMS එකේ රෝගියාගේ නම හෝ ලෙඩේ ගැන කිසිවක් නැහැ.</strong> උදා:</p>
+<blockquote>
+<p>CareFlow: A-024 - it is your turn now. Please go to the doctor's
+room.</p>
+</blockquote>
+<p>රෝගියා kiosk එකේ සිංහල තෝරලා තිබුණොත් SMS එකත් සිංහලෙන් යනවා.</p>
+<hr />
+<h2 id="4-patient-journeys-දෙක--member-2-ගේ-screens-හරහා">4. Patient
+journeys දෙක – Member 2 ගේ screens හරහා</h2>
+<h3 id="journey-a--සාමාන්ය-වෛද්ය-හමුවීම">Journey A – සාමාන්‍ය වෛද්‍ය හමුවීම</h3>
+<pre><code>1. ගෙදර ඉඳන් Portal Home → &quot;Dr. Nimal Perera · Available&quot;, 8 waiting, ~35 min
+2. බෙහෙත් ශාලාවට ඇවිත් Kiosk → See a doctor → mobile → details → Confirm
+3. Ticket: A-027 + SMS &quot;Your number is A-027 …&quot;                      [Queue + Notification]
+4. ටිකක් එළියට ගිහින් ඉඳන් → Portal &quot;Find your queue&quot; → 3 patients ahead
+5. 2 දෙනෙක් ඉස්සරහින් → SMS &quot;only 2 patients are ahead of you&quot;     [TURN_SOON]
+6. Doctor &quot;Call next&quot; (Member 1 app) → SMS &quot;it is your turn now&quot;     [TURN_CALLED]
+7. → ඉතුරු ටික Member 1 (consultation), Member 3 (medicine + payment)</code></pre>
+<h3 id="journey-b--doctor-නැති-දවසක-lab-test">Journey B – Doctor නැති දවසක
+lab test</h3>
+<pre><code>1. Portal Home → &quot;Your care can still move forward. Our lab is open.&quot;
+2. &quot;Continue to lab walk-in&quot; → Services page → lab මිල සහ වේලාව
+3. Kiosk → &quot;See a doctor&quot; අළු පාටයි → Lab test තෝරනවා → L-002 ticket
+4. Lab counter එකේ ගෙවලා සාම්පලය දෙනවා                         [Member 4 + 3]
+5. Report එක ආවම Lab service → Notification → SMS &quot;Your lab report is ready&quot;  [REPORT_READY]</code></pre>
+<hr />
+<h2 id="5-අනිත්-members-එක්ක-සම්බන්ධ-වෙන-තැන්-integration-points">5. අනිත්
+members එක්ක සම්බන්ධ වෙන තැන් (Integration points)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>කාගෙන් → කාටද</th>
+<th>මොකක්ද යන්නේ</th>
+<th>දැනට මේ project එකේ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Queue (M2) → Patient &amp; Medical (M1)</td>
+<td>Patient called (queue_entry_id, patient_id)</td>
+<td><code>callNext()</code> – Demo tools එකෙන්</td>
+</tr>
+<tr class="even">
+<td>Queue (M2) → Notification (M2)</td>
+<td>Number issued / turn called SMS</td>
+<td>✅ හදලා තියෙනවා</td>
+</tr>
+<tr class="odd">
+<td>Patient &amp; Medical (M1) → Portal (M2)</td>
+<td>Doctor availability (read-only)</td>
+<td><code>getDoctorAvailability()</code> – mock</td>
+</tr>
+<tr class="even">
+<td>Laboratory (M4) → Notification (M2)</td>
+<td>Report-ready SMS</td>
+<td><code>sendNotification()</code> – Demo tools එකෙන්</td>
+</tr>
+<tr class="odd">
+<td>Authentication (M1) → All</td>
+<td>Token + role</td>
+<td>Portal එකේ "Staff login" link එක විතරයි (M1 ගේ)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Week 4 API contract එකට</strong> මේ functions වල නම්, inputs,
+outputs (<code>mock-api.js</code> එකේ comments වල තියෙනවා) team එකට දෙන්න
+පුළුවන්.</p>
+<hr />
+<h2 id="6-ආරක්ෂාව-සහ-privacy">6. ආරක්ෂාව සහ Privacy</h2>
+<table>
+<thead>
+<tr class="header">
+<th>අවදානම</th>
+<th>අපි කරපු දේ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>කෙනෙක් වෙන කෙනෙක්ගේ phone number එකෙන් තොරතුරු බලනවා</td>
+<td>Portal: phone <strong>+ queue number</strong> දෙකම ඕන. Kiosk:
+<strong>උපන් දිනය type කරලා</strong> තහවුරු කරන්න ඕන</td>
+</tr>
+<tr class="even">
+<td>Public screen එකේ සම්පූර්ණ නම පේනවා</td>
+<td><strong>මුල් නම විතරයි</strong></td>
+</tr>
+<tr class="odd">
+<td>Kiosk එකේ කෙනෙක් අතහැරලා ගියාම තොරතුරු පේනවා</td>
+<td>තත්පර 75කින් auto reset; ticket එකට තත්පර 10</td>
+</tr>
+<tr class="even">
+<td>SMS එකක් වැරදි කෙනෙකුට ගියොත්</td>
+<td>SMS එකේ නමක් හෝ වෛද්‍ය තොරතුරක් නැහැ</td>
+</tr>
+<tr class="odd">
+<td>CareBot එකෙන් වැරදි වෛද්‍ය උපදෙස්</td>
+<td>Diagnosis දෙන්නේ නැහැ; emergency → 1990</td>
+</tr>
+<tr class="even">
+<td>CareBot එකට HTML/script type කිරීම (XSS)</td>
+<td><code>textContent</code> පාවිච්චි කරනවා</td>
+</tr>
+<tr class="odd">
+<td>Doctor availability API එකෙන් data leak</td>
+<td>Status + updatedAt <strong>විතරයි</strong> return කරන්නේ</td>
+</tr>
+<tr class="even">
+<td>Search එක browser එකේ ඉතුරු වීම</td>
+<td><code>sessionStorage</code> – tab එක වැහුවම මැකෙනවා</td>
+</tr>
+<tr class="odd">
+<td>Test data</td>
+<td><strong>Dummy data විතරයි</strong> (Kasun Silva වගේ බොරු නම්)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-run-කරන්නේ-කොහොමද">7. Run කරන්නේ කොහොමද?</h2>
+<ol type="1">
+<li>Zip එක extract කරන්න.</li>
+<li><strong>ලේසිම විදිහ:</strong> VS Code එකේ folder එක open කරලා
+<strong>Live Server</strong> extension එකෙන් <code>index.html</code> open
+කරන්න. (නැත්නම් Chrome එකෙන් <code>index.html</code> file එක double-click
+කරලා open කරන්නත් පුළුවන්.)</li>
+<li>Start page එකෙන් Portal, Kiosk, Demo tools open කරන්න.</li>
+<li>Internet ඕන නැහැ – fonts පවා project එක ඇතුළේ.</li>
+</ol>
+<blockquote>
+<p><strong>සටහන:</strong> Kiosk එක සහ portal එක එකම browser එකේ open
+කරන්න (data share වෙන්නේ එකම browser එකේ localStorage එක හරහා).</p>
+</blockquote>
+<hr />
+<h2 id="8-viva-demo-එකට-පියවර-විනාඩි-5">8. Viva demo එකට පියවර (විනාඩි 5)</h2>
+<ol type="1">
+<li><strong>Demo tools</strong> → "Reset demo data" (A-018 doctor ළඟ, 8
+waiting).</li>
+<li><strong>Portal Home</strong> – live queue පෙන්නන්න. EN ↔︎ සිං, Light ↔︎
+Dark මාරු කරන්න. Browser එක පොඩි කරලා phone layout එක පෙන්නන්න.</li>
+<li><strong>Kiosk</strong> (වෙනත් tab එකක) → See a doctor →
+<code>0771234567</code> (Kasun – පරණ රෝගියා) → උපන් දිනය
+<strong>වැරදියට</strong> (උදා: 01/01/1990) දාලා error එක පෙන්නන්න → හරි එක
+<strong>14 Feb 1992</strong> → Confirm → ticket. (Kasun ට දැනටමත් A-024
+තියෙන නිසා A-024 ticket එකම ආයෙත් එනවා – duplicate check එක.)</li>
+<li>අලුත් රෝගියෙක්: <code>0719998888</code> → අලුත් details →
+<strong>A-027</strong>.</li>
+<li><strong>Portal Home</strong> – waiting count එක වැඩි වෙලා (refresh
+නොකර).</li>
+<li><strong>Demo tools</strong> → SMS outbox එකේ
+<code>QUEUE_ISSUED</code> → <code>Sent</code>.</li>
+<li>Demo tools → "Call next – Doctor" කිහිප පාරක් →
+<code>TURN_CALLED</code>, <code>TURN_SOON</code> SMS.</li>
+<li><strong>Find your queue</strong> → <code>0771234567</code> +
+<code>A-024</code> → ඉස්සරහින් ගණන අඩු වෙලා.</li>
+<li>Demo tools → Doctor <strong>Unavailable</strong> → Portal Home එක
+"Your care can still move forward" වෙනවා; Kiosk එකේ "See a doctor" අළු
+පාටයි.</li>
+<li><strong>CareBot</strong> → "How long is the queue?" (live), "I have
+chest pain" (1990).</li>
+</ol>
+<hr />
+<h2 id="9-ඊළඟට-කරන්න-තියෙන-දේ-next-steps">9. ඊළඟට කරන්න තියෙන දේ (Next
+steps)</h2>
+<ul>
+<li>Real <strong>Queue service</strong> සහ <strong>Notification
+service</strong> Node.js + Express + TypeScript + PostgreSQL (Prisma)
+වලින් හදන්න; <code>mock-api.js</code> එකේ functions <code>fetch()</code>
+calls වලට මාරු කරන්න.</li>
+<li>Notify.lk / Twilio sandbox එක Notification service එකට සම්බන්ධ
+කරන්න.</li>
+<li>Jest + Supertest tests (proposal: 70% coverage).</li>
+<li>Member 1 ගෙන් real "Staff login" link එක සහ doctor-availability
+endpoint එක ගන්න.</li>
+<li>සිංහල text ටික කෙනෙක් ලවා review කරගන්න.</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,12 @@
+/* Simple reading style for the notes (not part of the app). */
+body { font-family: "Inter", "Noto Sans Sinhala", system-ui, sans-serif; max-width: 880px; margin: 40px auto; padding: 0 20px; line-height: 1.75; color: #142D48; background: #F6F8FB; }
+h1, h2, h3 { font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif; line-height: 1.35; }
+h1 { color: #0B3C6E; } h2 { border-bottom: 2px solid #DCE3EC; padding-bottom: 6px; margin-top: 40px; }
+code { background: #EAF3FD; padding: 1px 5px; border-radius: 4px; font-size: 0.92em; }
+pre { background: #0F1420; color: #E6EDF5; padding: 16px; border-radius: 10px; overflow-x: auto; line-height: 1.45; }
+pre code { background: none; padding: 0; color: inherit; }
+table { border-collapse: collapse; width: 100%; margin: 16px 0; background: #fff; }
+th, td { border: 1px solid #DCE3EC; padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: #EAF3FD; }
+blockquote { border-left: 4px solid #10A58A; margin: 0; padding: 4px 16px; background: #E3F5EF; }
+a { color: #1769C4; }

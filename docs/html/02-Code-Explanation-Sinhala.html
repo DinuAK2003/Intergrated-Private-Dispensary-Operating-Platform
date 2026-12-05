@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Code ������ ������������������ ��������������� ���
+������������������������ (Member 2)</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="fonts-notes.css" />
+  <link rel="stylesheet" href="notes.css" />
+</head>
+<body>
+<h1 id="code-එක-තේරුම්-ගැනීම--සිංහලෙන්-member-2">Code එක තේරුම් ගැනීම – සිංහලෙන්
+(Member 2)</h1>
+<p><strong>CareFlow · Group 19 · COSC 32133 · Patient-facing
+module</strong></p>
+<p>මේ note එකෙන් <strong>code එක ලියලා තියෙන්නේ කොහොමද, හැම file එකක්ම කරන්නේ
+මොකක්ද, වැදගත් කොටස් වැඩ කරන්නේ කොහොමද</strong> කියලා පියවරෙන් පියවර පැහැදිලි
+කරනවා. Code එකේ ඇතුළෙත් simple English comments තියෙනවා – මේ note එක ඒවා
+එක්ක එකට කියවන්න.</p>
+<hr />
+<h2 id="1-folder-structure-එක">1. Folder structure එක</h2>
+<pre><code>careflow-member2/
+├── index.html                 ← Start page (portal, kiosk, tools වලට links)
+├── portal/                    ← Public web portal (Figma 02 + 03)
+│   ├── index.html             ← Home (+ &quot;Doctor unavailable&quot; view)
+│   ├── find-queue.html        ← Find your queue
+│   ├── services.html          ← Services &amp; prices
+│   └── 404.html               ← Page not found
+├── kiosk/
+│   └── index.html             ← Registration kiosk, steps 6ම (Figma 04)
+├── tools/
+│   └── demo-tools.html        ← Testing වලට විතරයි (Figma එකේ නැහැ)
+├── assets/
+│   ├── css/
+│   │   ├── fonts.css          ← Font files load කරන තැන
+│   │   ├── tokens.css         ← පාටවල්, අකුරු, spacing (Design System)
+│   │   ├── base.css           ← Buttons, inputs, status badges, cards
+│   │   ├── portal.css         ← Portal pages වල layout
+│   │   ├── carebot.css        ← CareBot panel එක
+│   │   ├── kiosk.css          ← Kiosk එකේ layout
+│   │   └── tools.css          ← Demo tools page එක
+│   ├── js/
+│   │   ├── theme-init.js      ← Page එක draw වෙන්න කලින් theme/language set කරනවා
+│   │   ├── i18n.js            ← English + සිංහල වචන ඔක්කොම
+│   │   ├── mock-api.js        ← Queue + Notification service (බොරු back-end)
+│   │   ├── common.js          ← හැම page එකටම පොදු functions
+│   │   ├── portal-home.js     ← Home page එකේ live data
+│   │   ├── find-queue.js      ← Find your queue page එක
+│   │   ├── services.js        ← Services page එකේ doctor status
+│   │   ├── carebot.js         ← CareBot chat එක
+│   │   ├── kiosk.js           ← Kiosk wizard එක (steps 6)
+│   │   └── demo-tools.js      ← Demo tools page එක
+│   └── fonts/                 ← Inter, Plus Jakarta Sans, Noto Sans Sinhala
+└── docs/                      ← මේ notes</code></pre>
+<p><strong>ප්‍රධාන අදහස:</strong> HTML = page එකේ <strong>ව්‍යුහය
+(structure)</strong>, CSS = <strong>පෙනුම (look)</strong>, JavaScript =
+<strong>හැසිරීම (behaviour)</strong>. මේ තුන වෙන වෙනම files වල තියෙන නිසා
+වෙනස්කම් කරන්න ලේසියි.</p>
+<hr />
+<h2 id="2-css-files--load-වෙන-පිළිවෙළ-වැදගත්">2. CSS files – load වෙන පිළිවෙළ
+වැදගත්</h2>
+<p>හැම HTML page එකකම <code>&lt;head&gt;</code> එකේ CSS මේ පිළිවෙළට load
+වෙනවා:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">link</span> <span class="er">rel</span><span class="ot">=</span><span class="st">&quot;stylesheet&quot;</span> <span class="er">href</span><span class="ot">=</span><span class="st">&quot;../assets/css/fonts.css&quot;</span><span class="dt">&gt;</span>   <span class="co">&lt;!-- 1. fonts --&gt;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">link</span> <span class="er">rel</span><span class="ot">=</span><span class="st">&quot;stylesheet&quot;</span> <span class="er">href</span><span class="ot">=</span><span class="st">&quot;../assets/css/tokens.css&quot;</span><span class="dt">&gt;</span>  <span class="co">&lt;!-- 2. පාටවල්/ප්‍රමාණ --&gt;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">link</span> <span class="er">rel</span><span class="ot">=</span><span class="st">&quot;stylesheet&quot;</span> <span class="er">href</span><span class="ot">=</span><span class="st">&quot;../assets/css/base.css&quot;</span><span class="dt">&gt;</span>    <span class="co">&lt;!-- 3. පොදු කොටස් --&gt;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">link</span> <span class="er">rel</span><span class="ot">=</span><span class="st">&quot;stylesheet&quot;</span> <span class="er">href</span><span class="ot">=</span><span class="st">&quot;../assets/css/portal.css&quot;</span><span class="dt">&gt;</span>  <span class="co">&lt;!-- 4. page එකට විශේෂ --&gt;</span></span></code></pre></div>
+<p>පසුව load වෙන file එකේ rule එක, කලින් එකේ rule එකට උඩින් යනවා (same
+specificity නම්). ඒ නිසා <strong>පොදු දේවල් මුලින්, විශේෂ දේවල්
+අන්තිමට.</strong></p>
+<h3 id="21-tokenscss--design-tokens-css-variables">2.1
+<code>tokens.css</code> – Design tokens (CSS variables)</h3>
+<p>Figma Design System එකේ පාටවල් මෙතන <strong>CSS variables</strong>
+විදිහට තියෙනවා:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="in">:root</span> {</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="va">--care-blue</span>: <span class="cn">#1769C4</span><span class="op">;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="va">--patient</span>: <span class="cn">#FF6B57</span><span class="op">;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="va">--bg</span>: <span class="cn">#F6F8FB</span><span class="op">;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="va">--ink</span>: <span class="cn">#142D48</span><span class="op">;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<ul>
+<li><code>:root</code> = <code>&lt;html&gt;</code> element එක. මෙතන දාන
+variable එක page එකේ ඕනම තැනක පාවිච්චි කරන්න පුළුවන්.</li>
+<li>පාවිච්චි කරන්නේ <code>var(--care-blue)</code> කියලා.</li>
+<li><strong>වාසිය:</strong> පාටක් වෙනස් කරන්න ඕන නම් <strong>එක තැනක</strong>
+වෙනස් කළාම ඇති – website එක පුරාම වෙනස් වෙනවා.</li>
+</ul>
+<p><strong>Dark theme එක වැඩ කරන්නේ කොහොමද?</strong></p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">[data-theme</span><span class="op">=</span><span class="st">&quot;dark&quot;</span><span class="ex">]</span> {</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="va">--bg</span>: <span class="cn">#0F1420</span><span class="op">;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="va">--ink</span>: <span class="cn">#F2F5F9</span><span class="op">;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p><code>&lt;html data-theme="dark"&gt;</code> වුණාම මේ අගයන් light ඒවා
+වෙනුවට යනවා. <strong>අනිත් CSS එක වෙනස් කරන්න ඕන නැහැ</strong> – ඒවා
+<code>var(--bg)</code> පාවිච්චි කරන නිසා automatically dark පාටවල් ගන්නවා.</p>
+<h3 id="22-basecss--නැවත-නැවත-පාවිච්චි-වෙන-කොටස්">2.2 <code>base.css</code>
+– නැවත නැවත පාවිච්චි වෙන කොටස්</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Class</th>
+<th>කරන්නේ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>.btn</code>, <code>.btn-primary</code>,
+<code>.btn-secondary</code></td>
+<td>Buttons (Figma "Primary button feedback": normal, hover, pressed,
+disabled)</td>
+</tr>
+<tr class="even">
+<td><code>.input</code>, <code>.field</code>,
+<code>.field-error</code></td>
+<td>Input boxes (normal, focus = නිල් border, error = රතු border)</td>
+</tr>
+<tr class="odd">
+<td><code>.status</code>, <code>.status--waiting</code> …</td>
+<td>පාට තිතක් + වචනයක් (Waiting, Called, Completed, Cancelled,
+Available…)</td>
+</tr>
+<tr class="even">
+<td><code>.card</code>, <code>.card--blue</code> …</td>
+<td>සුදු/පාට කොටු</td>
+</tr>
+<tr class="odd">
+<td><code>.notice--ok</code>, <code>.notice--error</code></td>
+<td>කොළ/රතු පණිවිඩ කොටු</td>
+</tr>
+<tr class="even">
+<td><code>.visually-hidden</code></td>
+<td>Screen එකේ පේන්නේ නැහැ, නමුත් screen reader එකට කියවන්න පුළුවන්</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Status badge එකේ තිත හැදෙන්නේ කොහොමද?</strong></p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.status</span><span class="in">::before</span> {</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">content</span>: <span class="st">&quot;&quot;</span><span class="op">;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">width</span>: <span class="dv">9</span><span class="dt">px</span><span class="op">;</span> <span class="kw">height</span>: <span class="dv">9</span><span class="dt">px</span><span class="op">;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">border-radius</span>: <span class="dv">50</span><span class="dt">%</span><span class="op">;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">background</span>: currentColor<span class="op">;</span>  <span class="co">/* අකුරේ පාටම ගන්නවා */</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu">.status--waiting</span> { <span class="kw">color</span>: <span class="fu">var(</span><span class="va">--warn</span><span class="fu">)</span><span class="op">;</span> }</span></code></pre></div>
+<p><code>::before</code> කියන්නේ element එක ඇතුළේ මුලින්ම හැදෙන "බොරු" element
+එකක්. <code>currentColor</code> නිසා තිතේ පාට අකුරේ පාටමයි. ඒ නිසා class එක
+මාරු කළාම තිතයි අකුරයි දෙකම පාට මාරු වෙනවා.</p>
+<p><strong>Error border එක:</strong> JavaScript එකෙන් input එකට
+<code>aria-invalid="true"</code> දැම්මාම, CSS එකේ මේ rule එක වැඩ
+කරනවා:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.input</span><span class="ex">[aria-invalid</span><span class="op">=</span><span class="st">&quot;true&quot;</span><span class="ex">]</span> { <span class="kw">border-color</span>: <span class="fu">var(</span><span class="va">--danger</span><span class="fu">)</span><span class="op">;</span> }</span></code></pre></div>
+<p><code>aria-invalid</code> screen reader එකටත් "මේක වැරදියි" කියලා කියනවා –
+එක attribute එකකින් වැඩ දෙකක්.</p>
+<h3 id="23-portalcss--responsive-design-media-queries">2.3
+<code>portal.css</code> – Responsive design (media queries)</h3>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">@media</span> (<span class="kw">max-width</span>: <span class="dv">900</span><span class="dt">px</span>) {</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">.grid-2-1</span> { <span class="kw">grid-template-columns</span>: <span class="dv">1</span><span class="dt">fr</span><span class="op">;</span> }   <span class="co">/* columns 2 → 1 */</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">.menu-toggle</span> { <span class="kw">display</span>: <span class="dv">inline-flex</span><span class="op">;</span> }      <span class="co">/* Menu button එක පෙන්නන්න */</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">.site-nav</span> { <span class="kw">display</span>: <span class="dv">none</span><span class="op">;</span> }                <span class="co">/* menu එක හංගන්න */</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">.site-header.is-open</span> <span class="fu">.site-nav</span> { <span class="kw">display</span>: <span class="dv">flex</span><span class="op">;</span> }</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<ul>
+<li>Screen එක <strong>900px ට අඩු</strong> නම් (Tablet portrait 834)
+columns එක යට එක එනවා.</li>
+<li><code>600px ට අඩු</code> (phone) – stats එක යට එක, buttons full
+width.</li>
+<li>Menu button එක click කළාම JavaScript එකෙන් header එකට
+<code>is-open</code> class එක දානවා → menu එක පේනවා.</li>
+</ul>
+<p><strong>Grid layout:</strong>
+<code>display: grid; grid-template-columns: 2fr 1fr;</code> = columns
+දෙකක්, පළමු එක දෙවැන්න වගේ දෙගුණයක් පළලයි. (<code>fr</code> = "fraction" – ඉතුරු
+ඉඩෙන් කොටසක්.)</p>
+<h3 id="24-kioskcss--වැදගත්-කොටස්">2.4 <code>kiosk.css</code> – වැදගත්
+කොටස්</h3>
+<ul>
+<li><strong>64px buttons:</strong>
+<code>.k-btn { min-height: 64px; }</code> – Figma rule: kiosk එකේ ප්‍රධාන
+buttons 64px.</li>
+<li><strong>Buttons පහළටම:</strong> Step එක
+<code>display: flex; flex-direction: column;</code> සහ buttons row එකට
+<code>margin-top: auto;</code> – ඉතුරු ඉඩ ඔක්කොම උඩින් ගන්නවා, buttons පහළට
+තල්ලු වෙනවා.</li>
+<li><strong>තෝරපු card එක coral පාට:</strong>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.k-choice</span><span class="in">:has(</span>input<span class="in">:checked)</span> { <span class="kw">background</span>: <span class="fu">var(</span><span class="va">--soft-coral</span><span class="fu">)</span><span class="op">;</span> <span class="kw">border-color</span>: <span class="fu">var(</span><span class="va">--patient</span><span class="fu">)</span><span class="op">;</span> }</span></code></pre></div>
+<code>:has()</code> = "ඇතුළේ checked radio එකක් <strong>තියෙන</strong>
+label එක". JavaScript නැතුවම පාට වෙනස් වෙනවා.</li>
+<li><strong>Print කරන්නේ ticket එක විතරයි:</strong>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">@media</span> <span class="dv">print</span> {</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  body <span class="op">*</span> { <span class="kw">visibility</span>: <span class="dv">hidden</span><span class="op">;</span> }</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">.ticket</span><span class="op">,</span> <span class="fu">.ticket</span> <span class="op">*</span> { <span class="kw">visibility</span>: <span class="dv">visible</span><span class="op">;</span> }</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div></li>
+</ul>
+<hr />
+<h2 id="3-javascript-files">3. JavaScript files</h2>
+<h3 id="31-scripts-load-වෙන-පිළිවෙළ">3.1 Scripts load වෙන පිළිවෙළ</h3>
+<p>Page එකක් අන්තිමට (<code>&lt;/body&gt;</code> ට කලින්):</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">script</span> <span class="er">src</span><span class="ot">=</span><span class="st">&quot;../assets/js/i18n.js&quot;</span><span class="dt">&gt;&lt;/</span><span class="kw">script</span><span class="dt">&gt;</span>      <span class="co">&lt;!-- 1. වචන (CF_WORDS) --&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">script</span> <span class="er">src</span><span class="ot">=</span><span class="st">&quot;../assets/js/mock-api.js&quot;</span><span class="dt">&gt;&lt;/</span><span class="kw">script</span><span class="dt">&gt;</span>  <span class="co">&lt;!-- 2. CareFlowAPI --&gt;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">script</span> <span class="er">src</span><span class="ot">=</span><span class="st">&quot;../assets/js/common.js&quot;</span><span class="dt">&gt;&lt;/</span><span class="kw">script</span><span class="dt">&gt;</span>    <span class="co">&lt;!-- 3. CF helpers --&gt;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">script</span> <span class="er">src</span><span class="ot">=</span><span class="st">&quot;../assets/js/portal-home.js&quot;</span><span class="dt">&gt;&lt;/</span><span class="kw">script</span><span class="dt">&gt;</span> <span class="co">&lt;!-- 4. මේ page එකේ script --&gt;</span></span></code></pre></div>
+<p>පිළිවෙළ වැදගත්: <code>common.js</code> එක <code>CF_WORDS</code> පාවිච්චි
+කරනවා, page scripts <code>CF</code> සහ <code>CareFlowAPI</code> පාවිච්චි
+කරනවා. ඒ නිසා ඒවා කලින් load වෙන්න ඕන.</p>
+<p><code>theme-init.js</code> විතරක් <code>&lt;head&gt;</code> එකේ load
+වෙනවා – page එක draw වෙන්න <strong>කලින්</strong> theme එක set කරන්න. නැත්නම්
+dark mode user කෙනෙක්ට මුලින් සුදු screen එකක් "flash" වෙලා පේනවා.</p>
+<h3 id="32-function------iife-කියන්නේ-මොකක්ද">3.2
+<code>(function () { ... })();</code> – IIFE කියන්නේ මොකක්ද?</h3>
+<p>හැම script එකක්ම මේ විදිහට පටන් ගන්නවා:</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>(<span class="kw">function</span> () {</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> form <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">getElementById</span>(<span class="st">&quot;find-form&quot;</span>)<span class="op">;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="op">...</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>})()<span class="op">;</span></span></code></pre></div>
+<p>මේකට <strong>IIFE</strong> (Immediately Invoked Function Expression)
+කියනවා. Function එකක් හදලා <strong>වහාම run කරනවා</strong>. වාසිය: ඇතුළේ හදන
+variables (<code>form</code> වගේ) අනිත් scripts වල variables එක්ක ගැටෙන්නේ
+නැහැ.</p>
+<h3 id="33-i18njs--භාෂා-දෙක">3.3 <code>i18n.js</code> – භාෂා දෙක</h3>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> CF_WORDS <span class="op">=</span> {</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">en</span><span class="op">:</span> { <span class="st">&quot;home.title1&quot;</span><span class="op">:</span> <span class="st">&quot;Good care.&quot;</span><span class="op">,</span> <span class="op">...</span> }<span class="op">,</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">si</span><span class="op">:</span> { <span class="st">&quot;home.title1&quot;</span><span class="op">:</span> <span class="st">&quot;හොඳ සත්කාරයක්.&quot;</span><span class="op">,</span> <span class="op">...</span> }</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>}<span class="op">;</span></span></code></pre></div>
+<p>HTML එකේ:</p>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">span</span> <span class="er">data-i18n</span><span class="ot">=</span><span class="st">&quot;home.title1&quot;</span><span class="dt">&gt;</span>Good care.<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;</span></span></code></pre></div>
+<p><code>common.js</code> එකේ <code>applyWords()</code> function එක
+<code>data-i18n</code> තියෙන හැම element එකක්ම හොයලා, තෝරපු භාෂාවේ text එක
+දානවා. <strong>අලුත් වචනයක් එකතු කරන්න:</strong> <code>en</code> සහ
+<code>si</code> දෙකටම එකම key එකෙන් දාන්න, HTML එකේ
+<code>data-i18n="key"</code> දාන්න.</p>
+<p><code>{n}</code> වගේ හිඩැස් JavaScript එකෙන් පුරවනවා:</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>CF<span class="op">.</span><span class="fu">t</span>(<span class="st">&quot;find.ahead&quot;</span><span class="op">,</span> { <span class="dt">n</span><span class="op">:</span> <span class="dv">6</span> })   <span class="co">// → &quot;6 patients ahead of you&quot;</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>                               <span class="co">// → &quot;ඔබට පෙර රෝගීන් 6 දෙනෙක්&quot;</span></span></code></pre></div>
+<h3 id="34-commonjs--cf-object-එක">3.4 <code>common.js</code> –
+<code>CF</code> object එක</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>කරන්නේ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>CF.t(key, vars)</code></td>
+<td>වචනයක් තෝරපු භාෂාවෙන් ගන්නවා</td>
+</tr>
+<tr class="even">
+<td><code>CF.applyWords()</code></td>
+<td>Page එකේ <code>data-i18n</code> ඔක්කොම translate කරනවා</td>
+</tr>
+<tr class="odd">
+<td><code>CF.lang()</code></td>
+<td>දැන් භාෂාව <code>"en"</code> ද <code>"si"</code> ද</td>
+</tr>
+<tr class="even">
+<td><code>CF.money(1250)</code></td>
+<td><code>"LKR 1,250.00"</code></td>
+</tr>
+<tr class="odd">
+<td><code>CF.dateText(date, true)</code></td>
+<td><code>"22 NOV 2026"</code></td>
+</tr>
+<tr class="even">
+<td><code>CF.statusClass("Waiting")</code></td>
+<td><code>"status--waiting"</code></td>
+</tr>
+<tr class="odd">
+<td><code>CF.onDataChange(fn, 15)</code></td>
+<td>Data වෙනස් වුණාම <code>fn</code> run කරනවා (live update)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Language button එබුවම:</strong>
+<code>&lt;html lang="si"&gt;</code> වෙනවා → localStorage එකේ save වෙනවා
+→ <code>applyWords()</code> → <code>cf:language</code> කියන
+<strong>custom event</strong> එකක් යවනවා. Page scripts මේ event එකට
+"අහගෙන" ඉඳලා, JavaScript එකෙන් හදපු text (උදා: "6 patients ahead") නැවත
+draw කරනවා:</p>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="bu">document</span><span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">&quot;cf:language&quot;</span><span class="op">,</span> draw)<span class="op">;</span></span></code></pre></div>
+<p><strong>Live update වෙන්නේ කොහොමද?</strong></p>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="bu">window</span><span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">&quot;storage&quot;</span><span class="op">,</span> <span class="kw">function</span> (<span class="bu">event</span>) { <span class="op">...</span> <span class="fu">callback</span>()<span class="op">;</span> })<span class="op">;</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="pp">setInterval</span>(callback<span class="op">,</span> <span class="dv">15</span> <span class="op">*</span> <span class="dv">1000</span>)<span class="op">;</span></span></code></pre></div>
+<ul>
+<li><code>storage</code> event: <strong>වෙනත් tab එකක</strong> (උදා:
+kiosk) localStorage වෙනස් කළ ගමන් මේ tab එකට දැනුම් දෙනවා → වහාම
+update.</li>
+<li><code>setInterval</code>: තත්පර 15න් 15ට නැවත data ගන්නවා (real server
+එකක් එක්ක polling වගේ).</li>
+</ul>
+<h3 id="35-mock-apijs--member-2-ගේ-back-end-බොරු-එක">3.5
+<code>mock-api.js</code> – Member 2 ගේ back-end (බොරු එක)</h3>
+<p>මේක තමයි Member 2 ගේ <strong>Queue Management service</strong> සහ
+<strong>Notification service</strong> වල logic එක. Real back-end එක
+(Node.js + Express + PostgreSQL) තාම නැති නිසා, data <strong>browser එකේ
+localStorage</strong> එකේ save කරනවා.</p>
+<p><strong>Tables (proposal එකෙන්):</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Proposal table</th>
+<th><code>mock-api.js</code> එකේ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>queue_entries</code></td>
+<td><code>db.queueEntries</code> (array)</td>
+</tr>
+<tr class="even">
+<td><code>queue_settings</code></td>
+<td><code>SETTINGS</code> object</td>
+</tr>
+<tr class="odd">
+<td><code>notification_templates</code></td>
+<td><code>TEMPLATES</code> object</td>
+</tr>
+<tr class="even">
+<td><code>notifications</code></td>
+<td><code>db.notifications</code></td>
+</tr>
+<tr class="odd">
+<td><code>notification_logs</code></td>
+<td><code>db.notificationLogs</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>හැම function එකක්ම Promise එකක් return කරනවා:</strong></p>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">respond</span>(value) {</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="kw">new</span> <span class="bu">Promise</span>(<span class="kw">function</span> (resolve) {</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    <span class="pp">setTimeout</span>(<span class="kw">function</span> () { <span class="fu">resolve</span>(value)<span class="op">;</span> }<span class="op">,</span> <span class="dv">250</span>)<span class="op">;</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>ඒ නිසා pages වල <code>await</code> පාවිච්චි කරනවා:</p>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> summary <span class="op">=</span> <span class="cf">await</span> CareFlowAPI<span class="op">.</span><span class="fu">getQueueSummary</span>()<span class="op">;</span></span></code></pre></div>
+<p><code>fetch()</code> එකත් Promise එකක් return කරන නිසා, real API එක ආවම
+<strong>page code එක වෙනස් කරන්න ඕන නැහැ</strong> –
+<code>mock-api.js</code> එක ඇතුළ විතරක් වෙනස් කරන්න:</p>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co">// දැන් (mock):</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>getQueueSummary<span class="op">:</span> <span class="kw">function</span> () { <span class="kw">const</span> db <span class="op">=</span> <span class="fu">load</span>()<span class="op">;</span> <span class="op">...</span> <span class="cf">return</span> <span class="fu">respond</span>({<span class="op">...</span>})<span class="op">;</span> }</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="co">// පසුව (real API):</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>getQueueSummary<span class="op">:</span> <span class="kw">async</span> <span class="kw">function</span> () {</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> res <span class="op">=</span> <span class="cf">await</span> <span class="fu">fetch</span>(<span class="st">&quot;/api/queue/summary&quot;</span>)<span class="op">;</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> res<span class="op">.</span><span class="fu">json</span>()<span class="op">;</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p><strong>වැදගත් functions:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>Real endpoint එක</th>
+<th>කරන්නේ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>getDoctorAvailability()</code></td>
+<td><code>GET /api/doctor-availability</code></td>
+<td>Status + updatedAt විතරයි (public)</td>
+</tr>
+<tr class="even">
+<td><code>getQueueSummary()</code></td>
+<td><code>GET /api/queue/summary</code></td>
+<td>Now seeing, waiting count, estimate (නම් නැහැ)</td>
+</tr>
+<tr class="odd">
+<td><code>findMyQueue(mobile, number)</code></td>
+<td><code>GET /api/queue/lookup</code></td>
+<td>අංක දෙකම ගැළපුණොත් විතරක් result</td>
+</tr>
+<tr class="even">
+<td><code>findPatientByMobile(mobile)</code></td>
+<td>Member 1 ගේ Patient service</td>
+<td>මුල් නම, sex, area (DOB නැහැ)</td>
+</tr>
+<tr class="odd">
+<td><code>verifyPatientDob(id, dob)</code></td>
+<td>Member 1 ගේ Patient service</td>
+<td><code>true</code> / <code>false</code> විතරයි</td>
+</tr>
+<tr class="even">
+<td><code>createQueueEntry(form)</code></td>
+<td><code>POST /api/queue/entries</code></td>
+<td>අලුත් අංකය + SMS</td>
+</tr>
+<tr class="odd">
+<td><code>callNext(type)</code></td>
+<td><code>PATCH /api/queue/entries/:id/call</code></td>
+<td>ඊළඟ කෙනා කැඳවනවා + SMS</td>
+</tr>
+<tr class="even">
+<td><code>cancelEntry(id)</code></td>
+<td><code>PATCH /api/queue/entries/:id</code></td>
+<td>Cancelled කරනවා</td>
+</tr>
+<tr class="odd">
+<td><code>sendNotification(...)</code></td>
+<td><code>POST /api/notifications</code></td>
+<td>Lab service (Member 4) එකෙන් call කරන්නේ</td>
+</tr>
+<tr class="even">
+<td><code>listNotifications()</code></td>
+<td><code>GET /api/notifications</code></td>
+<td>SMS history</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ඉස්සරහින් ඉන්න ගණන ගණනය කරන්නේ කොහොමද?
+(<code>countAhead</code>)</strong></p>
+<pre><code>ඉස්සරහින් = මට වඩා අඩු අංකයක් තියෙන Waiting අය + (doctor ළඟ කෙනෙක් ඉන්නවා නම් 1)
+ඇස්තමේන්තු කාලය = ඉස්සරහින් × විනාඩි 4, ඊළඟ 5 ට round up
+උදා: 6 × 4 = 24 → 25 minutes</code></pre>
+<p><strong>ඊළඟ අංකය (<code>nextQueueNumber</code>):</strong> ඒ visit
+type එකේ අද පාවිච්චි කරපු ලොකුම අංකය + 1, ඉලක්කම් 3කට pad කරනවා
+(<code>"A-" + "027"</code>). දවස මාරු වුණාම
+(<code>db.date !== todayText()</code>) අංක 001 සිට ආයෙත් පටන් ගන්නවා.</p>
+<p><strong>SMS යවන්නේ කොහොමද? (<code>queueSms</code> →
+<code>finishSms</code>)</strong></p>
+<ol type="1">
+<li>Template එක තෝරලා <code>{number}</code> වගේ හිඩැස් පුරවනවා
+(<code>fillTemplate</code>)</li>
+<li><code>status: "Pending"</code> කියලා <code>notifications</code> එකට
+දානවා + log එකක්</li>
+<li>තත්පර 1.5කට පස්සේ <code>finishSms</code> → number එක හරි නම්
+<code>"Sent"</code>, නැත්නම් <code>"Failed"</code> + log එකක්</li>
+</ol>
+<p>SMS එකේ <strong>රෝගියාගේ නම හෝ වෛද්‍ය තොරතුරු නැහැ</strong> – අංකය සහ යන්න
+ඕන තැන විතරයි.</p>
+<p><strong>"Turn soon" reminder
+(<code>sendTurnSoonReminders</code>):</strong> Queue එක ඉස්සරහට ගිය හැම
+වෙලාවකම, හරියටම <strong>2 දෙනෙක් ඉස්සරහින්</strong> ඉන්න කෙනාට SMS එකක් යවනවා.
+<code>reminderSent = true</code> කරන නිසා එක පාරයි යන්නේ.</p>
+<h3 id="36-portal-homejs">3.6 <code>portal-home.js</code></h3>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> [doctor<span class="op">,</span> queue] <span class="op">=</span> <span class="cf">await</span> <span class="bu">Promise</span><span class="op">.</span><span class="fu">all</span>([</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  CareFlowAPI<span class="op">.</span><span class="fu">getDoctorAvailability</span>()<span class="op">,</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  CareFlowAPI<span class="op">.</span><span class="fu">getQueueSummary</span>()</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>])<span class="op">;</span></span></code></pre></div>
+<p><code>Promise.all</code> = requests දෙකම <strong>එකවර</strong> යවනවා
+(එකකට පස්සේ අනිත් එක නොවේ) → වේගවත්.</p>
+<div class="sourceCode" id="cb22"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> away <span class="op">=</span> doctor<span class="op">.</span><span class="at">status</span> <span class="op">===</span> <span class="st">&quot;Unavailable&quot;</span><span class="op">;</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>viewOpen<span class="op">.</span><span class="at">hidden</span> <span class="op">=</span> away<span class="op">;</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>viewAway<span class="op">.</span><span class="at">hidden</span> <span class="op">=</span> <span class="op">!</span>away<span class="op">;</span></span></code></pre></div>
+<p>Doctor නැත්නම් normal view එක හංගලා "Your care can still move forward"
+view එක පෙන්නනවා. <code>try { } catch { }</code> නිසා data එන්නේ නැත්නම් page
+එක කැඩෙන්නේ නැහැ – රතු error පණිවිඩයක් පෙන්නනවා.</p>
+<h3 id="37-find-queuejs">3.7 <code>find-queue.js</code></h3>
+<ol type="1">
+<li><code>form.addEventListener("submit", ...)</code> – form එක send
+කළාම</li>
+<li><code>event.preventDefault()</code> – page එක reload වෙන එක
+නවත්වනවා</li>
+<li><code>normaliseMobile()</code> – <code>"0771234567"</code>,
+<code>"+94 77 123 4567"</code> ඔක්කොම <code>"+94771234567"</code> කරනවා;
+වැරදි නම් <code>null</code></li>
+<li><code>normaliseQueueNumber()</code> – <code>"a24"</code> →
+<code>"A-024"</code></li>
+<li>වැරදි නම් <code>setError()</code> – රතු border + පණිවිඩය</li>
+<li>Button එක "Searching…" කරලා disable කරනවා (දෙපාරක් click කරන එක
+නවත්වන්න)</li>
+<li>Result එක <code>drawResult()</code> – status එක අනුව වෙනස් text
+(Waiting / Called / Completed / Cancelled)</li>
+<li>Search එක <code>sessionStorage</code> එකේ save – page refresh කළත්
+තියෙනවා, <strong>tab එක වැහුවම මැකෙනවා</strong> (privacy)</li>
+</ol>
+<h3 id="38-kioskjs--wizard-එක">3.8 <code>kiosk.js</code> – Wizard
+එක</h3>
+<p><strong>State object එක:</strong> Kiosk එකේ රෝගියා දාන ඔක්කොම
+<strong>එක object එකක</strong>:</p>
+<div class="sourceCode" id="cb23"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> visit <span class="op">=</span> {</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">step</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">visitType</span><span class="op">:</span> <span class="kw">null</span><span class="op">,</span> <span class="dt">mobileDigits</span><span class="op">:</span> <span class="st">&quot;&quot;</span><span class="op">,</span> <span class="dt">patient</span><span class="op">:</span> <span class="kw">null</span><span class="op">,</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">fullName</span><span class="op">:</span> <span class="st">&quot;&quot;</span><span class="op">,</span> <span class="dt">dob</span><span class="op">:</span> <span class="st">&quot;&quot;</span><span class="op">,</span> <span class="dt">sex</span><span class="op">:</span> <span class="st">&quot;&quot;</span><span class="op">,</span> <span class="dt">area</span><span class="op">:</span> <span class="st">&quot;&quot;</span><span class="op">,</span> <span class="dt">smsOptIn</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">ticket</span><span class="op">:</span> <span class="kw">null</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>}<span class="op">;</span></span></code></pre></div>
+<p><strong>Step මාරු කරන්නේ (<code>goTo</code>):</strong></p>
+<div class="sourceCode" id="cb24"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>steps<span class="op">.</span><span class="fu">forEach</span>(<span class="kw">function</span> (section) {</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  section<span class="op">.</span><span class="at">hidden</span> <span class="op">=</span> <span class="bu">Number</span>(section<span class="op">.</span><span class="at">dataset</span><span class="op">.</span><span class="at">step</span>) <span class="op">!==</span> stepNumber<span class="op">;</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div>
+<p>HTML එකේ <code>&lt;section class="k-step" data-step="3"&gt;</code>
+කියලා steps 6ම තියෙනවා. <code>goTo(3)</code> කළාම step 3 විතරක් පේනවා.
+<code>dataset.step</code> = <code>data-step</code> attribute එකේ
+අගය.</p>
+<p><strong>Number pad එක:</strong> හැම button එකකම
+<code>data-key="7"</code> වගේ තියෙනවා. Click කළාම
+<code>visit.mobileDigits</code> එකට එකතු කරනවා. ඉලක්කම් 10ක් වුණාම
+<code>findPatientByMobile()</code>.</p>
+<p><strong><code>lookupCounter</code> ඇයි?</strong> රෝගියා ඉක්මනට අංක වෙනස්
+කළොත්, පරණ lookup එකේ උත්තරය පස්සේ ආවොත් වැරදි නමක් පේන්න පුළුවන්. ඒ නිසා හැම
+lookup එකකටම අංකයක් දීලා, <strong>අලුත්ම එකේ</strong> උත්තරය විතරක් පාවිච්චි
+කරනවා.</p>
+<p><strong>Step 4 – DOB check:</strong></p>
+<div class="sourceCode" id="cb25"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> ok <span class="op">=</span> <span class="cf">await</span> CareFlowAPI<span class="op">.</span><span class="fu">verifyPatientDob</span>(visit<span class="op">.</span><span class="at">patient</span><span class="op">.</span><span class="at">id</span><span class="op">,</span> dobInput<span class="op">.</span><span class="at">value</span>)<span class="op">;</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="op">!</span>ok) { <span class="fu">setFieldError</span>(dobInput<span class="op">,</span> <span class="st">&quot;k.s4.dobWrong&quot;</span>)<span class="op">;</span> <span class="cf">return</span><span class="op">;</span> }</span></code></pre></div>
+<p><strong>Step 5 – Confirm:</strong>
+<code>confirmBtn.disabled = true</code> – දෙපාරක් tap කරලා tickets දෙකක්
+හැදෙන එක නවත්වනවා. <code>try / catch / finally</code> – error එකක් ආවත්
+button එක ආයෙත් enable වෙනවා.</p>
+<p><strong>Timers දෙක:</strong></p>
+<ul>
+<li>Ticket countdown: <code>setInterval</code> – තත්පරයෙන් තත්පරයට අඩු කරලා
+0 වුණාම <code>resetKiosk()</code></li>
+<li>Idle timer: <code>pointerdown</code>, <code>keydown</code>,
+<code>input</code> events වලින් <code>idleSeconds = 0</code>. Step 2–5 දී
+60s → warning, 75s → reset</li>
+</ul>
+<h3 id="39-carebotjs">3.9 <code>carebot.js</code></h3>
+<ol type="1">
+<li><code>TOPICS</code> list එකේ හැම topic එකකටම key words (English +
+සිංහල)</li>
+<li><code>findTopic()</code> – ප්‍රශ්නයේ තියෙන <strong>පළමු</strong> ගැළපෙන
+topic එක. <strong>Emergency topics මුලින්ම check කරනවා</strong></li>
+<li><code>makeAnswer()</code> – <code>switch</code> එකකින් උත්තරය.
+<code>queue</code> සහ <code>doctor</code> topics
+<code>await CareFlowAPI…</code> එකෙන් <strong>live data</strong>
+ගන්නවා</li>
+<li><code>addBubble()</code> – <code>textContent</code> පාවිච්චි කරන නිසා
+රෝගියා HTML/script type කළත් run වෙන්නේ නැහැ (<strong>XSS
+ආරක්ෂාව</strong>)</li>
+</ol>
+<hr />
+<h2 id="4-accessibility-සියලු-දෙනාටම-පාවිච්චි-කළ-හැකි-වීම">4. Accessibility
+(සියලු දෙනාටම පාවිච්චි කළ හැකි වීම)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>දේ</th>
+<th>කොහෙද</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>aria-live="polite"</code></td>
+<td>Live queue numbers වෙනස් වුණාම screen reader එක කියවනවා</td>
+</tr>
+<tr class="even">
+<td><code>aria-current="page"</code></td>
+<td>Menu එකේ දැන් ඉන්න page එක</td>
+</tr>
+<tr class="odd">
+<td><code>aria-invalid="true"</code></td>
+<td>වැරදි input (රතු border + screen reader)</td>
+</tr>
+<tr class="even">
+<td><code>role="progressbar"</code> + <code>aria-valuenow</code></td>
+<td>Find your queue progress bar එක</td>
+</tr>
+<tr class="odd">
+<td><code>:focus-visible</code> outline</td>
+<td>Keyboard එකෙන් යද්දී නිල් කොටුව</td>
+</tr>
+<tr class="even">
+<td>Status = පාට + <strong>වචනය</strong></td>
+<td>පාට අඳුනගන්න බැරි අයටත් තේරෙනවා</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;label for="…"&gt;</code></td>
+<td>Input එකේ නම screen reader එකට</td>
+</tr>
+<tr class="even">
+<td><code>prefers-reduced-motion</code></td>
+<td>Animation අකමැති අයට animations නවත්වනවා</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-වෙනස්කම්-කරන්නේ-කොහොමද-ඉක්මන්-මඟපෙන්වීම">5. වෙනස්කම් කරන්නේ කොහොමද?
+(ඉක්මන් මඟපෙන්වීම)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>ඕන දේ</th>
+<th>කොහෙද වෙනස් කරන්නේ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>පාටක් වෙනස් කරන්න</td>
+<td><code>assets/css/tokens.css</code></td>
+</tr>
+<tr class="even">
+<td>Consultation fee එක</td>
+<td><code>mock-api.js</code> → <code>SETTINGS.consultationFee</code> (+
+HTML එකේ text)</td>
+</tr>
+<tr class="odd">
+<td>Lab test මිල</td>
+<td><code>portal/services.html</code> සහ <code>carebot.js</code> →
+<code>LAB_PRICES</code></td>
+</tr>
+<tr class="even">
+<td>රෝගියෙකුට විනාඩි ගණන</td>
+<td><code>mock-api.js</code> →
+<code>SETTINGS.minutesPerPatient</code></td>
+</tr>
+<tr class="odd">
+<td>"2 ahead" reminder එක 3 කරන්න</td>
+<td><code>mock-api.js</code> →
+<code>SETTINGS.remindWhenAhead</code></td>
+</tr>
+<tr class="even">
+<td>SMS text එක</td>
+<td><code>mock-api.js</code> → <code>TEMPLATES</code></td>
+</tr>
+<tr class="odd">
+<td>සිංහල වචනයක්</td>
+<td><code>assets/js/i18n.js</code> → <code>si</code> කොටස</td>
+</tr>
+<tr class="even">
+<td>Kiosk timeout</td>
+<td><code>kiosk.js</code> → <code>IDLE_WARNING_SECONDS</code>,
+<code>IDLE_RESET_SECONDS</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-viva-එකට-ඇහෙන්න-පුළුවන්-ප්රශ්න">6. Viva එකට ඇහෙන්න පුළුවන් ප්‍රශ්න</h2>
+<p><strong>ප්‍ර: React පාවිච්චි නොකළේ ඇයි? Proposal එකේ React කියලා
+තියෙනවා.</strong> උ: මේ කොටස HTML/CSS/JavaScript වලින් හැදුවා. Design එක,
+CSS tokens, i18n words, සහ API functions ඔක්කොම React එකට ගෙනියන්න පුළුවන්
+විදිහට වෙන් කරලා තියෙන්නේ. (Team එකත් එක්ක මේ ගැන කතා කරලා තීරණය කරන්න.)</p>
+<p><strong>ප්‍ර: Data save වෙන්නේ කොහෙද?</strong> උ: දැනට browser එකේ
+<code>localStorage</code> එකේ (<code>careflow.member2.db.v1</code>).
+Real system එකේ <code>queue_db</code> සහ <code>notification_db</code>
+PostgreSQL databases වල.</p>
+<p><strong>ප්‍ර: Kiosk එකෙන් අංකයක් ගත්තාම portal එක update වෙන්නේ
+කොහොමද?</strong> උ: Kiosk එක localStorage එකට save කරනවා → browser එක
+අනිත් tabs වලට <code>storage</code> event එකක් යවනවා → portal එකේ
+<code>CF.onDataChange</code> එක <code>refresh()</code> run කරනවා.</p>
+<p><strong>ප්‍ර: SMS ඇත්තටම යනවද?</strong> උ: නැහැ. <code>finishSms</code>
+එකෙන් gateway එකක් වගේ හැසිරෙනවා. Real system එකේ Notification service එක
+විතරක් Notify.lk API එකට කතා කරනවා.</p>
+<p><strong>ප්‍ර: කෙනෙක්ට වෙන කෙනෙක්ගේ queue එක බලන්න පුළුවන්ද?</strong> උ: බැහැ
+– mobile number <strong>සහ</strong> queue number දෙකම ඕන, පෙන්නන්නේ මුල් නම
+විතරයි.</p>
+</body>
+</html>
