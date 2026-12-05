@@ -4,7 +4,6 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
 import org.springframework.http.HttpMethod;
 
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
@@ -82,11 +81,19 @@ public class SecurityConfig {
 
             .authorizeHttpRequests(auth -> auth
 
-                // Public endpoints
+                // Public GET endpoints
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/reset-password.html"
+                ).permitAll()
+
+                // Public POST endpoints
                 .requestMatchers(
                     HttpMethod.POST,
                     "/api/auth/login",
-                    "/api/auth/users"
+                    "/api/auth/users",
+                    "/api/auth/forgot-password",
+                    "/api/auth/reset-password"
                 ).permitAll()
 
                 // All other endpoints require authentication

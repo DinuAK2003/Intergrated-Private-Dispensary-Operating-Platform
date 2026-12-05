@@ -1,11 +1,17 @@
 package com.careflow.authentication_service.controller;
 
 import com.careflow.authentication_service.dto.request.CreateStaffUserRequest;
+import com.careflow.authentication_service.dto.request.ForgotPasswordRequest;
 import com.careflow.authentication_service.dto.request.LoginRequest;
+import com.careflow.authentication_service.dto.request.ResetPasswordRequest;
+
 import com.careflow.authentication_service.dto.response.CreateStaffUserResponse;
 import com.careflow.authentication_service.dto.response.LoginResponse;
 import com.careflow.authentication_service.dto.response.PendingStaffUserResponse;
+
 import com.careflow.authentication_service.service.AuthService;
+import com.careflow.authentication_service.service.PasswordResetService;
+import com.careflow.authentication_service.service.PasswordResetRateLimiter;
 import com.careflow.authentication_service.service.SessionService;
 import com.careflow.authentication_service.service.StaffUserService;
 
@@ -28,15 +34,21 @@ public class AuthController {
     private final AuthService authService;
     private final SessionService sessionService;
     private final StaffUserService staffUserService;
+    private final PasswordResetService passwordResetService;
+    private final PasswordResetRateLimiter passwordResetRateLimiter;
 
     public AuthController(
             AuthService authService,
             SessionService sessionService,
-            StaffUserService staffUserService) {
+            StaffUserService staffUserService,
+            PasswordResetService passwordResetService,
+            PasswordResetRateLimiter passwordResetRateLimiter) {
 
         this.authService = authService;
         this.sessionService = sessionService;
         this.staffUserService = staffUserService;
+        this.passwordResetService = passwordResetService;
+        this.passwordResetRateLimiter = passwordResetRateLimiter;
     }
 
     // Staff Login
@@ -60,6 +72,40 @@ public class AuthController {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(response);
+    }
+
+    // Request Password Reset Email
+    @PostMapping("/forgot-password")
+    public ResponseEntity<Map<String, String>> forgotPassword(
+            @Valid @RequestBody ForgotPasswordRequest request,
+            HttpServletRequest httpRequest) {
+
+        String clientIp = httpRequest.getRemoteAddr();
+
+        passwordResetRateLimiter.checkLimit(
+                request.email(),
+                clientIp
+        );
+
+        String message =
+                passwordResetService.forgotPassword(request);
+
+        return ResponseEntity.ok(Map.of(
+                "message", message
+        ));
+    }
+
+    // Reset Password Using Email Token
+    @PostMapping("/reset-password")
+    public ResponseEntity<Map<String, String>> resetPassword(
+            @Valid @RequestBody ResetPasswordRequest request) {
+
+        String message =
+                passwordResetService.resetPassword(request);
+
+        return ResponseEntity.ok(Map.of(
+                "message", message
+        ));
     }
 
     // Approve Pending Staff Account - ADMIN Only
