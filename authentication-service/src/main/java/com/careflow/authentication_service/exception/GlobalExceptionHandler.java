@@ -40,6 +40,18 @@ public class GlobalExceptionHandler {
         );
     }
 
+    // Rate limit exceeded - 429
+    @ExceptionHandler(RateLimitExceededException.class)
+    public ResponseEntity<Map<String, Object>> handleRateLimitExceeded(
+            RateLimitExceededException exception) {
+
+        return buildResponse(
+                HttpStatus.TOO_MANY_REQUESTS,
+                "Too Many Requests",
+                exception.getMessage()
+        );
+    }
+
     // Bad request - 400
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<Map<String, Object>> handleIllegalArgument(
