@@ -23,6 +23,9 @@ public class DispensationItems {
     @Column(name = "unit_price")
     private BigDecimal unit_price;
 
+    @Column(name = "quantity", nullable = false)
+    private int quantity;
+
     @Column(name = "total")
     private BigDecimal total;
 
