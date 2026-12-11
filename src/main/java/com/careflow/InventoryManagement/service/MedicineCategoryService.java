@@ -56,4 +56,26 @@ public class MedicineCategoryService {
         return responseDTO;
     }
 
+    public MedicineCategoryResponseDTO updateCategory(long id, MedicineCategoryRequestDTO requestDTO) {
+
+        MedicineCategory category = medicineCategoryRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Category not found."));
+        category.setCategoryName(requestDTO.getCategory_name());
+
+        MedicineCategory updatedCategory = medicineCategoryRepository.save(category);
+
+        MedicineCategoryResponseDTO responseDTO = new MedicineCategoryResponseDTO();
+        responseDTO.setCategory_id(updatedCategory.getCategoryID());
+        responseDTO.setCategory_name(updatedCategory.getCategoryName());
+
+        return responseDTO;
+    }
+
+    public void deleteMedicineCategory(long id) {
+
+        MedicineCategory category = medicineCategoryRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Category not found."));
+
+        medicineCategoryRepository.delete(category);
+    }
 }
