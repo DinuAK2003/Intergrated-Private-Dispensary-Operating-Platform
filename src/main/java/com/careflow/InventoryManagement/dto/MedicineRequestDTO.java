@@ -10,4 +10,5 @@ public class MedicineRequestDTO {
     private long category_id;
     private BigDecimal unit_price;
     private int reorder_level;
+    private String medicine_name;
 }

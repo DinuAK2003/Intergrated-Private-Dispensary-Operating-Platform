@@ -12,6 +12,9 @@ public class Medicine {
     @Column(name = "medicine_id")
     private long medicine_id;
 
+    @Column(name = "medicine_name")
+    private String medicine_name;
+
     @ManyToOne
     @JoinColumn(name = "category_id", nullable = false)
     private MedicineCategory category;
@@ -31,11 +34,19 @@ public class Medicine {
         this.medicine_id = id;
     }
 
+    public String getMedicineName() {
+        return medicine_name;
+    }
+
+    public void setMedicineName(String name) {
+        this.medicine_name = name;
+    }
+
     public BigDecimal getUnitPrice() {
         return unit_price;
     }
 
-    public void setGetUnitPrice(BigDecimal price) {
+    public void setUnitPrice(BigDecimal price) {
         this.unit_price = price;
     }
 
