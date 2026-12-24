@@ -87,4 +87,38 @@ public class MedicineService {
 
         return responseDTO;
     }
+
+    public MedicineResponseDTO updateMedicine(Long id, MedicineRequestDTO requestDTO) {
+
+        Medicine medicine = medicineRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Medicine not found with ID."));
+
+        MedicineCategory category = medicineCategoryRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Category not found."));
+
+        medicine.setMedicineName(requestDTO.getMedicine_name());
+        medicine.setMedicineCategory(category);
+        medicine.setUnitPrice(requestDTO.getUnit_price());
+        medicine.setReOrderLevel(requestDTO.getReorder_level());
+
+        Medicine updatedMedicine = medicineRepository.save(medicine);
+
+        MedicineResponseDTO responseDTO = new MedicineResponseDTO();
+
+        responseDTO.setMedicine_id(updatedMedicine.getMedicineID());
+        responseDTO.setMedicine_name(updatedMedicine.getMedicineName());
+        responseDTO.setCategory_id(category.getCategoryID());
+        responseDTO.setCategory_name(category.getCategoryName());
+        responseDTO.setUnit_price(updatedMedicine.getUnitPrice());
+        responseDTO.setReorder_level(updatedMedicine.getReoderLevel());
+
+        return responseDTO;
+    }
+
+    public void deleteMedicine(Long id) {
+        Medicine medicine = medicineRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Medicine not with ID:" + id));
+
+        medicineRepository.delete(medicine);
+    }
 }
