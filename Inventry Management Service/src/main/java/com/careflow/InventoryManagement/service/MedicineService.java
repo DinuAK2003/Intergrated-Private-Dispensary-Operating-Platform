@@ -7,15 +7,18 @@ import com.careflow.InventoryManagement.Repository.MedicineCategoryRepository;
 import com.careflow.InventoryManagement.dto.MedicineRequestDTO;
 import com.careflow.InventoryManagement.dto.MedicineResponseDTO;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 @Service
-public class MedicineSevice {
+public class MedicineService {
 
     private final MedicineRepository medicineRepository;
     private final MedicineCategoryRepository medicineCategoryRepository;
 
-    public MedicineSevice(MedicineRepository medicineRepository,
+    public MedicineService(MedicineRepository medicineRepository,
             MedicineCategoryRepository medicineCategoryRepository) {
 
         this.medicineRepository = medicineRepository;
@@ -46,5 +49,42 @@ public class MedicineSevice {
 
         return responseDTO;
 
+    }
+
+    public List<MedicineResponseDTO> getAllMedicine() {
+
+        List<Medicine> medicines = medicineRepository.findAll();
+        List<MedicineResponseDTO> responseList = new ArrayList<>();
+
+        for (Medicine medicine : medicines) {
+            MedicineResponseDTO responseDTO = new MedicineResponseDTO();
+
+            responseDTO.setMedicine_id(medicine.getMedicineID());
+            responseDTO.setMedicine_name(medicine.getMedicineName());
+            responseDTO.setCategory_id(medicine.getMedicineCategory().getCategoryID());
+            responseDTO.setCategory_name(medicine.getMedicineCategory().getCategoryName());
+            responseDTO.setUnit_price(medicine.getUnitPrice());
+            responseDTO.setReorder_level(medicine.getReoderLevel());
+
+            responseList.add(responseDTO);
+        }
+        return responseList;
+    }
+
+    public MedicineResponseDTO getMedicineByID(Long id) {
+
+        Medicine medicine = medicineRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Medicine not found with ID: " + id));
+
+        MedicineResponseDTO responseDTO = new MedicineResponseDTO();
+
+        responseDTO.setMedicine_id(medicine.getMedicineID());
+        responseDTO.setMedicine_name(medicine.getMedicineName());
+        responseDTO.setCategory_id(medicine.getMedicineCategory().getCategoryID());
+        responseDTO.setCategory_name(medicine.getMedicineCategory().getCategoryName());
+        responseDTO.setUnit_price(medicine.getUnitPrice());
+        responseDTO.setReorder_level(medicine.getReoderLevel());
+
+        return responseDTO;
     }
 }
