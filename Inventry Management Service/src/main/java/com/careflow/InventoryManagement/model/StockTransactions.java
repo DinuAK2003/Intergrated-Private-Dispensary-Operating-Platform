@@ -43,7 +43,7 @@ public class StockTransactions {
         return types;
     }
 
-    public void SetType(StockTransactionTypes type) {
+    public void setType(StockTransactionTypes type) {
         this.types = type;
     }
 
