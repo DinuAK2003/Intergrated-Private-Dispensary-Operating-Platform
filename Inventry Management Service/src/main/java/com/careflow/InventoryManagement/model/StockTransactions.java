@@ -12,6 +12,10 @@ public class StockTransactions {
     @Column(name = "transaction_id")
     private long transaction_id;
 
+    @ManyToOne
+    @JoinColumn(name = "medicine_id", nullable = false)
+    private Medicine medicine;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "type", nullable = false)
     private StockTransactionTypes types;
@@ -25,6 +29,14 @@ public class StockTransactions {
 
     public void setTransactionID(long id) {
         this.transaction_id = id;
+    }
+
+    public Medicine getMedicine() {
+        return medicine;
+    }
+
+    public void setMedicine(Medicine medicine) {
+        this.medicine = medicine;
     }
 
     public StockTransactionTypes getType() {
