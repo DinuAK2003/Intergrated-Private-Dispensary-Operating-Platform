@@ -12,7 +12,7 @@ public interface StockTransactionsRepository extends JpaRepository<StockTransact
                 SUM(
                     CASE
                         WHEN type = 'STOCK_IN' THEN quantity
-                        WHEN type IN ('DISPENCED', 'EXPIRED') THEN -quantity
+                        WHEN type IN ('DISPENSED', 'EXPIRED') THEN -quantity
                         ELSE 0
                     END
                 ), 0
