@@ -13,6 +13,13 @@ public interface PatientRepository extends JpaRepository<Patient, Long> {
 
     boolean existsByNic(String nic);
 
+    boolean existsByNicAndIdNot(String nic, Long id);
+
+    List<Patient> findByFullNameContainingIgnoreCaseOrPhoneNumberContaining(
+            String fullName,
+            String phoneNumber
+    );
+
     List<Patient> findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(
             String firstName,
             String lastName

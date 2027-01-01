@@ -1,19 +1,24 @@
 package com.careflow.patient_medical_service.service;
 
-import com.careflow.patient_medical_service.dto.request.PatientRequest;
-import com.careflow.patient_medical_service.dto.response.PatientResponse;
+import com.careflow.patient_medical_service.dto.request.PatientRequestDTO;
+import com.careflow.patient_medical_service.dto.response.PatientResponseDTO;
 
 import java.util.List;
 
 public interface PatientService {
 
-    PatientResponse registerPatient(PatientRequest request);
+    PatientResponseDTO createPatient(PatientRequestDTO patientDTO);
 
-    PatientResponse getPatientById(Long patientId);
+    List<PatientResponseDTO> getAllPatients();
 
-    List<PatientResponse> getAllPatients();
+    PatientResponseDTO getPatientById(Long id);
 
-    PatientResponse updatePatient(Long patientId, PatientRequest request);
+    List<PatientResponseDTO> searchPatients(String keyword);
 
-    List<PatientResponse> searchPatientsByName(String name);
+    PatientResponseDTO updatePatient(
+            Long id,
+            PatientRequestDTO updatedPatientDTO
+    );
+
+    void deletePatient(Long id);
 }

@@ -66,36 +66,83 @@ public class SecurityConfig {
                     // Allow error endpoint
                     .requestMatchers("/error").permitAll()
 
-                    // View patient information
+                    // Patient viewing
                     .requestMatchers(
                             HttpMethod.GET,
                             "/api/patients",
                             "/api/patients/**"
                     ).hasAnyRole(
+                            "ADMIN",
                             "DOCTOR",
-                            "ASSISTANT",
-                            "ADMIN"
+                            "ASSISTANT"
                     )
 
-                    // Register new patients
+                    // Patient registration
                     .requestMatchers(
                             HttpMethod.POST,
                             "/api/patients"
                     ).hasAnyRole(
+                            "ADMIN",
                             "DOCTOR",
                             "ASSISTANT"
                     )
 
-                    // Update patient information
+                    // Patient updating
                     .requestMatchers(
                             HttpMethod.PUT,
                             "/api/patients/**"
                     ).hasAnyRole(
+                            "ADMIN",
                             "DOCTOR",
                             "ASSISTANT"
                     )
 
-                    // Deny all other API requests by default
+                    // Patient deletion
+                    .requestMatchers(
+                            HttpMethod.DELETE,
+                            "/api/patients/**"
+                    ).hasAnyRole(
+                            "ADMIN",
+                            "DOCTOR"
+                    )
+
+                    // Consultation management
+                    .requestMatchers(
+                            "/api/consultations",
+                            "/api/consultations/**"
+                    ).hasAnyRole(
+                            "ADMIN",
+                            "DOCTOR"
+                    )
+
+                    // Medical record management
+                    .requestMatchers(
+                            "/api/medical-records",
+                            "/api/medical-records/**"
+                    ).hasAnyRole(
+                            "ADMIN",
+                            "DOCTOR"
+                    )
+
+                    // Prescription management
+                    .requestMatchers(
+                            "/api/prescriptions",
+                            "/api/prescriptions/**"
+                    ).hasAnyRole(
+                            "ADMIN",
+                            "DOCTOR"
+                    )
+
+                    // In-house test management
+                    .requestMatchers(
+                            "/api/in-house-tests",
+                            "/api/in-house-tests/**"
+                    ).hasAnyRole(
+                            "ADMIN",
+                            "DOCTOR"
+                    )
+
+                    // Deny all other API requests
                     .requestMatchers("/api/**").denyAll()
 
                     // Allow non-API resources
