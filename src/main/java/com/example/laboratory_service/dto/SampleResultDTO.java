@@ -2,10 +2,12 @@ package com.example.laboratory_service.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 public class SampleResultDTO {
 
     @NotNull(message = "Sample request item ID is required")
+    @Positive(message = "Sample request item ID must be greater than zero")
     private Long sampleRequestItemId;
 
     @NotBlank(message = "Result is required")

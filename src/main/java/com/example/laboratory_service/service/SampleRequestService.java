@@ -45,7 +45,7 @@ public class SampleRequestService {
             TestType testType = testTypeRepository
                     .findById(itemDTO.getTestTypeId())
                     .orElseThrow(() ->
-                            new RuntimeException(
+                            new ResourceNotFoundException(
                                     "Test type not found: " + itemDTO.getTestTypeId()));
 
             if (!testType.isActive()) {
